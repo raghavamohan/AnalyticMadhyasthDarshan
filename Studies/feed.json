@@ -6,6 +6,27 @@
   "description": "Draft and released studies, newest Edited-on timestamp first. In-progress (ongoing) rows are omitted.",
   "items": [
     {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html",
+      "title": "Science Technology and Human Purpose",
+      "content_text": "Science, technology, and human purpose: production and convenience, and the limits of instrumental knowledge",
+      "tags": [
+        "topical",
+        "draft"
+      ],
+      "date_modified": "2026-12-22T06:29:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/Why-Humans-Are-Not-Just-Material/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.html",
       "title": "Why Humans Are Not Just Material",
