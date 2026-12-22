@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 22, 2026, 6:29 AM IST
+**Edited on:** December 22, 2026, 6:31 AM IST
 **Status:** Draft
 **The question:** If the laws of physics were completely known, would that knowledge, together with the technology it makes possible, be enough for human beings to live a complete and happy life? If not, what does it leave out?
 
@@ -76,7 +76,7 @@ A final physical theory would consist of dynamical laws together with a specific
 
 That universality is also why they are silent about purpose. A war and a mother feeding her child obey gravitation and quantum electrodynamics equally well. Every outcome a person can bring about is consistent with the laws, so the laws cannot distinguish a better outcome from a worse one. Steven Weinberg closed his account of the early universe with the remark that the more the universe seems comprehensible, the more it also seems pointless; what lifts human life above farce, he suggested, is the human effort to understand, not a purpose the universe supplies (Weinberg 1977, pp. 154–155). Ludwig Wittgenstein put the same point from the other side: "We feel that even if *all possible* scientific questions be answered, the problems of life have still not been touched at all" (Wittgenstein 1922, 6.52). Max Weber endorsed Tolstoy's verdict that science is meaningless in one respect: it gives no answer to the only question that matters to us, the question of what we should do and how we should live (Weber 1917).
 
-David Hume's observation about inference applies directly. A set of premises that states only what is the case does not by itself yield a conclusion about what ought to be done (Hume 1739, III.1.1). Reason, on Hume's account, can show which means attain an end and whether a belief about the end is mistaken, but it does not by itself set the end (Hume 1739, II.3.3). The bearing of these arguments on ethical naturalism is developed in [Axiology and Value Theory](../Axiology-Value-Theory/Axiology-Value-Theory.pdf) §3.2. For the present question their consequence is narrow and secure: completing physics adds premises about what is the case, and so cannot close the gap on its own.
+David Hume's observation about inference applies directly. A set of premises that states only what is the case does not by itself yield a conclusion about what ought to be done (Hume 1739, III.1.1). Reason, on Hume's account, can show which means attain an end and whether a belief about the end is mistaken, but it does not by itself set the end (Hume 1739, II.3.3). The bearing of these arguments on ethical naturalism is developed in [Axiology: Value Theory](../Axiology-Value-Theory/Axiology-Value-Theory.pdf) §3.2. For the present question their consequence is narrow and secure: completing physics adds premises about what is the case, and so cannot close the gap on its own.
 
 ### 2.2 Optimisation principles are not goals
 
@@ -144,7 +144,7 @@ For Advaita, a completed physics would be a completed account of name and form w
 
 All three answers agree that the step from a complete description to a complete life is not made by physics. They agree, with different emphases, that the accumulation of material provision does not by itself produce lasting happiness, and here the scientific evidence of §2.5 supports a conclusion the two Indian traditions reached by other routes. The disagreement concerns the source and status of purpose. Naturalism treats purposes as features of organisms and their reflection, and divides on whether they are made or found. Advaita places the highest purpose beyond the empirical world altogether. Madhyasth Darshan places it within existence, as the order of mutual fulfilment among all units, so that a human purpose is right when it aligns with that order and is recognised by a knower whose capacity to recognise it is equal in all humans.
 
-The practical consequences differ accordingly. For naturalism, technology is neutral and its use is decided by whatever purposes people and institutions adopt. For Advaita, technology belongs to a domain whose goods are real but not ultimate. For Madhyasth Darshan, technology is a means of material prosperity whose right use requires understanding, so the evaluation of production, distribution, and consumption belongs within an account of human purpose ([Prosperity, Economics and Right Use](../Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf) §§3.5, 3.11).
+The practical consequences differ accordingly. For naturalism, technology is neutral and its use is decided by whatever purposes people and institutions adopt. For Advaita, technology belongs to a domain whose goods are real but not ultimate. For Madhyasth Darshan, technology is a means of material prosperity whose right use requires understanding, so the evaluation of production, distribution, and consumption belongs within an account of human purpose ([Prosperity Economics and Right Use](../Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf) §§3.5, 3.11).
 
 ## 5. Critical Review
 
@@ -250,11 +250,11 @@ MVD page numbers follow the PDF pagination used elsewhere in this collection. JV
 
 ### Related studies in this collection
 
-- [Why Humans Are Not Just Material](../Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf) — the physicalist reading of experience and the case for *jeevan* (§§2.5, 4.2; cited in §2.6 and Editorial Notes).
-- [The Epistemology of Coexistence](../The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf) — empirical and liberating knowledge in Advaita (§2.2; cited in §3); ethics, value, and life's purpose in the sciences (§4.5; cited in §2.4).
-- [Axiology and Value Theory](../Axiology-Value-Theory/Axiology-Value-Theory.pdf) — Hume and Moore on natural facts and normative conclusions (§3.2; cited in §2.1).
-- [Artificial Intelligence and Coexistence](../Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf) — Advaita on instruments in empirical life (§§2.3, 5.2; cited in §5.3).
-- [Prosperity, Economics and Right Use](../Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf) — use, right use, and purposeful use, and machines and automation (§§3.5, 3.11; cited in §4).
+- [Why Humans Are Not Just Material](../Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf) — the physicalist reading of experience and the case for *jeevan* (§§2.5, 4.2; cited in section 2.6 and Editorial Notes).
+- [The Epistemology of Coexistence](../The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf) — empirical and liberating knowledge in Advaita (§2.2; cited in section 3); ethics, value, and life's purpose in the sciences (§4.5; cited in section 2.4).
+- [Axiology: Value Theory](../Axiology-Value-Theory/Axiology-Value-Theory.pdf) — Hume and Moore on natural facts and normative conclusions (§3.2; cited in section 2.1).
+- [Artificial Intelligence and Coexistence](../Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf) — Advaita on instruments in empirical life (§§2.3, 5.2; cited in section 5.3).
+- [Prosperity Economics and Right Use](../Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf) — use, right use, and purposeful use, and machines and automation (§§3.5, 3.11; cited in section 4).
 
 ### Advaita Vedanta (primary texts)
 
