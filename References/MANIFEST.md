@@ -82,6 +82,11 @@ Audit of reference tags cited in `Studies/`. Earlier collection audit: 2026-09-0
 | | Aristotle *Politics*, SEP-AP, Ricardo 1817, Mill *Principles*, Marx *Capital*, Marx *Gotha Programme*, Jevons 1871, Robbins 1932, SEP-PE, Keynes 1930, Veblen 1899, Hirsch 1976, BoE 2014, Gesell *Natural Economic Order*, Stodder 2009, Georgescu-Roegen 1971, Daly 1974, Raworth 2017, Jackson 2017, Richardson et al. 2023, Kumarappa 1945, Schumacher 1973, Max-Neef et al. 1989, Doyal and Gough 1991, Sen 1999, Polanyi 1944, Hayek 1945, Ostrom 2010, Leontief 1936, Cockshott and Cottrell 1993, Cottrell and Cockshott 1993, Manu 2.94 | external |
 | | Morton et al. 2006, Berridge and Robinson 2016, Lowe and Butryn 2007, Diener et al. 2006, Easterlin 1974, Kahneman and Deaton 2010, Killingsworth 2021, Killingsworth, Kahneman, and Mellers 2023 | external |
 
+| [Science-Technology-And-Human-Purpose.pdf](../Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf) | MVD, JV, SB | registered primary PDFs |
+| | KU, TU, BU | present |
+| | Chalmers 1995, Feynman et al. 1964, Friston 2010, Nagel 1974 | present |
+| | Brickman, Coates, and Janoff-Bulman 1978, Carroll 2016, Dennett 1984, Easterlin 1974, Easterlin et al. 2010, England 2015, Harris 2010, Hume 1739, Kahneman and Deaton 2010, Kasser and Ryan 1996, Killingsworth, Kahneman, and Mellers 2023, Ryan and Deci 2000, Waldinger and Schulz 2023, Weber 1917, Weinberg 1977, Wittgenstein 1922 | external |
+
 ## By tag
 
 **RG** is Rakesh Gupta's explanation of *shravan*, *manan*, and *nididhyasan*, supplied for this study on 27 September 2026. The original wording is preserved in [*Spiritual Practice and Realization*, Editorial Notes](../Studies/Spiritual-Practice-And-Realization/Spiritual-Practice-And-Realization.md#editorial-notes). It is an attributed translator interpretation, not a published passage by Nagraj or part of the recorded-session transcript. No separate reference mirror or public source URL was supplied.
