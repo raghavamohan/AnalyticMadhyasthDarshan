@@ -40,6 +40,10 @@
   .study-toolbar-row--sections { grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; }
   #reader-current { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--reader-muted); text-align: center; font-size: 12px; }
   .study-toolbar-section { min-height: 28px; display: inline-flex; align-items: center; }
+  /* The page-wide overflow-wrap: anywhere lets a narrow column shrink below its
+     longest word and split it. Cells keep whole words; a table that no longer
+     fits scrolls inside its .table-scroll wrapper. */
+  th, td { overflow-wrap: break-word; }
   @media (max-width: 640px), (pointer: coarse) {
     .study-toolbar .study-toolbar-control, .study-toolbar-section { min-height: 44px; }
     .study-toolbar-section { line-height: 1.3; min-width: 44px; }
