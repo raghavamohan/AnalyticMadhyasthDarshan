@@ -6,6 +6,27 @@
   "description": "Draft and released studies, newest Edited-on timestamp first. In-progress (ongoing) rows are omitted.",
   "items": [
     {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.html",
+      "title": "Artificial Intelligence and Coexistence",
+      "content_text": "Where artificial intelligence belongs in coexistence: whether a machine can know or evaluate, and how AI as a material instrument is to be used in the knowledge order",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-23T09:44:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html",
       "title": "Science Technology and Human Purpose",
@@ -169,27 +190,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.html",
-      "title": "Artificial Intelligence and Coexistence",
-      "content_text": "Where artificial intelligence belongs in coexistence: whether a machine can know or evaluate, and how AI as a material instrument is to be used in the knowledge order",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-10-17T07:26:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf",
           "mime_type": "application/pdf"
         }
       ]

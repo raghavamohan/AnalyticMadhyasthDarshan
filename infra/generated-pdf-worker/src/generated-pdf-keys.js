@@ -10,6 +10,7 @@ export const GENERATED_PDF_KEYS = [
   "Studies/A-State-Dynamic-Model-Of-Coexistence/Technical-Note-Wolfram-Computational-Universe-And-EMR.pdf",
   "Studies/Aesthetics/Aesthetics.pdf",
   "Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf",
+  "Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-AI-And-The-122-Activities-Of-Jeevan.pdf",
   "Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-The-Personal-AI-Assistant.pdf",
   "Studies/Artificial-Intelligence-And-Coexistence/The-Personal-AI-Assistant-Coexistential-Perspective-notes.pdf",
   "Studies/Artificial-Intelligence-And-Coexistence/The-Personal-AI-Assistant-Coexistential-Perspective.pdf",

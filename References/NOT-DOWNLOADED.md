@@ -58,6 +58,30 @@ Author-hosted copies kept for quote verification.
 | **Bender et al. 2021** | Bender, E. M., Gebru, T., McMillan-Major, A., and Shmitchell, S. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" *FAccT* '21. | https://doi.org/10.1145/3442188.3445922 |
 | **Searle 1980** | Searle, J. R. "Minds, Brains, and Programs." *Behavioral and Brain Sciences*, 3(3), 417–424. | https://doi.org/10.1017/S0140525X00005756 |
 | **Turing 1950** | Turing, A. M. "Computing Machinery and Intelligence." *Mind*, 59(236), 433–460. | https://doi.org/10.1093/mind/LIX.236.433 |
+| **METR 2026** | METR. *Q4 2026 capability update*. 20 November 2026. | https://metr.org/blog/2026-11-20-q4-2026-capability-update/ |
+| **Schlatter et al. 2026** | Schlatter, J., Weinstein-Raun, B., and Ladish, J. *Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs*. Transactions on Machine Learning Research; arXiv:2509.14260v2. | https://arxiv.org/abs/2509.14260v2 |
+| **Man and Damasio 2019** | Man, K., and Damasio, A. *Homeostasis and soft robotics in the design of feeling machines*. Nature Machine Intelligence, 1, 446–452. Cited through a press report that quotes the paper: https://techxplore.com/news/2019-11-ai-chapter-machines.html | https://doi.org/10.1038/s42256-019-0103-7 |
+| **Cheng et al. 2026** | Cheng, M., et al. *Sycophantic AI decreases prosocial intentions and promotes dependence*. Science, 391, eaec8352. | https://doi.org/10.1126/science.aec8352 |
+| **Fang et al. 2025** | Fang, C. M., et al. *How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study*. arXiv:2503.17473v2. | https://arxiv.org/abs/2503.17473 |
+| **Butlin et al. 2026** | Butlin, P., et al. *Identifying indicators of consciousness in AI systems*. Trends in Cognitive Sciences, 30(6), 488–501. | https://doi.org/10.1016/j.tics.2025.10.011 |
+| **Shi et al. 2024** | Shi, H., et al. *Continual Learning of Large Language Models: A Comprehensive Survey*. arXiv:2404.16789. | https://arxiv.org/abs/2404.16789 |
+| **Pannone et al. 2024** | Pannone, A., et al. *Robust chemical analysis with graphene chemosensors and machine learning*. Nature, 634, 572–578. Cited through the university's report: https://news.engr.psu.edu/2024/das-saptarshi-ai-electronic-tongue.aspx | https://doi.org/10.1038/s41586-024-08003-w |
+| **Lee et al. 2023** | Lee, B. K., et al. *A principal odor map unifies diverse tasks in olfactory perception*. Science, 381, 999–1006. Preprint: https://www.biorxiv.org/content/10.1101/2022.09.01.504602.full.pdf | https://doi.org/10.1126/science.ade4401 |
+| **Hardman, Thuruthel, and Iida 2025** | Hardman, D., Thuruthel, T. G., and Iida, F. *Multimodal information structuring with single-layer soft skins and high-density electrical impedance tomography*. Science Robotics, 10(103), eadq2303. Cited through the university's report: https://www.cam.ac.uk/stories/robotic-skin | https://doi.org/10.1126/scirobotics.adq2303 |
+
+## Energy and physics for the AI activities note — external only
+
+Works cited in [*Artificial Intelligence and the 122 Activities of Jeevan*](../Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-AI-And-The-122-Activities-Of-Jeevan.md).
+
+| Tag | Full reference | Original location |
+|-----|----------------|-------------------|
+| **OpenStax 2016** | Ling, S. J., Sanny, J., and Moebs, W. *University Physics Volume 3*, §6.4. OpenStax. | https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom |
+| **Hudson 1970** | Hudson, W. R. *The Mixed State of Superconductors*. NASA SP-240. | https://ntrs.nasa.gov/citations/19710000941 |
+| **File and Mills 1963** | File, J., and Mills, R. G. *Observation of Persistent Current in a Superconducting Solenoid*. Physical Review Letters, 10, 93–96. Cited through Hudson 1970. | https://doi.org/10.1103/PhysRevLett.10.93 |
+| **Levy and Calvert 2021** | Levy, W. B., and Calvert, V. G. *Communication consumes 35 times more energy than computation in the human cortex, but both costs are needed to predict synapse number*. PNAS, 118(18), e2008173118. | https://pmc.ncbi.nlm.nih.gov/articles/PMC8106317 |
+| **IEA 2026** | International Energy Agency. *Key Questions on Energy and AI*, executive summary. | https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary |
+| **Genkina 2025** | Genkina, D. *Reversible Computing Escapes the Lab in 2025*. IEEE Spectrum, January 2025, updated May 2025. | https://spectrum.ieee.org/reversible-computing |
+| **Bérut et al. 2012** | Bérut, A., et al. *Experimental verification of Landauer's principle linking information and thermodynamics*. Nature, 483, 187–189. | https://doi.org/10.1038/nature10872 |
 
 ## Moral psychology and moral science ? external only
 
