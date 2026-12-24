@@ -946,6 +946,15 @@ def _study_seo_head_html(
 </script>"""
 
 
+def _plain_heading(text: str) -> str:
+    """The heading as readers see it, for titles that cannot show Markdown.
+
+    It is rendered as a heading, so a leading "1." stays text and does not start
+    a list.
+    """
+    return BeautifulSoup(markdown.markdown(f"# {text}"), "html.parser").get_text().strip()
+
+
 def convert_to_html(
     input_path: Path,
     *,
@@ -960,7 +969,7 @@ def convert_to_html(
     md_text = strip_status_for_pdf(md_text_raw) if STATUS_MD_RE.search(md_text_raw) else md_text_raw
 
     h1 = next((line[2:].strip() for line in md_text.splitlines() if line.startswith("# ")), None)
-    title = h1 or input_path.stem
+    title = _plain_heading(h1) if h1 else input_path.stem
 
     has_latex_math = contains_latex_math(md_text)
     math_segments: list[str] = []
