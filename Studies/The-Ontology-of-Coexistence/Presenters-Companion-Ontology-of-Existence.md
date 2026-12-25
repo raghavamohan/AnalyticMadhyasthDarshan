@@ -732,12 +732,12 @@ One naming point, since I have just used the words. Physicochemical, delusional,
 
 “In the sentient atom: Conduct completeness is in the form of destination of motion. Activity completeness is in the form of restfulness of effort. Constitutional completeness (the jeevan atom) is in the form of immortality of result.” — SB, p. 58
 
-Both MVD and SB use *aacharan purnata* for T3; *vyavahar purnata* appears in neither as the T3 term. Plane table: SB, p. 52. Human types by awakening: MVD, p. 160.
+Both MVD and SB use *aacharan purnata* for T3; *vyavahar purnata* appears in neither as the T3 term. Plane table: SB, p. 52. Human types by awakening: MVD, pp. 160, 219–220.
 
 ## Likely questions from the audience
 
 **Q: Can a transition reverse?**
-T1 is explicitly irreversible at the atomic level (SB, p. 92). For T2/T3 the texts emphasise directional awakening progression rather than a doctrine of relapse.
+T1 is explicitly irreversible at the atomic level (SB, p. 92). For T2/T3 the texts emphasise directional awakening progression rather than a doctrine of relapse. One backward movement is named: the deific cycle includes decline from the delusion-less deific-human to the discerning state (PS p. 91). The discerning state itself follows realisation (MVD p. 198; PS p. 138), so this is not described as a return to delusion.
 
 **Q: What distinguishes deific from divine?**
 Deific ≈ T2 (understanding settled); divine ≈ T3 (understanding proven in living proof / *pramanikta*).
@@ -769,7 +769,7 @@ The four terms for order and development are *niyati-kram* (existential progress
 
 The four planes are physicochemical, delusional, deific, and divine or complete: study §1.12.2. Order vs plane asymmetry: SB, p. 52 — two orders can share one plane; one order can span three planes.
 
-The five human types are animalistic-human, demonic-human, humane or discerning human, deific-human, and divine-human: MVD, p. 160; study §1.12.2.
+The five human types are animalistic-human, demonic-human, humane or discerning human, deific-human, and divine-human: MVD, pp. 85–86, 219–220; SB, pp. 92–94; study §1.12.2. The discerning state comes after realisation: MVD, p. 198; PS p. 138.
 
 ## Likely questions from the audience
 
@@ -777,7 +777,10 @@ The five human types are animalistic-human, demonic-human, humane or discerning 
 Because collapsing them produces false equations — “animal order = delusional plane = incomplete atom” is the classic one, and every part of it is wrong. Each vocabulary answers a different question, and the drive they describe is single.
 
 **Q: Where do the five human types sit?**
-They mark orientation within human living, distributed across planes (MVD, p. 160) — not a fifth ontology beside coexistence, and not a ranking of persons by birth.
+They mark orientation within human living, distributed across planes — not a fifth ontology beside coexistence, and not a ranking of persons by birth. The animalistic- and demonic-humans are on the delusional plane; the discerning and deific-humans are on the deific plane; the divine-human is on the divine plane (MVD, pp. 85–86, 219–220; PS pp. 91, 138; study §1.12.2).
+
+**Q: Is the discerning human still deluded?**
+No. The Hindi *bhrantabhrant* joins deluded and undeluded, but both definitions place the state after realisation: earlier delusion is now reviewed from right understanding, while life is still lived in the wealth- and progeny-motives (MVD, p. 198; PS p. 138). The deific-human differs by being delusion-less and living in the reputation-motive joined with beneficence (MVD, pp. 27, 86; SB, p. 94). How realisation deepens between the two is left open in the study's Editorial Notes.
 
 **Q: Is the delusional plane an insult?**
 No, and it is worth saying so. It is the technical name for sentient standing before realisation: the body taken as the self. It names a condition that awakening addresses, not a defect of character. Note also that an animal's narrower expression is a limitation of its bodily medium, not the specifically human error of body-identification.
