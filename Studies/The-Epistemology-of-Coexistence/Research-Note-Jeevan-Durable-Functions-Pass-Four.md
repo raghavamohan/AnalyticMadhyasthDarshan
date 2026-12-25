@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** August 16, 2026, 6:31 PM IST
+**Edited on:** December 25, 2026, 8:53 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Four of the activity-to-sphere analysis.
 
@@ -36,7 +36,7 @@ The third implication is a stopping rule. Pass Four may establish that a functio
 
 The input is the sixteen-position anonymous matrix produced in Pass Three. It contains structural tokens such as `operation:meaning_truth`, `evaluator:affected_party`, `expression:material_means`, `correction:protection_appeal`, and `continuity:reserve_reliable_provision`. It contains no member name, source ID, faculty, family term, or institution name.
 
-The [Pass-Four analysis script](../../Scripts/_analyze_jeevan_pass_four.py) translates those records deterministically. The resulting [anonymous requirement register](Research-Data-Jeevan-Pass-Four-Anonymous-Requirements.csv) has SHA-256 digest `CCE1247E38C75F69F4D83A0D14C9E164DFFAA11F738295425FC9C8E22F73E4C7`. Source names and the proposed function labels appear only in the separate [restored coverage register](Research-Data-Jeevan-Pass-Four-Restored-Coverage.csv). The [bundle diagnostics](Research-Data-Jeevan-Pass-Four-Bundle-Comparison.json) preserve counts, tests, and the comparison result.
+The [Pass-Four analysis script](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Scripts/_analyze_jeevan_pass_four.py) translates those records deterministically. The resulting [anonymous requirement register](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Four-Anonymous-Requirements.csv) has SHA-256 digest `CCE1247E38C75F69F4D83A0D14C9E164DFFAA11F738295425FC9C8E22F73E4C7`. Source names and the proposed function labels appear only in the separate [restored coverage register](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Four-Restored-Coverage.csv). The [bundle diagnostics](Research-Data-Jeevan-Pass-Four-Bundle-Comparison.json) preserve counts, tests, and the comparison result.
 
 The anonymous register uses five kinds of code:
 
@@ -327,8 +327,8 @@ Pass Four is complete when read as a derivation of functional responsibility. It
 - [*Pass-Three Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md) - the anonymous matrix, stable cores, bridges, residuals, and interfaces that constrain this pass.
 - [*Bottom-Up Pilot Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Environment-Pilot-Dossiers.md) - the original institutionalisation test and comparative-bundle plan.
 - [*From the Activity Architecture of Jeevan to Universal Human Order*](Research-Note-Jeevan-To-Universal-Human-Order.md) - the earlier five-function hypothesis now tested against the bottom-up result.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable schema and pass sequence.
-- [*Pass-Four Anonymous Requirement Register*](Research-Data-Jeevan-Pass-Four-Anonymous-Requirements.csv) - durability, unnamed-channel, interface, and scale codes for every member.
-- [*Pass-Four Restored Coverage Register*](Research-Data-Jeevan-Pass-Four-Restored-Coverage.csv) - source names and named-function memberships restored after anonymous derivation.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable schema and pass sequence.
+- [*Pass-Four Anonymous Requirement Register*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Four-Anonymous-Requirements.csv) - durability, unnamed-channel, interface, and scale codes for every member.
+- [*Pass-Four Restored Coverage Register*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Four-Restored-Coverage.csv) - source names and named-function memberships restored after anonymous derivation.
 - [*Pass-Four Bundle Diagnostics*](Research-Data-Jeevan-Pass-Four-Bundle-Comparison.json) - counts, comparison metrics, selected bundle, and interpretive limit.
 - [*Pass-Five Counterfactual Validation of the Jeevan Social Model*](Research-Note-Jeevan-Counterfactual-Validation-Pass-Five.md) - the completed equivalence, boundary, adverse-case, false-positive, and person-level validation of this result.
