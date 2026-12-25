@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** August 16, 2026, 6:31 PM IST
+**Edited on:** December 25, 2026, 8:53 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Five of the activity-to-sphere analysis.
 
@@ -44,10 +44,10 @@ The last result was a live possibility, not a result ruled out in advance. None 
 
 ### 1.2 Frozen inputs and reproducible artifacts
 
-The [Pass-Five validation script](../../Scripts/_validate_jeevan_pass_five.py) reads the Pass-Four restored coverage register and diagnostics, verifies the 122 members and the frozen B04 bundle, and computes how many activity members are exposed by each case's function set. It writes three deterministic artifacts:
+The [Pass-Five validation script](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Scripts/_validate_jeevan_pass_five.py) reads the Pass-Four restored coverage register and diagnostics, verifies the 122 members and the frozen B04 bundle, and computes how many activity members are exposed by each case's function set. It writes three deterministic artifacts:
 
-- the [validation-case register](Research-Data-Jeevan-Pass-Five-Validation-Cases.csv), with SHA-256 digest `C1A9445197E9B3A65E541D0DBB5D57C192E1972FD3B8342507EA542DA1354FC5`;
-- the [minimum-evidence protocol](Research-Data-Jeevan-Pass-Five-Evidence-Protocol.csv), with SHA-256 digest `F30FB574ADD0E37A46D90DC23C63FB4356D02FBA97CB678F9DA372AA6D39078C`; and
+- the [validation-case register](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Five-Validation-Cases.csv), with SHA-256 digest `C1A9445197E9B3A65E541D0DBB5D57C192E1972FD3B8342507EA542DA1354FC5`;
+- the [minimum-evidence protocol](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Five-Evidence-Protocol.csv), with SHA-256 digest `F30FB574ADD0E37A46D90DC23C63FB4356D02FBA97CB678F9DA372AA6D39078C`; and
 - the [validation summary](Research-Data-Jeevan-Pass-Five-Validation-Summary.json), which records scope, counts, conclusions, and the limit of the analysis.
 
 The cases are declared arguments rather than machine-generated social findings. Automation preserves their schema, relates them to the frozen member register, detects input drift, and makes the result reproducible. It does not turn interpretive judgement into empirical measurement.
@@ -235,8 +235,8 @@ The justified conclusion after five passes is therefore conditional but substant
 - [*Pass-Three Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md) - the anonymous stable cores, bridges, residuals, and interfaces.
 - [*Pass-Four Derivation of Durable Social Functions from Jeevan*](Research-Note-Jeevan-Durable-Functions-Pass-Four.md) - the five continuity channels, family-like field, and comparative bundle result placed under test here.
 - [*From the Activity Architecture of Jeevan to Universal Human Order*](Research-Note-Jeevan-To-Universal-Human-Order.md) - the central social thesis refined by the Pass-Five result.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable activity analysis and validation schema.
-- [*Pass-Five Validation Cases*](Research-Data-Jeevan-Pass-Five-Validation-Cases.csv) - the complete case specifications, observables, results, and revision routes.
-- [*Pass-Five Evidence Protocol*](Research-Data-Jeevan-Pass-Five-Evidence-Protocol.csv) - minimum observables, evaluator standpoints, false proxies, correction tests, and person-level tests for the five functions.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable activity analysis and validation schema.
+- [*Pass-Five Validation Cases*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Five-Validation-Cases.csv) - the complete case specifications, observables, results, and revision routes.
+- [*Pass-Five Evidence Protocol*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Five-Evidence-Protocol.csv) - minimum observables, evaluator standpoints, false proxies, correction tests, and person-level tests for the five functions.
 - [*Pass-Five Validation Summary*](Research-Data-Jeevan-Pass-Five-Validation-Summary.json) - reproducible counts, scope limits, and conclusions.
 - [*A Proposed External Organisation from the Activity Architecture of Jeevan*](Research-Note-Proposed-External-Organisation-From-Jeevan-Architecture.md) - the organisational synthesis of all five passes, including the proposed structure, method issues, and next steps.

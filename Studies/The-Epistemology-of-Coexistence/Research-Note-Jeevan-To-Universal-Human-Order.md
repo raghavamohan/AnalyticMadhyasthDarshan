@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** September 19, 2026, 9:30 PM IST
+**Edited on:** December 25, 2026, 8:52 PM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md).
 
@@ -298,7 +298,7 @@ Universality has two derived levels. Constitutional universals follow from the c
 - [*Pass-Four Derivation of Durable Social Functions from Jeevan*](Research-Note-Jeevan-Durable-Functions-Pass-Four.md) — the completed durability tests, five continuity channels, family-like field, and comparative institutional-bundle result.
 - [*Pass-Five Counterfactual Validation of the Jeevan Social Model*](Research-Note-Jeevan-Counterfactual-Validation-Pass-Five.md) — the completed family-equivalence, boundary, adverse-case, false-positive, and person-level tests that refine the social conclusion.
 - [*A Proposed External Organisation from the Activity Architecture of Jeevan*](Research-Note-Proposed-External-Organisation-From-Jeevan-Architecture.md) — the consolidated organisational proposal, five-pass method, findings, methodological issues, and next steps.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) — the field-level provenance, lifecycle, universality, clustering, institution-comparison, and validation schema.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) — the field-level provenance, lifecycle, universality, clustering, institution-comparison, and validation schema.
 - [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md) — knowledge, knower, error, evidence, and comparison.
 - [*Axiology: Value Theory*](../Axiology-Value-Theory/Axiology-Value-Theory.md) — the four harmonies, relationship-values, justice, evaluation, and public-evidence problems.
 - [*Family Relationships and Values*](../Family-Relationships-And-Values/Family-Relationships-And-Values.md) — family, need, prosperity, work, education-*sanskar*, and the limits of the family account.
