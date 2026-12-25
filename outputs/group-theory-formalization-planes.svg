@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" role="img" aria-labelledby="t d" font-family="Calibri, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Cycles inside planes, one-way steps between them</title>
+  <desc id="d">Three planes drawn as boxes that each contain a cycle, followed by a fourth box, release, that contains none. One-way arrows lead from each box to the next: constitutional completeness, activity completeness and conduct completeness. In the first cycle the material and biological orders pass into each other, in the second the animal order and the deluded human being, in the third the discerning and the deific human being. A band beneath all four boxes is the ground, which takes part in no change.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a6a00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="430" fill="#ffffff"/>
+
+  <!-- ground -->
+  <rect x="24" y="318" width="1032" height="50" rx="8" fill="#eef2f7" stroke="#9fb0c4"/>
+  <text x="540" y="348" text-anchor="middle" font-size="18" fill="#22344c"><tspan font-weight="700">The ground (</tspan><tspan font-weight="700" font-style="italic">satta</tspan><tspan font-weight="700">)</tspan>: present everywhere, the same everywhere, takes part in no change</text>
+
+  <!-- planes -->
+  <g fill="#ffffff" stroke="#1f3a5f" stroke-width="2">
+    <rect x="24" y="66" width="216" height="232" rx="14"/>
+    <rect x="304" y="66" width="192" height="232" rx="14"/>
+    <rect x="584" y="66" width="192" height="232" rx="14"/>
+    <rect x="864" y="66" width="192" height="232" rx="14" stroke-dasharray="7 5"/>
+  </g>
+
+  <g text-anchor="middle" fill="#1f3a5f">
+    <text x="132" y="96" font-size="19" font-weight="700">Biological plane</text>
+    <text x="132" y="118" font-size="16" font-style="italic">pranapad chakra</text>
+    <text x="400" y="96" font-size="19" font-weight="700">Delusion plane</text>
+    <text x="400" y="118" font-size="16" font-style="italic">bhrantipad chakra</text>
+    <text x="680" y="96" font-size="19" font-weight="700">Deific plane</text>
+    <text x="680" y="118" font-size="16" font-style="italic">devapad chakra</text>
+    <text x="960" y="96" font-size="19" font-weight="700">Release</text>
+    <text x="960" y="118" font-size="16" font-style="italic">pad-mukti</text>
+  </g>
+
+  <!-- cycle 1: two named stations -->
+  <g fill="none" stroke="#1f3a5f" stroke-width="2.4">
+    <path d="M88 172 C104 144 160 144 176 172" marker-end="url(#a)"/>
+    <path d="M176 236 C160 264 104 264 88 236" marker-end="url(#a)"/>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#22344c">
+    <text x="80" y="200">material</text>
+    <text x="80" y="219">order</text>
+    <text x="185" y="200">biological</text>
+    <text x="185" y="219">order</text>
+  </g>
+
+  <!-- cycles 2 and 3: two named stations each -->
+  <g fill="none" stroke="#1f3a5f" stroke-width="2.4">
+    <path d="M356 172 C372 144 428 144 444 172" marker-end="url(#a)"/>
+    <path d="M444 236 C428 264 372 264 356 236" marker-end="url(#a)"/>
+    <path d="M636 172 C652 144 708 144 724 172" marker-end="url(#a)"/>
+    <path d="M724 236 C708 264 652 264 636 236" marker-end="url(#a)"/>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#22344c">
+    <text x="349" y="200">animal</text>
+    <text x="349" y="219">order</text>
+    <text x="452" y="200">deluded</text>
+    <text x="452" y="219">human</text>
+    <text x="629" y="200">discerning</text>
+    <text x="629" y="219">human</text>
+    <text x="734" y="200">deific</text>
+    <text x="734" y="219">human</text>
+  </g>
+
+  <!-- release -->
+  <circle cx="960" cy="196" r="7" fill="#1f3a5f"/>
+  <text x="960" y="230" text-anchor="middle" font-size="16" fill="#22344c">no cycle</text>
+
+  <!-- one-way steps -->
+  <g stroke="#9a6a00" stroke-width="4" fill="none">
+    <path d="M242 208 L301 208" marker-end="url(#g)"/>
+    <path d="M498 208 L581 208" marker-end="url(#g)"/>
+    <path d="M778 208 L861 208" marker-end="url(#g)"/>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#7a5400" font-weight="700">
+    <text x="272" y="34">constitutional completeness</text>
+    <text x="540" y="34">activity completeness</text>
+    <text x="820" y="34">conduct completeness</text>
+  </g>
+  <g stroke="#9a6a00" stroke-width="1.3" stroke-dasharray="3 4">
+    <path d="M272 42 L272 196"/>
+    <path d="M540 42 L540 196"/>
+    <path d="M820 42 L820 196"/>
+  </g>
+
+  <!-- key -->
+  <text x="24" y="404" font-size="16.5" fill="#1f3a5f"><tspan font-weight="700">Inside a box</tspan>, changes can be gone round. Groups apply here.</text>
+  <text x="556" y="404" font-size="16.5" fill="#7a5400"><tspan font-weight="700">Between boxes</tspan>, there is no way back. An order applies here.</text>
+</svg>
