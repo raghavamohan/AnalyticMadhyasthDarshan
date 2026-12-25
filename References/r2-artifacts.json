@@ -563,11 +563,11 @@
         "status": "active-working-translation"
       },
       "source": {
-        "bytes": 1428798,
+        "bytes": 1429616,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
         "notes": "Generated from References/Madhyasth-Darshan/KD-Karm-Darshan-English/KD-Karm-Darshan-English.md for page-aligned working review.",
-        "sha256": "511ebd0d03f283df30fadaff6c9e0047651e3f2dfdc5d5cdfa8fab47bf3f5e51",
+        "sha256": "fa5c7350481528d3e7ce33c0972974e7991ca51f791b6774483d034f88fb7dba",
         "urls": []
       },
       "state": "git-retained",
@@ -588,11 +588,11 @@
         "status": "active-working-translation"
       },
       "source": {
-        "bytes": 11879671,
+        "bytes": 11880121,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
         "notes": "Generated from the retained Hindi source PDF and page-aligned English working PDF for translation review.",
-        "sha256": "e2959a22883b871f3f5ef2e54d455986959422d0228c48d209b58c5400c8eac6",
+        "sha256": "d216815af5152f84aa3cd6a0fa9f123b3ba0436d78b1e9fccfa568fb76955b3d",
         "urls": []
       },
       "state": "git-retained",
