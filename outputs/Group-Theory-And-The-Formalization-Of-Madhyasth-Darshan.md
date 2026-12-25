@@ -71,7 +71,7 @@ The best support for the idea is one short passage: "The outcome of motion and r
 
 Three things stand in the way. First, the rule does not close on three members. It forces effort done twice, motion done twice and result done twice to be one and the same thing, which is none of the three (Appendix B.2). The full group has eight members, or [four](https://en.wikipedia.org/wiki/Klein_four-group) if order is ignored. With four members, effort applied twice amounts to nothing; with eight, effort applied four times does. The texts say that repeated effort adds up: a boulder breaks through "the cumulative effect of all preceding strikes" (JV, p. 106). Second, the rule treats its three members alike, so they could change places without anyone noticing. The texts give each its own end: the destination of motion, the restfulness of effort and the immortality of result (SB, p. 58). Third, the parallel passage gives one of the pairs in the opposite order (SB, p. 58), so the agreement with Hamilton's rule is probably an accident of wording.
 
-What remains is worth keeping. It is a relation with three places, in which any two settle the third, as voltage and current settle resistance. The State-Dynamic Model already treats effort, motion and result as three sides of one activity (§1.3 there). A group would add only members that no text names. §4.4 gives the three their place in the model.
+What remains is worth keeping. It is a relation with three places, in which any two settle the third, as voltage and current settle resistance. The State-Dynamic Model already treats effort, motion and result as three sides of one activity (§1.3 there). A group would add only members that no text names. §4.4 gives the three their place in the model. In the making of goods they can even be counted, as days of work, pace of work and amount made ([Exchange and Value as a Network of Changes](Exchange-And-Value-As-A-Network-Of-Changes.md), §5.2).
 
 ### 3.4 What a group cannot express: completion and regulation
 
@@ -335,7 +335,7 @@ Some passages fix the kind of an atom by the number of its particles (SB, pp. 58
 
 Exchange "free from profit and loss" (MVD, p. 269) can be given an exact meaning: nobody gains by going round any loop of exchanges. This is so precisely when all the rates come from one measure of value (Appendix B.4). The same algebra says that there is no net gain of voltage round a circuit, and it is how [traders recognise](https://plus.maths.org/content/its-economy-stupid) that nothing can be made from a chain of currencies.
 
-The condition has two blind spots. The measure is fixed only up to scale, so if everything is over-valued alike, no loop reveals it. And a wrong rate in an exchange that lies on no loop leaves no sign. Trading alone can therefore show that rates agree with one another, but not that they are right. The texts draw the line in the same place. Such exchange succeeds only when it is "based on object-value and labour-value" (same page), and justice asks for evaluation and mutual satisfaction as well.
+The condition has two blind spots. The measure is fixed only up to scale, so if everything is over-valued alike, no loop reveals it. And a wrong rate in an exchange that lies on no loop leaves no sign. Trading alone can therefore show that rates agree with one another, but not that they are right. The gap is wider than these two cases, since any price list passes the test, whatever profit its prices contain. Only the work of making shows which rates are right ([Exchange and Value as a Network of Changes](Exchange-And-Value-As-A-Network-Of-Changes.md), §5.4). The texts draw the line in the same place. Such exchange succeeds only when it is "based on object-value and labour-value" (same page), and justice asks for evaluation and mutual satisfaction as well.
 
 ### 5.5 Five faculties need exactly four harmonies
 
@@ -448,7 +448,7 @@ Smaller additions follow for the other studies. Two of them have since been made
 
 1. Have the model of §4 and the questions of §8 reviewed by someone who knows the Hindi texts.
 2. Write out the material and biological part: its kinds, its changes, conservation, and the first of the three cycles. This needs no claim about *jeevan*. A first draft is in [The Material and Biological Orders as a Network of Changes](The-Material-And-Biological-Orders-As-A-Network-Of-Changes.md).
-3. Add exchange and value, where the mathematics is standard and the texts are full.
+3. Add exchange and value, where the mathematics is standard and the texts are full. A first draft is in [Exchange and Value as a Network of Changes](Exchange-And-Value-As-A-Network-Of-Changes.md).
 4. Add completion and *jeevan* after that, stated as what *jeevan* receives and which changes it opens.
 5. Work out the person and the society (§§4.6 to 4.12) last, since they depend on everything before them and are the least tested.
 6. Keep resemblances of number and analogies out of the evidence throughout.
