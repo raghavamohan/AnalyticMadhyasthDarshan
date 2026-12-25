@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" role="img" aria-labelledby="t d" font-family="Calibri, 'Segoe UI', Arial, sans-serif">
+  <title id="t">What jeevan takes in and what it opens, and how it joins and leaves a body</title>
+  <desc id="d">The upper part shows a body on the left and jeevan on the right. The body has changes that go by themselves, such as digestion and repair, and changes that wait, such as eating, moving, speaking, making and giving back. Signals pass from the body to jeevan, and jeevan opens some of the changes that wait. Jeevan has five faculties, each with one activity that takes in and one that gives out: mun has tasting and selection, vritti weighing and analysis, chitta contemplation and picturing, buddhi enlightenment and resolve, atma realisation and authenticity. Tasting, half of weighing, selection, analysis and picturing are shaded, because they are at work before awakening. From the right, existence, which never changes, reaches the atma. The lower part shows two rounds. Matter becomes a complete atom by completion, one way only. This jeevan is free, joins a body, and at parting is free again. Matter also becomes a body by lineage, the body lives while it is joined, and at parting its remains go back to matter. All of it stands on the ground.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a6a00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="660" fill="#ffffff"/>
+
+  <!-- ground -->
+  <rect x="24" y="594" width="1032" height="50" rx="8" fill="#eef2f7" stroke="#9fb0c4"/>
+  <text x="540" y="625" text-anchor="middle" font-size="18" fill="#22344c"><tspan font-weight="700">The ground (</tspan><tspan font-weight="700" font-style="italic">satta</tspan><tspan font-weight="700">)</tspan>: present in every change, altered by none, counted in none</text>
+
+  <!-- the body -->
+  <rect x="24" y="24" width="262" height="268" rx="10" fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="155" y="52" text-anchor="middle" font-size="19" font-weight="700" fill="#22344c">Body</text>
+  <rect x="40" y="66" width="230" height="86" rx="8" fill="#ffffff" stroke="#9fb0c4" stroke-width="1.5"/>
+  <rect x="40" y="166" width="230" height="110" rx="8" fill="#ffffff" stroke="#9a6a00" stroke-width="2" stroke-dasharray="7 5"/>
+  <g text-anchor="middle" font-size="17" fill="#22344c">
+    <text x="155" y="92" font-weight="700">Changes that go</text>
+    <text x="155" y="113" font-weight="700">by themselves</text>
+    <text x="155" y="138">digestion, repair</text>
+    <text x="155" y="190" font-weight="700">Changes that wait</text>
+    <text x="155" y="211" font-weight="700">until they are opened</text>
+    <text x="155" y="236">eating, moving, speaking,</text>
+    <text x="155" y="257">making, giving back</text>
+  </g>
+
+  <!-- jeevan -->
+  <rect x="412" y="24" width="520" height="268" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2"/>
+  <text x="672" y="52" text-anchor="middle" font-size="19" fill="#22344c"><tspan font-weight="700" font-style="italic">Jeevan</tspan>, one complete atom</text>
+  <g text-anchor="middle" font-size="17" font-style="italic" fill="#22344c">
+    <text x="474" y="82">mun</text>
+    <text x="573" y="82">vritti</text>
+    <text x="672" y="82">chitta</text>
+    <text x="771" y="82">buddhi</text>
+    <text x="870" y="82">atma</text>
+  </g>
+  <g stroke="#9a6a00" stroke-width="1.5">
+    <rect x="426" y="92" width="96" height="52" rx="6" fill="#f3dca6"/>
+    <rect x="525" y="92" width="96" height="52" rx="6" fill="#ffffff"/>
+    <path d="M531 92 H573 V144 H531 A6 6 0 0 1 525 138 V98 A6 6 0 0 1 531 92 z" fill="#f3dca6" stroke="none"/>
+    <rect x="525" y="92" width="96" height="52" rx="6" fill="none"/>
+    <rect x="624" y="92" width="96" height="52" rx="6" fill="#ffffff"/>
+    <rect x="723" y="92" width="96" height="52" rx="6" fill="#ffffff"/>
+    <rect x="822" y="92" width="96" height="52" rx="6" fill="#ffffff"/>
+    <rect x="426" y="188" width="96" height="52" rx="6" fill="#f3dca6"/>
+    <rect x="525" y="188" width="96" height="52" rx="6" fill="#f3dca6"/>
+    <rect x="624" y="188" width="96" height="52" rx="6" fill="#f3dca6"/>
+    <rect x="723" y="188" width="96" height="52" rx="6" fill="#ffffff"/>
+    <rect x="822" y="188" width="96" height="52" rx="6" fill="#ffffff"/>
+  </g>
+  <g text-anchor="middle" font-size="15" fill="#22344c">
+    <text x="474" y="123">tasting</text>
+    <text x="573" y="123">weighing</text>
+    <text x="672" y="123">contemplation</text>
+    <text x="771" y="123">enlightenment</text>
+    <text x="870" y="123">realisation</text>
+    <text x="474" y="219">selection</text>
+    <text x="573" y="219">analysis</text>
+    <text x="672" y="219">picturing</text>
+    <text x="771" y="219">resolve</text>
+    <text x="870" y="219">authenticity</text>
+  </g>
+  <g fill="none" stroke="#1f3a5f" stroke-width="2.4">
+    <path d="M430 156 H590" marker-end="url(#a)"/>
+    <path d="M590 178 H430" marker-end="url(#a)"/>
+  </g>
+  <g font-size="16" fill="#22344c">
+    <text x="602" y="161"><tspan font-weight="700">taking in</tspan>: strength, state</text>
+    <text x="602" y="181"><tspan font-weight="700">giving out</tspan>: power, motion</text>
+  </g>
+  <rect x="426" y="256" width="22" height="18" rx="3" fill="#f3dca6" stroke="#9a6a00" stroke-width="1.5"/>
+  <text x="456" y="271" font-size="16" fill="#22344c">at work before awakening</text>
+  <rect x="652" y="256" width="22" height="18" rx="3" fill="#ffffff" stroke="#9a6a00" stroke-width="1.5"/>
+  <text x="682" y="271" font-size="16" fill="#22344c">only once awakened</text>
+
+  <!-- between body and jeevan -->
+  <g fill="none" stroke-width="3">
+    <path d="M288 118 H408" stroke="#1f3a5f" marker-end="url(#a)"/>
+    <path d="M410 214 H276" stroke="#9a6a00" marker-end="url(#g)"/>
+  </g>
+  <g text-anchor="middle" font-size="17" fill="#22344c">
+    <text x="348" y="106" font-weight="700">3 receiving</text>
+    <text x="348" y="140" font-size="15">via the brain</text>
+    <text x="350" y="202" font-weight="700">4 opening</text>
+  </g>
+
+  <!-- existence -->
+  <rect x="966" y="74" width="90" height="88" rx="8" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+  <g text-anchor="middle" font-size="16" fill="#22344c">
+    <text x="1011" y="102" font-weight="700">Existence,</text>
+    <text x="1011" y="124">which never</text>
+    <text x="1011" y="146">changes</text>
+  </g>
+  <path d="M964 118 H924" fill="none" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- lower part: the two rounds -->
+  <g fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2">
+    <rect x="24" y="400" width="140" height="72" rx="10"/>
+    <rect x="352" y="476" width="150" height="52" rx="10"/>
+    <rect x="916" y="476" width="140" height="52" rx="10"/>
+  </g>
+  <rect x="352" y="344" width="150" height="52" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2"/>
+  <rect x="622" y="328" width="196" height="216" rx="12" fill="#ffffff" stroke="#4a5c74" stroke-width="2" stroke-dasharray="2 4"/>
+  <rect x="642" y="344" width="156" height="52" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2"/>
+  <rect x="642" y="476" width="156" height="52" rx="10" fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2"/>
+  <g text-anchor="middle" font-size="18" fill="#22344c">
+    <text x="94" y="442" font-weight="700">Matter</text>
+    <text x="427" y="376"><tspan font-weight="700" font-style="italic">Jeevan</tspan>, free</text>
+    <text x="427" y="508" font-weight="700">Body, formed</text>
+    <text x="720" y="376"><tspan font-weight="700" font-style="italic">Jeevan</tspan>, joined</text>
+    <text x="720" y="508" font-weight="700">Living body</text>
+    <text x="986" y="508" font-weight="700">Remains</text>
+    <text x="720" y="431" font-size="17">an animal</text>
+    <text x="720" y="453" font-size="17">or a human being</text>
+  </g>
+  <g fill="none" stroke-width="3">
+    <path d="M94 398 V370 H348" stroke="#9a6a00" marker-end="url(#g)"/>
+    <path d="M94 474 V502 H348" stroke="#1f3a5f" marker-end="url(#a)"/>
+    <path d="M504 370 H638" stroke="#9a6a00" marker-end="url(#g)"/>
+    <path d="M504 502 H638" stroke="#1f3a5f" marker-end="url(#a)"/>
+    <path d="M800 502 H912" stroke="#1f3a5f" marker-end="url(#a)"/>
+    <path d="M800 370 H856 V314 H427 V340" stroke="#9a6a00" marker-end="url(#g)"/>
+    <path d="M986 530 V568 H52 V476" stroke="#1f3a5f" marker-end="url(#a)"/>
+  </g>
+  <g font-size="17" fill="#22344c" text-anchor="middle">
+    <text x="222" y="360"><tspan font-weight="700">1 completion</tspan>, one way</text>
+    <text x="226" y="492">by lineage</text>
+    <text x="571" y="442" font-weight="700">2 joining</text>
+    <text x="872" y="442" font-weight="700">5 parting</text>
+    <text x="640" y="562" font-size="16">falls apart</text>
+  </g>
+  <g fill="none" stroke="#4a5c74" stroke-width="2" stroke-dasharray="2 4">
+    <path d="M571 424 V376"/>
+    <path d="M571 450 V496"/>
+    <path d="M862 424 V376"/>
+    <path d="M862 450 V496"/>
+  </g>
+</svg>

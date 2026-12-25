@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 730" role="img" aria-labelledby="t d" font-family="Calibri, 'Segoe UI', Arial, sans-serif">
+  <title id="t">The whole: the lead from within, the tens, and the round of supply</title>
+  <desc id="d">At the top the lead runs from existence, which never changes, through atma, buddhi, chitta, vritti and mun to the body. Truth is held at the joint of atma and buddhi, dharma at the joint of buddhi and chitta, and justice at the joint of chitta and vritti. Each first shows one joint further out: truth as a glimpse, dharma in thought and justice in behaviour. In the middle a person stands inside a family of ten, ten families, a village and all people. The person's acts open production, exchange, health, giving back, justice, birth and education. At the bottom supply runs from fertile soil to plants, animals and goods and up to the people, and used goods go back to the soil by giving back. Under everything lies the ground, satta, which is present in every change and altered by none.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a6a00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="730" fill="#ffffff"/>
+
+  <!-- the lead -->
+  <text x="24" y="30" font-size="18" font-weight="700" fill="#7a5400">The lead runs from what never changes into acts</text>
+  <g fill="#fdf8ec" stroke="#9a6a00" stroke-width="2">
+    <rect x="206" y="44" width="100" height="48" rx="8"/>
+    <rect x="342" y="44" width="100" height="48" rx="8"/>
+    <rect x="478" y="44" width="100" height="48" rx="8"/>
+    <rect x="614" y="44" width="100" height="48" rx="8"/>
+    <rect x="750" y="44" width="100" height="48" rx="8"/>
+  </g>
+  <rect x="24" y="44" width="146" height="48" rx="8" fill="#ffffff" stroke="#9a6a00" stroke-width="2"/>
+  <rect x="886" y="44" width="170" height="48" rx="8" fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2"/>
+  <g text-anchor="middle" font-size="18" fill="#22344c">
+    <text x="97" y="74" font-weight="700">Existence</text>
+    <text x="256" y="74" font-style="italic">atma</text>
+    <text x="392" y="74" font-style="italic">buddhi</text>
+    <text x="528" y="74" font-style="italic">chitta</text>
+    <text x="664" y="74" font-style="italic">vritti</text>
+    <text x="800" y="74" font-style="italic">mun</text>
+    <text x="971" y="74" font-weight="700">Body</text>
+  </g>
+  <g fill="none" stroke="#9a6a00" stroke-width="3">
+    <path d="M172 68 H202" marker-end="url(#g)"/>
+    <path d="M308 68 H338" marker-end="url(#g)"/>
+    <path d="M444 68 H474" marker-end="url(#g)"/>
+    <path d="M580 68 H610" marker-end="url(#g)"/>
+    <path d="M716 68 H746" marker-end="url(#g)"/>
+    <path d="M852 68 H882" marker-end="url(#g)"/>
+  </g>
+  <g font-size="16" fill="#22344c">
+    <text x="24" y="118" font-weight="700">held at this joint</text>
+    <text x="24" y="142" font-weight="700">first shows at this joint</text>
+    <g text-anchor="middle">
+      <text x="324" y="118">truth</text>
+      <text x="460" y="118" font-style="italic">dharma</text>
+      <text x="596" y="118">justice</text>
+      <text x="460" y="142">truth, a glimpse</text>
+      <text x="596" y="142"><tspan font-style="italic">dharma</tspan>, in thought</text>
+      <text x="732" y="142">justice, in conduct</text>
+      <text x="868" y="142">law, in work</text>
+    </g>
+  </g>
+
+  <!-- the tens -->
+  <g fill="none" stroke="#1f3a5f" stroke-width="2">
+    <rect x="470" y="170" width="586" height="300" rx="14" fill="#f5f8fc"/>
+    <rect x="502" y="224" width="522" height="232" rx="12" fill="#ffffff"/>
+    <rect x="530" y="260" width="466" height="184" rx="11" fill="#f5f8fc"/>
+    <rect x="558" y="296" width="410" height="136" rx="10" fill="#ffffff"/>
+  </g>
+  <rect x="586" y="332" width="330" height="86" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2.4"/>
+  <g font-size="17" fill="#22344c">
+    <text x="488" y="194" font-weight="700">All people: undivided society, universal order</text>
+    <text x="488" y="215" font-size="16">the tenth tier, with six tiers between it and the village</text>
+    <text x="520" y="249" font-weight="700">Village: a hundred families</text>
+    <text x="548" y="285" font-weight="700">Ten families</text>
+    <text x="576" y="321" font-weight="700">Family: ten people</text>
+  </g>
+  <g text-anchor="middle" font-size="17" fill="#22344c">
+    <text x="751" y="362" font-weight="700">A person</text>
+    <text x="751" y="385">acts rightly towards others</text>
+    <text x="751" y="406">and judges rightly what they do</text>
+  </g>
+  <path d="M1040 94 V375 H920" fill="none" stroke="#9a6a00" stroke-width="3" marker-end="url(#g)"/>
+
+  <!-- what people open -->
+  <rect x="24" y="170" width="380" height="300" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="214" y="200" text-anchor="middle" font-size="19" font-weight="700" fill="#22344c">Changes that people open</text>
+  <g font-size="17" fill="#22344c">
+    <text x="44" y="236"><tspan font-weight="700">7 Production</tspan>: goods from plants</text>
+    <text x="44" y="268"><tspan font-weight="700">8 Exchange</tspan>: goods reach those in need</text>
+    <text x="44" y="300"><tspan font-weight="700">9 Health</tspan>: the tired are restored</text>
+    <text x="44" y="332"><tspan font-weight="700">10 Giving back</tspan>: what is used feeds the soil</text>
+    <text x="44" y="364"><tspan font-weight="700">11 Justice</tspan>: relations are put right</text>
+    <text x="44" y="396"><tspan font-weight="700">12 Birth</tspan>: a free <tspan font-style="italic">jeevan</tspan> has a new body</text>
+    <text x="44" y="428"><tspan font-weight="700">13 Education</tspan>: a child comes to understand</text>
+  </g>
+  <path d="M584 375 H410" fill="none" stroke="#9a6a00" stroke-width="3" marker-end="url(#g)"/>
+  <text x="437" y="364" text-anchor="middle" font-size="17" font-weight="700" fill="#7a5400">acts</text>
+
+  <!-- supply -->
+  <text x="24" y="508" font-size="18" font-weight="700" fill="#1f3a5f">Supply runs up from the soil</text>
+  <g fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2">
+    <rect x="24" y="534" width="160" height="54" rx="10"/>
+    <rect x="250" y="534" width="120" height="54" rx="10"/>
+    <rect x="436" y="534" width="120" height="54" rx="10"/>
+    <rect x="650" y="534" width="130" height="54" rx="10"/>
+    <rect x="906" y="534" width="150" height="54" rx="10"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="700" fill="#22344c">
+    <text x="104" y="567">Fertile soil</text>
+    <text x="310" y="567">Plants</text>
+    <text x="496" y="567">Animals</text>
+    <text x="715" y="567">Goods</text>
+    <text x="981" y="567">Used goods</text>
+  </g>
+  <g fill="none" stroke="#1f3a5f" stroke-width="3">
+    <path d="M186 561 H246" marker-end="url(#a)"/>
+    <path d="M372 561 H432" marker-end="url(#a)"/>
+    <path d="M715 532 V474" marker-end="url(#a)"/>
+    <path d="M981 472 V530" marker-end="url(#a)"/>
+    <path d="M496 590 V612 H134 V592" marker-end="url(#a)"/>
+    <path d="M310 590 V612"/>
+  </g>
+  <g fill="none" stroke="#9a6a00" stroke-width="3">
+    <path d="M340 532 V514 H690 V530" marker-end="url(#g)"/>
+    <path d="M981 590 V640 H70 V592" marker-end="url(#g)"/>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#22344c">
+    <text x="215" y="551">1</text>
+    <text x="402" y="551">4, 5</text>
+    <text x="590" y="507" fill="#7a5400" font-weight="700">7</text>
+    <text x="748" y="508">8, 9</text>
+    <text x="1004" y="508">use</text>
+    <text x="222" y="606">2, 3, 6</text>
+    <text x="640" y="633" fill="#7a5400" font-weight="700">10 giving back</text>
+  </g>
+
+  <!-- ground -->
+  <rect x="24" y="664" width="1032" height="48" rx="8" fill="#eef2f7" stroke="#9fb0c4"/>
+  <text x="540" y="694" text-anchor="middle" font-size="18" fill="#22344c"><tspan font-weight="700">The ground (</tspan><tspan font-weight="700" font-style="italic">satta</tspan><tspan font-weight="700">)</tspan>: present in every change, altered by none, counted in none</text>
+</svg>
