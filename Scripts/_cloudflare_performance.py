@@ -2888,7 +2888,7 @@ def verify_web_analytics_loader() -> tuple[bool, list[str]]:
     """Confirm published catalog and reader HTML embed the compiled Insights loader."""
     issues: list[str] = []
     marker = "<script data-amd-analytics>"
-    token = "d0ff8fdbff3b4fe39838c048896422ae"
+    token = "ca86e6b8fd714e4984bb4aa854c4098f"
     for url in (CATALOG_URL, ONTOLOGY_READER_URL):
         try:
             status, content_type, body = _public_probe(url, "AMD-Analytics-Audit/1.0")

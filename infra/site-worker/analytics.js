@@ -52,6 +52,8 @@
   beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   // Public site identifier, not an API credential. Manual installation posts to
   // cloudflareinsights.com, outside our immutable site's request router.
-  beacon.setAttribute('data-cf-beacon', JSON.stringify({token: 'd0ff8fdbff3b4fe39838c048896422ae', spa: false}));
+  // Host-bound Web Analytics site (auto_install=false). The older zone-bound
+  // site token cannot ingest these posts after the Worker/no-transform cutover.
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({token: 'ca86e6b8fd714e4984bb4aa854c4098f', spa: false}));
   document.head.appendChild(beacon);
 })();
