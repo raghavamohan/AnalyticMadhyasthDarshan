@@ -116,6 +116,15 @@ def test_study_toolbar_is_two_rows_without_the_study_title() -> None:
     assert "flex-wrap: nowrap;" in html
 
 
+def test_page_titles_show_no_markdown_marks() -> None:
+    html = _study_html("# 1. The Pairs of *Jeevan* & `Code`\n\nParagraph.\n")
+    plain = "1. The Pairs of Jeevan &amp; Code"
+    assert f"<title>{plain}</title>" in html
+    assert f'<meta property="og:title" content="{plain}"/>' in html
+    assert f'<meta name="twitter:title" content="{plain}"/>' in html
+    assert "study=1.%20The%20Pairs%20of%20Jeevan" in html
+
+
 def main() -> int:
     tests = [
         test_study_screen_text_uses_the_full_reading_column,
@@ -124,6 +133,7 @@ def main() -> int:
         test_study_reading_key_follows_contents,
         test_study_contents_remains_a_native_fallback_before_the_reading_key,
         test_study_toolbar_is_two_rows_without_the_study_title,
+        test_page_titles_show_no_markdown_marks,
     ]
     failed = 0
     for test in tests:
