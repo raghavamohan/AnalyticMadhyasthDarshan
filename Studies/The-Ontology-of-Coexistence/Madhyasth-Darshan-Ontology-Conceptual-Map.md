@@ -1,6 +1,6 @@
 # Madhyasth Darshan Ontology: A Core Conceptual Map and Primary-Text Guide
 
-**Edited on:** September 20, 2026, 9:48 AM IST
+**Edited on:** December 25, 2026, 7:43 AM IST
 
 This study aid presents the core ontological architecture of Madhyasth Darshan as a single map. It is intended for repeated study: first follow the large structure in the figure, then use the numbered reading guide to locate each concept in the primary texts. The figure follows the shortest path from coexistence to humane fulfilment; a final classification key explicitly maps the value families, karma, terms for order and development, planes, human types, evaluative perspectives, social systems, and evidence standards that would overload one diagram.
 
@@ -166,9 +166,9 @@ The ten are enumerated in finer grain as named positions at each faculty, whose 
 
 **Concept.** An order identifies what kind of manifestation a unit participates in; a plane identifies the developmental standing reached. The four planes are physicochemical, delusional, deific, and divine or complete.
 
-**Primary pointers.** SB, p. 52; MVD, p. 160.
+**Primary pointers.** SB, pp. 52, 92–94; MVD, pp. 27, 85–86, 160, 198, 219–220, 286; PS, pp. 75, 91, 138.
 
-**Read for.** Why the knowledge order spans more than one plane; why animal bodily limitation and human body-identification must not be treated as the same mechanism even where both stand before awakening; and how activity and conduct completeness define the deific and divine planes.
+**Read for.** Why the knowledge order spans more than one plane; why animal bodily limitation and human body-identification must not be treated as the same mechanism even where both stand before awakening; how activity and conduct completeness define the deific and divine planes; and why the discerning human, having attained realisation, stands on the deific plane.
 
 ### 16. Regulation, law, justice, and orderliness
 
@@ -263,9 +263,9 @@ The five human types classify consciousness and conduct, not biological species 
 |---|---|
 | Animalistic-human | Delusional plane; T1 only; conduct organised around bodily sensitivity |
 | Demonic-human | Delusional plane; T1 only; grouped with the animalistic type at this level because both remain body-identified |
-| Humane or discerning human | Awakening progression is becoming established; knowing and believing increasingly guide conduct |
-| Deific-human | T2; realisation and resolution |
-| Divine-human | T3; authentic conduct and living proof in humane tradition |
+| Humane or discerning human | Deific plane; T2; realisation attained and earlier delusion reviewed, while the wealth- and progeny-motives continue |
+| Deific-human | Deific plane; T2; delusion-less realisation and resolution, with beneficence joined to the reputation-motive |
+| Divine-human | Divine plane; T3; authentic conduct and living proof in humane tradition |
 
 An animal's hope-bound species-conformant expression is a limitation of its bodily medium, not the specifically human error of body-identification (§1.12.2).
 
@@ -334,4 +334,4 @@ For a detailed critical and comparative treatment, see [*The Ontology of Coexist
 - **KD** — A. Nagraj, [*Manav Karm Darshan — Working English Rendering*](../../References/Madhyasth-Darshan/KD-Karm-Darshan-English/KD-Karm-Darshan-English.pdf). Use the Part 3 subsection and printed-page pointers above; this is a working rendering rather than a published English translation.
 - **AVD** — A. Nagraj, [*Adhyatmvad* (*Realisation Centred Spiritualism*)](https://analyticmadhyasthdarshan.org/References/Madhyasth-Darshan/AVD-Adhyatmvad.docx.pdf), English translation by Sanjeev Chopra — work in progress. Used for the tabulated enumeration of the conducts of awakened *jeevan*; definitions are taken from MVD. The state–strength and motion–power relation follows the Hindi headings and KD §3.8, p. 84, because AVD's English headings are reversed in places.
 - **YAT** — A. Nagraj, [“Yatharthata, Vastavikta, Satyata”](https://originals.madhyasth.org/avdharna/yatharth). Cited for the three complementary truths in concept 3.
-- **PS** — A. Nagraj, *Paribhasha Samhita*, Hindi, third edition 2012, printing 2016; [official publications](https://originals.madhyasth.org/granth/published) and [source collection](https://u.pcloud.link/publink/show?code=kZ6Gm05ZfUbbDBW8fKmKB9ejvrO6cSRnRRH7), file `15_paribhasha_sanhita_2015_ocr.pdf`. Cited for the faculty account (printed pp. 40–41), humane conduct and the thirty-value classification (printed pp. 151, 154). Printed page + 8 gives the PDF position.
+- **PS** — A. Nagraj, *Paribhasha Samhita*, Hindi, third edition 2012, printing 2016; [official publications](https://originals.madhyasth.org/granth/published) and [source collection](https://u.pcloud.link/publink/show?code=kZ6Gm05ZfUbbDBW8fKmKB9ejvrO6cSRnRRH7), file `15_paribhasha_sanhita_2015_ocr.pdf`. Cited for the faculty account (printed pp. 40–41), awakening progression, the discerning state, and the deific cycle (printed pp. 75, 91, 138), humane conduct and the thirty-value classification (printed pp. 151, 154). Printed page + 8 gives the PDF position.
