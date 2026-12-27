@@ -1,10 +1,10 @@
-"""Machine checks behind the note on the material and biological orders as a network of changes.
+"""Checks on matter and life, for the book "A Formalization of Madhyasth Darshan" (Appendix C.2).
 
-Run:  python material-biological-network-checks.py      (about ten seconds)
+Run:  python matter-and-life.py      (about ten seconds)
 Needs numpy, scipy, networkx, sympy.
 
 The worked example uses real substances as stand-ins. Glucose stands for the nourishment-element,
-glycine for the composition-element, and a cell is one unit of each. The choice is this note's own.
+glycine for the composition-element, and a cell is one unit of each. The choice is the book's own.
 """
 import itertools
 import random
@@ -362,7 +362,11 @@ meth, _ = can_be_lost(without(UPPER, ELEVATION))
 report("9c With change of method open, a later method can come again while an earlier one lasts",
        {s for s in meth if not any(o < s for o in meth)} == {frozenset(LINES[0])} and
        all(LINES[0] <= s for s in meth), "every set that can run empty contains the first method")
-report("9d With elevation open nothing can be lost for good", not can_be_lost(UPPER)[0])
+report("9d With elevation and change of method both open nothing can be lost for good", not can_be_lost(UPPER)[0])
+later, _ = can_be_lost(without(UPPER, METHOD))
+report("9e With elevation open and change of method shut, only the later methods can be lost",
+       {s for s in later if not any(o < s for o in later)} == {frozenset(LINES[1]), frozenset(LINES[2])}
+       and all(s <= LINES[1] | LINES[2] for s in later))
 
 
 # ---------------------------------------------------------------- 10. law, regulation and balance

@@ -1,9 +1,9 @@
-"""Machine checks behind the note on exchange and value as a network of changes.
+"""Checks on exchange and value, for the book "A Formalization of Madhyasth Darshan" (Appendix C.3).
 
-Run:  python exchange-and-value-checks.py      (about ten seconds)
+Run:  python exchange-and-value.py      (about ten seconds)
 Needs numpy, scipy, networkx.
 
-The worked village makes grain, cloth and tools. Its numbers are this note's own.
+The worked village makes grain, cloth and tools. Its numbers are the book's own.
 The unit of labour is one day's work. A[a][b] is the amount of good a used up in making one unit of good b.
 """
 import itertools

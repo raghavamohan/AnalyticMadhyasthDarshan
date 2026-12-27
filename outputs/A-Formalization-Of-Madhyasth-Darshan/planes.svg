@@ -87,6 +87,6 @@
   </g>
 
   <!-- key -->
-  <text x="24" y="404" font-size="16.5" fill="#1f3a5f"><tspan font-weight="700">Inside a box</tspan>, changes can be gone round. Groups apply here.</text>
-  <text x="556" y="404" font-size="16.5" fill="#7a5400"><tspan font-weight="700">Between boxes</tspan>, there is no way back. An order applies here.</text>
+  <text x="24" y="404" font-size="16.5" fill="#1f3a5f"><tspan font-weight="700">Inside a box</tspan>, changes can be gone round.</text>
+  <text x="556" y="404" font-size="16.5" fill="#7a5400"><tspan font-weight="700">Between boxes</tspan>, there is no way back.</text>
 </svg>

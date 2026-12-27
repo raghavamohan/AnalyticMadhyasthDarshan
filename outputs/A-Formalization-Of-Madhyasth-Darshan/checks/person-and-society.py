@@ -1,9 +1,9 @@
-"""Machine checks behind the note on the person and the society as a network of changes.
+"""Checks on the person, society and the whole, for the book "A Formalization of Madhyasth Darshan" (Appendix C.5).
 
-Run:  python person-and-society-checks.py      (a few seconds)
+Run:  python person-and-society.py      (a few seconds)
 Needs numpy and scipy.
 
-The small list of changes in part 6 and the numbers of young people in part 8 are this note's own. The texts do not give them.
+The joined list of check 6 and the numbers of young people in check 8 are the book's own. The texts do not give them.
 """
 import itertools
 import random

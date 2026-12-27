@@ -1,9 +1,9 @@
-"""Machine checks behind the note on completion and jeevan as a network of changes.
+"""Checks on completion and jeevan, for the book "A Formalization of Madhyasth Darshan" (Appendix C.4).
 
-Run:  python completion-and-jeevan-checks.py      (about fifteen seconds)
+Run:  python completion-and-jeevan.py      (about fifteen seconds)
 Needs networkx and sympy.
 
-The sizes of the bodies and of the complete atom below are this note's own. The texts do not give them.
+The sizes of the bodies and of the complete atom below are the book's own. The texts do not give them.
 """
 import itertools
 import random

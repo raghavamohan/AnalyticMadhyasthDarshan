@@ -1,6 +1,8 @@
-"""Machine checks behind the note on group theory and Madhyasth Darshan.
+"""Checks on the base of the model, its first example and what belongs to no single part.
 
-Every check is small and exhaustive where that is feasible. Run:  python group-theory-formalization-checks.py
+Belongs to the book "A Formalization of Madhyasth Darshan" (Appendix C.1).
+
+Every check is small and exhaustive where that is feasible. Run:  python base.py      (about twenty seconds)
 Needs numpy, scipy, networkx, sympy.
 """
 import itertools
@@ -974,6 +976,274 @@ report("34 Units within larger units within a whole: the whole keeps itself up e
        f"{TRIALS34} random wholes: {tally['going']} keep themselves up; none does so with a part in disorder")
 report("34b Order in every part is not enough by itself: the parts must also give one another what they take",
        tally["parts_only"] > 0, f"{tally['parts_only']} wholes fail although every part is an order in itself")
+
+# ---------------------------------------------------------------- 35. courses: runs of changes, end to end and side by side
+rng = np.random.default_rng(20261227)
+
+
+def run(x, course):
+    """Where a run of changes leads from x, or None if one of them is not possible when its turn comes."""
+    x = np.array(x)
+    for a, b in course:
+        if (x < a).any():
+            return None
+        x = x - a + b
+    return x
+
+
+def walk(x, changes, steps):
+    course = []
+    for _ in range(steps):
+        can = [r for r in changes if (x >= r[0]).all()]
+        if not can:
+            break
+        r = can[rng.integers(len(can))]
+        course.append(r)
+        x = x - r[0] + r[1]
+    return course, x
+
+
+ok35, TRIALS35 = 0, 400
+for _ in range(TRIALS35):
+    changes = []
+    for _ in range(5):                                                      # each change keeps the number of units
+        n = rng.integers(1, 4)
+        changes.append(tuple(np.bincount(rng.integers(0, 4, n), minlength=4) for _ in range(2)))
+    x = np.bincount(rng.integers(0, 4, 7), minlength=4)
+    first, y = walk(x, changes, 6)
+    second, z = walk(y, changes, 6)
+    beside = rng.integers(0, 3, 4)
+    ok35 += ((run(x, []) == x).all() and (run(x, first + second) == z).all() and x.sum() == y.sum() == z.sum()
+             and (run(x + beside, first + second) == z + beside).all())
+report("35 Courses join end to end, go on just as well beside other things, and keep what each of their changes keeps",
+       ok35 == TRIALS35, f"{TRIALS35} random lists of five changes")
+
+
+# ---------------------------------------------------------------- 36. three units joined in any order
+def joined(ways, shared):
+    """Ways of working of a joined unit: those of its members, held to what only they share."""
+    G = np.hstack(ways)
+    if G.shape[1] == 0 or len(shared) == 0:
+        return G
+    if G.shape[1] == 1:
+        return G if (shared @ G > -1e-9).all() else G[:, :0]
+    return G @ rays(shared @ G)
+
+
+agree36 = going36 = 0
+TRIALS36, E9 = 500, np.eye(9)
+for _ in range(TRIALS36):
+    def kind(units):
+        row = np.zeros(9)
+        for u in units:
+            row[3 * u:3 * u + 3] = rng.integers(-2, 3, 3)
+        return row
+    own = [kind([u]) for u in range(3)]
+    two = {frozenset(pair): kind(pair)[None, :] for pair in ((0, 1), (1, 2), (0, 2))}
+    all_three = kind((0, 1, 2))[None, :]
+    ways = [E9[:, 3 * u:3 * u + 3] @ rays((own[u] @ E9[:, 3 * u:3 * u + 3])[None, :]) for u in range(3)]
+    direct = goes_on(E9, np.vstack([*own, *two.values(), all_three]))
+    in_order = []
+    for pair in ((0, 1), (1, 2), (0, 2)):
+        third = ({0, 1, 2} - set(pair)).pop()
+        G = joined([ways[u] for u in pair], two[frozenset(pair)])
+        rest = np.vstack([v for k, v in two.items() if k != frozenset(pair)] + [all_three])
+        in_order.append(goes_on(np.hstack([G, ways[third]]), rest))
+    agree36 += all(r == direct for r in in_order)
+    going36 += direct
+report("36 Three units may be joined in any order: the test of the whole comes out the same", agree36 == TRIALS36 and going36 > 50,
+       f"{TRIALS36} random wholes of three units, {going36} of which keep themselves up")
+
+
+# ---------------------------------------------------------------- 37. what can be reached does not simply add up
+def reached(changes, start):
+    seen, todo = {start}, [start]
+    while todo:
+        x = todo.pop()
+        for a, b in changes:
+            if x.count(a):
+                y = "".join(sorted(x.replace(a, "", 1) + b))
+                if y not in seen:
+                    seen.add(y)
+                    todo.append(y)
+    return seen
+
+
+part1, part2 = [("a", "s"), ("t", "b")], [("s", "t")]
+one_then_two = set().union(*(reached(part2, x) for x in reached(part1, "a")))
+two_then_one = set().union(*(reached(part1, x) for x in reached(part2, "a")))
+report("37 Two parts between which things pass to and fro reach what neither reaches, and what they do not reach one after the other",
+       "b" in reached(part1 + part2, "a") and "b" not in one_then_two | two_then_one)
+
+
+# ---------------------------------------------------------------- 38. lasting statements
+def leading_to(n):
+    """Every way in which n conditions can lead to one another."""
+    pts, off = range(n), [(i, j) for i in range(n) for j in range(n) if i != j]
+    for bits in itertools.product((0, 1), repeat=len(off)):
+        L = {(i, i) for i in pts} | {p for p, b in zip(off, bits) if b}
+        if all((i, l) in L for i, j in L for k, l in L if j == k):
+            yield L
+
+
+def lasting(n, L):
+    return [frozenset(U) for r in range(n + 1) for U in itertools.combinations(range(n), r)
+            if all(q in U for p in U for q in range(n) if (p, q) in L)]
+
+
+def never(n, L, U):
+    return frozenset(p for p in range(n) if not any((p, q) in L and q in U for q in range(n)))
+
+
+levels = {(i, j) for i in range(5) for j in range(i, 5)}
+answers = lasting(5, levels)
+report("38 On five levels a lasting statement has six possible answers: true from one of the five onwards, or never",
+       len(answers) == 6 and all(not U or U == frozenset(range(min(U), 5)) for U in answers)
+       and [len(never(5, levels, U)) for U in sorted(answers, key=len)] == [5, 0, 0, 0, 0, 0])
+n38 = planes = middle = open_way = 0
+for n in (1, 2, 3, 4):
+    for L in leading_to(n):
+        n38 += 1
+        U_all = lasting(n, L)
+        planes += all(all((p in U) == (q in U) for U in U_all) == ((p, q) in L and (q, p) in L) for p in range(n) for q in range(n))
+        middle += all(U | never(n, L, U) == frozenset(range(n)) for U in U_all) == all((q, p) in L for p, q in L)
+        open_way += all((p in never(n, L, never(n, L, U))) == all(any((q, r) in L and r in U for r in range(n)) for q in range(n) if (p, q) in L)
+                        for U in U_all for p in range(n))
+report("38b Two conditions share a plane <=> the same lasting statements hold in both; yes-or-no logic will do <=> every step has a way back",
+       planes == middle == open_way == n38, f"all {n38} ways in which up to four conditions can lead to one another")
+
+# ---------------------------------------------------------------- 39. views that agree pair by pair
+fits = [R for R in itertools.product((0, 1), repeat=4) if (R[0] or R[1]) and (R[2] or R[3]) and (R[0] or R[2]) and (R[1] or R[3])]
+good39 = n39 = 0
+for n in (2, 3, 4):
+    pairs = list(itertools.combinations(range(n), 2))
+    states = list(itertools.product((0, 1), repeat=n))
+    fit = {(i, j): np.array([[R[2 * s[i] + s[j]] for s in states] for R in fits], bool) for i, j in pairs}
+    for k in range(len(pairs) + 1):
+        for links in itertools.combinations(pairs, k):
+            left = np.ones((1, len(states)), bool)
+            for e in links:                                                 # every choice of what fits, link by link
+                left = np.unique((left[:, None, :] & fit[e][None, :, :]).reshape(-1, len(states)), axis=0)
+            G = nx.Graph()
+            G.add_nodes_from(range(n))
+            G.add_edges_from(links)
+            good39 += left.any(1).all() == nx.is_forest(G)
+            n39 += 1
+report("39 Views that agree on every link always come from one view of the whole <=> the links have no loop",
+       good39 == n39, f"all {n39} patterns of links among 2, 3 and 4 members with two states each")
+
+# ---------------------------------------------------------------- 40. the four parts of the joined list
+KINDS = {"F": "soil", "P": "plants", "W": "matter to take up", "A": "animals", "J": "free jeevan", "C": "children", "H": "rested people",
+         "T": "tired people", "S": "goods made", "G": "goods at hand", "w": "used goods", "R": "sound relations", "r": "broken relations"}
+
+
+def seventeen(y):
+    """The joined list of the whole, where a day's work makes y days' upkeep."""
+    return {"growth": (1, "P F", "P P"), "withering": (1, "P", "W"), "rotting": (1, "W", "F"),
+            "making": (2, "H " + "P " * y, "T " + "S " * y), "exchange": (2, "H S R", "H G R"),
+            "health": (2, "T G", "H w"), "giving back": (2, "H " + "w " * y, "T " + "F " * y),
+            "animals live": (3, "A P", "A W"), "animals breed": (3, "A P P J", "A A"), "animals die": (3, "A", "W W J"),
+            "birth": (3, "H G J", "H C"), "death": (3, "T", "W W J"),
+            "justice": (4, "H r", "H R"), "education": (4, "H C G", "H H"), "tiring": (4, "H", "T"),
+            "children live": (4, "C G", "C w"), "falling out": (4, "R", "r")}
+
+
+def net(change):
+    return np.array([change[2].split().count(k) - change[1].split().count(k) for k in KINDS])
+
+
+def going(names, y):
+    M = np.array([net(seventeen(y)[c]) for c in names]).T
+    r = linprog(np.ones(len(names)), A_ub=-M, b_ub=np.zeros(len(KINDS)), bounds=[(1, None)] * len(names), method="highs")
+    return dict(zip(names, r.x)) if r.status == 0 else None
+
+
+alone = {}
+for y in (1, 2, 3, 4, 5):
+    alone[y] = [P for k in range(1, 5) for P in itertools.combinations((1, 2, 3, 4), k)
+                if going([c for c, v in seventeen(y).items() if v[0] in P], y)]
+animals = [c for c, v in seventeen(4).items() if v[0] == 1 or c.startswith("animals")]
+report("40 Of the four parts only nature goes on by itself; all four together do when a day's work makes more than two days' upkeep",
+       all(alone[y] == [(1,), (1, 2)][:1 + (y > 1)] for y in (1, 2)) and all(alone[y] == [(1,), (1, 2, 3, 4)] for y in (3, 4, 5))
+       and going(animals, 4) is not None, "; ".join(f"yield {y}: {alone[y]}" for y in alone))
+rates = going(list(seventeen(4)), 4)
+table = {part: sum(rates[c] * net(v) for c, v in seventeen(4).items() if v[0] == part) for part in (1, 2, 3, 4)}
+shown = {part: {KINDS[k]: round(float(v), 6) for k, v in zip(KINDS, row) if abs(v) > 1e-9} for part, row in table.items()}
+report("40b What the four parts pass to one another at one such pace adds up to nothing, kind by kind",
+       np.abs(sum(table.values())).max() < 1e-9 and shown == {
+           1: {"soil": -4, "plants": 9, "matter to take up": -5},
+           2: {"soil": 4, "plants": -6, "goods at hand": 3.5, "used goods": -1.5},
+           3: {"plants": -3, "matter to take up": 5, "children": 1, "tired people": -1, "goods at hand": -1},
+           4: {"children": -1, "tired people": 1, "goods at hand": -2.5, "used goods": 1.5}}, str(shown))
+
+# ---------------------------------------------------------------- 41. the garden, a first list to read
+SOIL, SEED, PLANT, DEAD, WHOLE = range(5)                      # WHOLE is the complete atom
+SIZE = np.array([1, 1, 3, 1, 1])
+GARDEN = {"growing": ((2, 1, 0, 0, 0), (0, 0, 1, 0, 0)), "seeding": ((0, 0, 1, 0, 0), (0, 2, 0, 1, 0)),
+          "dying": ((0, 1, 0, 0, 0), (0, 0, 0, 1, 0)), "rotting": ((0, 0, 0, 1, 0), (1, 0, 0, 0, 0)),
+          "completion": ((1, 0, 0, 0, 0), (0, 0, 0, 0, 1))}
+FOUR = ["growing", "seeding", "dying", "rotting"]
+
+
+def step(x, name):
+    a, b = GARDEN[name]
+    return tuple(p - q + r for p, q, r in zip(x, a, b)) if all(p >= q for p, q in zip(x, a)) else None
+
+
+def garden_reach(x, names):
+    seen, todo = {x}, [x]
+    while todo:
+        y = todo.pop()
+        for c in names:
+            z = step(y, c)
+            if z is not None and z not in seen:
+                seen.add(z)
+                todo.append(z)
+    return seen
+
+
+x = start = (2, 1, 0, 0, 0)
+for c in ["growing", "seeding", "dying", "rotting", "rotting"]:
+    x = step(x, c)
+report("41 The garden: every line balances, and one growing, one seeding, one death and two rottings close a round",
+       all(SIZE @ np.array(a) == SIZE @ np.array(b) for a, b in GARDEN.values()) and x == start, f"back at {x}")
+
+
+def most_growing(x, names, memo):
+    """largest number of growings on any course; the courses are finite here, because nothing rots"""
+    if x not in memo:
+        memo[x] = max([0] + [most_growing(step(x, c), names, memo) + (c == "growing") for c in names if step(x, c)])
+    return memo[x]
+
+
+bound = [most_growing((n, 1, 0, 0, 0), ["growing", "seeding", "dying"], {}) for n in range(0, 11, 2)]
+report("41b Without rotting, ten measures of soil give five plants and no more", bound == [0, 1, 2, 3, 4, 5], f"most plants from 0, 2, ..., 10 measures: {bound}")
+
+places = [x for n in range(1, 10) for x in itertools.product(range(n + 1), repeat=5) if SIZE @ np.array(x) == n]
+after = {x: garden_reach(x, list(GARDEN)) for x in places}
+report("41c No course undoes a completion, and none brings a seed or a plant back once both are gone",
+       all(y[WHOLE] >= x[WHOLE] for x in places for y in after[x])
+       and all(y[SEED] == y[PLANT] == 0 for x in places if x[SEED] == x[PLANT] == 0 for y in after[x]),
+       f"{len(places)} situations with up to 9 measures")
+
+M = np.array([np.subtract(b, a) for a, b in GARDEN.values()]).T
+keep = sp.Matrix(M[:, :4]).nullspace()
+five = linprog(np.ones(5), A_ub=-M, b_ub=np.zeros(5), bounds=[(1, None)] * 5, method="highs")
+report("41d Lines 1 to 4 can go on for ever at rates 1 : 1 : 1 : 2 and no others; with line 5 no rates will do",
+       len(keep) == 1 and list(keep[0] / keep[0][0]) == [1, 1, 1, 2] and five.status == 2, str(list(keep[0] / keep[0][0])))
+
+
+def lasting(names):
+    """statements about one measure of matter that go on holding once they hold"""
+    kinds = [SOIL, SEED, PLANT, DEAD] + ([WHOLE] if "completion" in names else [])
+    leads = {(i, j) for c in names for i in kinds for j in kinds if GARDEN[c][0][i] and GARDEN[c][1][j]}
+    return [set(U) for k in range(len(kinds) + 1) for U in itertools.combinations(kinds, k)
+            if all(j in U for i, j in leads if i in U)]
+
+
+with5, without5 = lasting(list(GARDEN)), lasting(FOUR)
+report("41e Of one measure of matter three lasting things can be said, and two if line 5 is struck out",
+       with5 == [set(), {WHOLE}, {SOIL, SEED, PLANT, DEAD, WHOLE}] and len(without5) == 2, f"{len(with5)} and {len(without5)}")
 
 print(f"\n{sum(RESULTS)} of {len(RESULTS)} checks pass")
 sys.exit(0 if all(RESULTS) else 1)
