@@ -1,8 +1,8 @@
 # Technical Note: Physical Dynamics of Unit Activity — From Jada to Jeevan
 
-**Author:** Raghava Mohan Madhwapathi ([AnalyticMadhyasthDarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 15, 2026, 6:22 AM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 ## Abstract
 

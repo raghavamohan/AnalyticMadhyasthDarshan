@@ -1,8 +1,8 @@
 # Research Note: Pass-One Anatomy of the Remaining *Jeevan* Activities
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** October 4, 2026, 9:06 AM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Pass One of the activity-to-sphere analysis.
 

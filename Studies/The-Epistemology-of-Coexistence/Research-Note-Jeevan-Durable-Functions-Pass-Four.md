@@ -1,8 +1,8 @@
 # Research Note: Pass-Four Derivation of Durable Social Functions from *Jeevan*
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 25, 2026, 8:53 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Four of the activity-to-sphere analysis.
 

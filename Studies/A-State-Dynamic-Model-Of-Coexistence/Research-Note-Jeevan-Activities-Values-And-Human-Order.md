@@ -1,8 +1,8 @@
 # Research Note: Jeevan Activities, Value Fulfilment, and Human Order
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 14, 2026, 7:13 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Scope:** This companion to [*A State-Dynamic Model of Coexistence*](A-State-Dynamic-Model-Of-Coexistence.md) examines the organisation of the 122 activities of *jeevan*, their connection with the thirty values, and the conditions through which individual activity participates in durable human order. It brings the activity inventory, Epistemology, Ontology, Axiology, the five-pass social research programme, and an additional preliminary research report into a connected primary-text review. It proposes refinements to the model; it does not amend the parent study or treat a proposed formalisation as a demonstrated account of physical or social causation.
 

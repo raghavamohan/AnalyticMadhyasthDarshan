@@ -1,8 +1,8 @@
 # Research Note: *Sakshatkar – Bodh – Anubhav – Praman* — a recorded session with A. Nagraj
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 27, 2026, 5:40 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support [*Spiritual Practice and Realization*](Spiritual-Practice-And-Realization.md), especially §§1.2–1.16, §4.2, and the open problems in §6.
 

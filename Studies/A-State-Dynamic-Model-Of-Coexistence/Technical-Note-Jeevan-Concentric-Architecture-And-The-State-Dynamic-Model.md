@@ -1,8 +1,8 @@
 # Technical Note: Jeevan Concentric Architecture and the State-Dynamic Model
 
-**Author:** Raghava Mohan Madhwapathi ([AnalyticMadhyasthDarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 14, 2026, 8:38 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 This note develops a synthesis of Shri A. Nagraj's account of *jeevan* in Madhyasth Darshan. Its starting point is the constitution and activity of the conscious unit asserted in that account: a nucleus and four orbits, five faculties, and 122 detailed activities. It asks how this concentric organisation helps explain the connections among understanding, values, bodily participation, and human order. The account is examined on its own philosophical terms; this note neither identifies *jeevan* with an atom of current physics nor presents the synthesis as physically verified.
 
