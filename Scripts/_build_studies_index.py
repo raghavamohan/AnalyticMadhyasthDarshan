@@ -1905,7 +1905,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <span class="path-alongside-label">Also across the path</span>
         <div class="path-alongside-studies">
           <div class="parallel-study" data-study-slug="A-State-Dynamic-Model-Of-Coexistence" data-presentation-pdf="A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence-Madhyasth-Darshan.pdf"><a data-study-link href="A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html" title="Read the study">From Unit Activity to Human Orderliness</a><span class="path-status released" data-study-status>Released</span><a class="path-slides" data-study-slides href="A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence-Madhyasth-Darshan.pdf" title="Open presentation slides">@amd-ui:slides@<span class="path-action-label">Slides</span></a></div>
-          <div class="parallel-study" data-study-slug="Science-Technology-And-Human-Purpose"><a data-study-link href="Science-Technology-And-Human-Purpose/discussion.html">Science Technology and Human Purpose</a><span class="path-status planned" data-study-status>In progress</span></div>
+          <div class="parallel-study" data-study-slug="Science-Technology-And-Human-Purpose"><a data-study-link href="Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html" title="Read the study">Science Technology and Human Purpose</a><span class="path-status draft" data-study-status>Draft</span></div>
         </div>
       </div>
 

@@ -32,6 +32,7 @@
       "title": "Artificial Intelligence and Coexistence",
       "root": "Studies",
       "notes": [
+        "Technical-Note-AI-And-The-122-Activities-Of-Jeevan.md",
         "Technical-Note-The-Personal-AI-Assistant.md"
       ],
       "presentations": [
@@ -118,6 +119,15 @@
         "Modern-Economic-Concepts-For-Madhyasth-Darshan-Readers.pptx",
         "Prosperity-Economics-And-Right-Use-Madhyasth-Darshan.pptx"
       ],
+      "presenters": [],
+      "presenterDecks": {}
+    },
+    {
+      "slug": "Science-Technology-And-Human-Purpose",
+      "title": "Science Technology and Human Purpose",
+      "root": "Studies",
+      "notes": [],
+      "presentations": [],
       "presenters": [],
       "presenterDecks": {}
     },

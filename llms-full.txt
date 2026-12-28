@@ -7,7 +7,7 @@
 Madhyasth Darshan's account of existence as the coexistence of satta and units — saturation, the four orders, sentience, causation, conservation, and the reality of the world — compared in depth with Advaita Vedanta and modern physics and philosophy
 
 - Collection: topical · Status: released
-- Edited on: Oct 4, 2026, 9:02 AM IST
+- Edited on: Dec 25, 2026, 7:43 AM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf
@@ -122,6 +122,16 @@ Realization and awakening in Madhyasth Darshan: anubhav, samyama, upasana, and l
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Spiritual-Practice-And-Realization/Spiritual-Practice-And-Realization.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Spiritual-Practice-And-Realization/Spiritual-Practice-And-Realization.pdf
 
+## Science Technology and Human Purpose
+
+Science, technology, and human purpose: production and convenience, and the limits of instrumental knowledge
+
+- Collection: topical · Status: draft
+- Edited on: Dec 22, 2026, 6:33 AM IST
+- HTML: https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html
+- Markdown: https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.md
+- PDF: https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf
+
 ## How Undivided Society Is Established
 
 Madhyasth Darshan's account of how undivided society is established through coexistence, justice, family, institutions, and education — compared with science-only materialism, Advaita Vedanta, and Hindu religious authority
@@ -137,7 +147,7 @@ Madhyasth Darshan's account of how undivided society is established through coex
 Where artificial intelligence belongs in coexistence: whether a machine can know or evaluate, and how AI as a material instrument is to be used in the knowledge order
 
 - Collection: topical · Status: released
-- Edited on: Oct 17, 2026, 7:26 AM IST
+- Edited on: Dec 23, 2026, 9:44 AM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf

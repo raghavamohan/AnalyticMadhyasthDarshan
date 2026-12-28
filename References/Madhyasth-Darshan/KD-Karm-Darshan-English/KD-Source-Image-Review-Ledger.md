@@ -99,6 +99,20 @@ The manuscript saved at **October 4, 2026, 8:23 AM IST** has SHA-256 `3418fcef09
 
 This closes a recoverable working checkpoint, not the whole-book fidelity review or a publication release. Phase status and the exact next batch remain solely in `PENDING.md`.
 
+## Targeted corrections on printed pp. 58 and 96 — 25 December 2026
+
+Three passages were corrected after a comparison with the Hindi images (PDF positions 83 and 121). Both pages were read in full for context, but these are passage corrections, not completed page reviews, and the complete-review coverage recorded in `PENDING.md` is unchanged.
+
+| Passage | Accepted change and reason |
+| --- | --- |
+| p. 96, प्राणावस्था उपयोगी इस विधि से है कि प्राणावस्था जब विरचित होता है, तब धरती में उर्वरकता बढ़ना शुरु होती है … | “As the biological order develops, fertility increases” reversed the sense. विरचित is *decomposes* (MD-Mapping विरचना = decomposition). The new wording also restores “useful in this way”, the beginning of the increase, *all* shrubs and plants, and “can also be called”. |
+| p. 58, ऐसे प्राणसूत्र अपने में श्वसन क्रिया संपन्न रहते हैं | “Accretion” became **respiration activity**, the MD-Mapping term for श्वसन क्रिया and the wording already used on the reviewed p. 136. |
+| p. 58, इनका निश्चित मात्रा तक उदय होने के बाद ही | “Once these arise in sufficient measure” became “Only after these have arisen to a definite measure”. निश्चित is *definite* elsewhere on the page, and ही restricts the condition. |
+
+Other differences observed on the two pages are recorded here as evidence for `REF-KD-P3` and were not changed. On p. 58: मूल रूप stands as “earliest form”; काई के अनन्तर ही, “only after such algae”, stands as “From algae”; the उत्सव of multiplying sutras is omitted; and “marrow” has no counterpart in the Hindi. On p. 96: the statement that every species of the biological order is complementary and useful to the material order is condensed, and “every year” is missing from the clause on new diseases.
+
+The manuscript saved at **December 25, 2026, 12:17 PM IST** has SHA-256 `f59293eea82dbfcab5044abefa57f7b48df7c64d8c37093af111317b3008e711`. The rebuilt English and bilingual PDFs have **182 and 364 pages** and use the same Georgia and Nirmala UI fonts as before. Apart from the edit time, their text differs from the previous PDFs only on printed pp. 58 and 96 and on the pages of the 13 October terminology decisions, which the previous PDFs did not yet contain (PDF position 11 and printed pp. 30, 69, 112, 148 and 149). Every English page matches its interleaved counterpart, and the Hindi pages are unchanged. The manifest records English SHA-256 `fa5c7350481528d3e7ce33c0972974e7991ca51f791b6774483d034f88fb7dba` and bilingual SHA-256 `d216815af5152f84aa3cd6a0fa9f123b3ba0436d78b1e9fccfa568fb76955b3d`.
+
 ## Scope boundary
 
 The full translated body has received a chapter-by-chapter editorial pass and deterministic terminology checks. The page list above identifies passages that have additionally received sentence-level source-image comparison; it should not be read as a claim that every sentence on all 153 printed body pages has received an independent second source-image review.

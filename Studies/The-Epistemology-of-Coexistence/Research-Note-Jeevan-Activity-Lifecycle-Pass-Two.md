@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** September 19, 2026, 9:30 PM IST
+**Edited on:** December 25, 2026, 8:52 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Two of the activity-to-sphere analysis.
 
@@ -944,7 +944,7 @@ This handoff is completed in the [Pass-Three Activity-Sphere Derivation](Researc
 - [*The Sixty-One Activity Pairs of Jeevan*](Research-Note-Activity-Pair-Inventory.md) - the bilingual source inventory and documentary variants.
 - [*Pass-One Anatomy of the Remaining Jeevan Activities*](Research-Note-Jeevan-Activity-Anatomy-Pass-One.md) - source and anatomy records for the 106 non-pilot members and the normalization gate.
 - [*Bottom-Up Pilot Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Environment-Pilot-Dossiers.md) - the sixteen pilot records and refined pass sequence.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) - the field provenance, lifecycle, universality, clustering, and validation schema.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) - the field provenance, lifecycle, universality, clustering, and validation schema.
 - [*Jeevan Architecture*](Research-Note-Jeevan-Architecture.md) - the five faculties, ten generic activities, 122 detailed positions, embodiment, and restfulness.
 - [*A Functional Model of Jeevan*](Research-Note-Jeevan-Functional-Model.md) - orientation, expression, consequence, evaluation, correction, and lasting change.
 - [*Pass-Three Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md) - the completed anonymous clustering and sphere architecture derived from this register.
