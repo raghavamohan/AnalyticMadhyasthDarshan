@@ -2,11 +2,13 @@
 
 *Nature, the person and society as one network of changes*
 
-**Prepared:** December 24 to 27, 2026, by Claude, for the author's review.
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Status:** Working draft. Not a catalogue study. The book takes the place of five linked notes written between December 24 and 26, 2026.
+**Edited on:** December 29, 2026, 5:04 AM IST
 
-**Basis:** MVD, SB, JV and KD were read in full for this work. MSM was read in full in the Hindi, from machine-read text of the scan. AVD, JVD, AA and the Hindi glossary of the texts, PS, were consulted for particular passages. The Hindi page itself was checked for every page cited from KD, AA, MSM and PS, for SB, pp. 275–276, which the PDF has only in Hindi, and for a few passages of the other texts that are marked. MVD, SB, JV, AVD and JVD are cited by PDF page; KD, AA, MSM and PS by printed page. KD and AA are quoted from the working English translations, which are still under review. Translations from MSM, PS and SB, pp. 275–276, are this book's own. The model is a reconstruction, and it still awaits review by someone who knows the texts in the Hindi.
+**Status:** Working draft, outside the study catalogue.
+
+**Basis:** MVD, SB, JV and KD were read in full. MSM was read in full in the Hindi, from machine-read text of the scan. AVD, JVD, AA and the Hindi glossary (PS) were consulted for particular passages. The Hindi page itself was checked for every page cited from KD, AA, MSM and PS, for SB, pp. 275–276, which the PDF has only in Hindi, and for a few marked passages of the other texts. MVD, SB, JV, AVD and JVD are cited by PDF page; KD, AA, MSM and PS by printed page. KD and AA are quoted from working English translations that are still under review. Translations from MSM, PS and SB, pp. 275–276, are this book's own. The model is a reconstruction, and it still awaits review by someone who knows the Hindi texts.
 
 ## About this book
 
@@ -1370,7 +1372,7 @@ What sets a human being who has not yet awakened apart from an animal on one sid
 | What is kept | Held by the *jeevan* | Held by the *jeevan* | Written in its parts, where it can be read, copied and altered |
 | Going further | Not in this body | Always possible (JV, p. 34) | It has no level that could rise. Better rules and stores change what it does. |
 
-That an animal's body does not allow more is inferred from what is said of the human one. The last column is this book's reading, since the texts speak of machines and not of AI. The [technical note on AI](../../Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-AI-And-The-122-Activities-Of-Jeevan.md) goes further into the comparison (§1.2 there).
+That an animal's body does not allow more is inferred from what is said of the human one. The last column is this book's reading, since the texts speak of machines and not of AI. The [technical note on AI](../../Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-AI-And-The-122-Activities-Of-Jeevan.md) goes further into the comparison (§1 there).
 
 From outside, the third can look much like the second. The model names the one difference that could be found. Everything that an AI agent does is accounted for by the present state of its parts, with chance. If the same turned out to be true of human beings, nothing seen from outside would tell the two apart (§24.2). One result holds for all three, because it speaks only of acts and views. Whoever is given more acts without a wider view can keep up fewer situations.
 

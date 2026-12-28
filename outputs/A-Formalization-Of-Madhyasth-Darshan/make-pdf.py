@@ -5,11 +5,11 @@ Run:  python make-pdf.py      (about half a minute)
 The conversion, the printing and the checks are those of the repository's own pipeline in Scripts/.
 What is added here is what a book needs: parts and chapters that begin on a new page, page numbers in
 the table of contents, small tables that stay whole, and a line spacing chosen chapter by chapter so
-that no chapter ends with a few lines on a page of their own.
+that no chapter ends with a few lines on a page of their own. Windows does not let a PDF be replaced
+while it is open in a reader. The new print is then saved beside it with the ending .new.pdf.
 """
 import html
 import re
-import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +32,7 @@ from _verify_study_svgs import verify_study_svgs  # noqa: E402
 
 BOOK = HERE / "A-Formalization-Of-Madhyasth-Darshan.md"
 PDF = BOOK.with_suffix(".pdf")
+SPARE = BOOK.with_suffix(".new.pdf")
 BASE = BOOK.with_suffix(".base.html")
 FRONT = 4       # spacing of the title page, so that the table of the parts stays on it
 FEW = 9         # a last page with fewer lines than this is worth avoiding
@@ -167,20 +168,25 @@ def main():
                 break
             numbers = starts
         scrap.append(source)
-        shutil.move(target, PDF)
-        normalize_study_pdf(BOOK, PDF)
+        try:
+            made = target.replace(PDF)
+            scrap.append(SPARE)
+        except PermissionError:
+            made = target.replace(SPARE)
+            print(f"{PDF.name} is open in another program, so this print is in {made.name}")
+        normalize_study_pdf(BOOK, made)
 
         faults = 0
         checks = [(verify_study_pdf_diagrams, {}), (verify_study_pdf_fenced_code, {}), (verify_study_pdf_outline, {}),
                   (verify_study_pdf_math, {"html_path": source})]
         for check, options in checks:
             try:
-                check(BOOK, PDF, **options)
+                check(BOOK, made, **options)
             except Exception as error:
                 faults += 1
                 print("FAULT", check.__name__, str(error)[:600])
         short = {t: n for t, (pages, n) in ends.items() if n < FEW and pages > 1}
-        print(f"{PDF.name}: {count} pages, {PDF.stat().st_size / 1e6:.2f} MB, {faults} faults")
+        print(f"{made.name}: {count} pages, {made.stat().st_size / 1e6:.2f} MB, {faults} faults")
         if short:
             print("last page with few lines:", short)
         return 1 if faults else 0
