@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" role="img" aria-labelledby="t d" font-family="Calibri, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Goods and labour: matter goes round outside, work goes round inside</title>
+  <desc id="d">Four boxes form an outer round. Nature's materials, held by no one, lead by making to goods with those who made them. These lead by exchange to goods where they are needed, then by use to used goods, and by return back to nature's materials. A second, golden round runs inside. A day's work leads into the goods as they are made, passes with them through exchange, and from the goods in use leads back to a day's work, because need is covered and strength is renewed. A dashed arrow beside exchange stands for gift and for taking. A box for method stands beside making, joined to it by a dotted line, with a loop marked teaching, one becomes two. A key below says that matter is kept all the way round, that labour value comes in with work, passes through making and even exchange and goes out in use, and that method is needed in making, is not used up by it and is copied by teaching. All of it stands on the ground.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a6a00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="640" fill="#ffffff"/>
+
+  <!-- ground -->
+  <rect x="24" y="572" width="1032" height="50" rx="8" fill="#eef2f7" stroke="#9fb0c4"/>
+  <text x="540" y="603" text-anchor="middle" font-size="18" fill="#22344c"><tspan font-weight="700">The ground (</tspan><tspan font-weight="700" font-style="italic">satta</tspan><tspan font-weight="700">)</tspan>: present in every change, altered by none, counted in none</text>
+
+  <!-- the outer round: matter -->
+  <g fill="#f5f8fc" stroke="#1f3a5f" stroke-width="2">
+    <rect x="40" y="34" width="220" height="80" rx="10"/>
+    <rect x="430" y="34" width="220" height="80" rx="10"/>
+    <rect x="820" y="34" width="220" height="80" rx="10"/>
+    <rect x="820" y="336" width="220" height="64" rx="10"/>
+  </g>
+  <g text-anchor="middle" font-size="19" fill="#22344c">
+    <text x="150" y="69" font-weight="700">Nature's materials</text>
+    <text x="150" y="94" font-size="17">held by no one</text>
+    <text x="540" y="69" font-weight="700">Goods</text>
+    <text x="540" y="94" font-size="17">with those who made them</text>
+    <text x="930" y="69" font-weight="700">Goods</text>
+    <text x="930" y="94" font-size="17">where they are needed</text>
+    <text x="930" y="374" font-weight="700">Used goods</text>
+  </g>
+  <g fill="none" stroke="#1f3a5f" stroke-width="3">
+    <path d="M262 62 H426" marker-end="url(#a)"/>
+    <path d="M652 56 H816" marker-end="url(#a)"/>
+    <path d="M976 116 V332" marker-end="url(#a)"/>
+    <path d="M818 368 H112 V118" marker-end="url(#a)"/>
+  </g>
+  <path d="M652 102 H816" fill="none" stroke="#1f3a5f" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#a)"/>
+
+  <!-- the inner round: labour value -->
+  <rect x="430" y="206" width="220" height="72" rx="10" fill="#fdf8ec" stroke="#9a6a00" stroke-width="2"/>
+  <g text-anchor="middle" fill="#22344c">
+    <text x="540" y="238" font-size="19" font-weight="700">A day's work</text>
+    <text x="540" y="262" font-size="17">ready in a family</text>
+  </g>
+  <g fill="none" stroke="#9a6a00" stroke-width="3">
+    <path d="M540 204 V118" marker-end="url(#g)"/>
+    <path d="M652 76 H816" marker-end="url(#g)"/>
+    <path d="M880 116 V242 H654" marker-end="url(#g)"/>
+  </g>
+
+  <!-- method -->
+  <rect x="190" y="206" width="170" height="72" rx="10" fill="#ffffff" stroke="#4a5c74" stroke-width="2" stroke-dasharray="2 4"/>
+  <g text-anchor="middle" fill="#22344c">
+    <text x="275" y="238" font-size="19" font-weight="700">Method</text>
+    <text x="275" y="262" font-size="17">known in a family</text>
+  </g>
+  <path d="M320 204 V66" fill="none" stroke="#4a5c74" stroke-width="2.4" stroke-dasharray="2 5"/>
+  <path d="M232 280 C222 322 328 322 318 282" fill="none" stroke="#4a5c74" stroke-width="2.4" stroke-dasharray="2 5" marker-end="url(#a)"/>
+
+  <!-- names of the changes -->
+  <g font-size="17" fill="#22344c">
+    <text x="344" y="50" text-anchor="middle" font-weight="700">1 making</text>
+    <text x="734" y="42" text-anchor="middle" font-weight="700">2, 3 exchange</text>
+    <text x="734" y="126" text-anchor="middle" font-size="16">6, 7 gift, taking</text>
+    <text x="988" y="230" font-weight="700">4 use</text>
+    <text x="465" y="358" text-anchor="middle" font-weight="700">5 return</text>
+    <text x="275" y="336" text-anchor="middle" font-size="16"><tspan font-weight="700">8 teaching:</tspan> one becomes two</text>
+  </g>
+  <g font-size="16" fill="#7a5400">
+    <text x="552" y="166">work enters</text>
+    <text x="766" y="230" text-anchor="middle">need covered, strength renewed</text>
+  </g>
+
+  <!-- key -->
+  <rect x="24" y="428" width="1032" height="126" rx="8" fill="#ffffff" stroke="#c9d3df"/>
+  <g fill="none" stroke-width="3">
+    <path d="M48 456 H104" stroke="#1f3a5f" marker-end="url(#a)"/>
+    <path d="M48 492 H104" stroke="#9a6a00" marker-end="url(#g)"/>
+    <path d="M48 528 H104" stroke="#4a5c74" stroke-width="2.4" stroke-dasharray="2 5"/>
+  </g>
+  <g font-size="18" fill="#22344c">
+    <text x="122" y="462"><tspan font-weight="700">Matter</tspan> is kept all the way round</text>
+    <text x="122" y="498"><tspan font-weight="700">Labour value</tspan> comes in with work, passes through making and even exchange, and goes out in use</text>
+    <text x="122" y="534"><tspan font-weight="700">Method</tspan> is needed in making, is not used up by it, and is copied by teaching</text>
+  </g>
+</svg>
