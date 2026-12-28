@@ -34,7 +34,7 @@ We begin with the human being, then examine existence, knowledge, value, and soc
 | **4 · Value** | What makes value and relationship definite? | [Axiology: Value Theory](Axiology-Value-Theory/Axiology-Value-Theory.html) | [Ethics and Morals in Human Beings](Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.html) · [Family Relationships and Values](Family-Relationships-And-Values/Family-Relationships-And-Values.html) · [Aesthetics](Aesthetics/Aesthetics.html) |
 | **5 · Living** | How is coexistence lived in prosperity and society? | [How Undivided Society Is Established](How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.html) | [Prosperity Economics and Right Use](Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html) · [How to Form Self-Sustaining Organizations](How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.html) · [Human Behavior and Society](Human-Behavior-And-Society/Human-Behavior-And-Society.html) · *Education and Sanskar* · *Governance Justice and Undivided Society* · *Health Body and Restraint* |
 
-**Also across the path:** [From Unit Activity to Human Orderliness](A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html) · *Science Technology and Human Purpose*
+**Also across the path:** [From Unit Activity to Human Orderliness](A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html) · [Science Technology and Human Purpose](Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html)
 
 Follow the stages in order, question the order, or [take up a stage that is still unwritten](#how-to-contribute). To read outside the path, [browse the full collection](#the-studies).
 
@@ -129,7 +129,7 @@ See [AGENTS.md](../AGENTS.md) §4 for writing standards.
 
 ### From study to understanding
 
-Reading and logical reconstruction are the beginning, not the endpoint. In Madhyasth Darshan, systematic study (*adhyayan*) prepares the ground for direct comprehension and realisation (*anubhav*) — seeing coexistence as it is rather than taking assertions on authority or reducing human purpose to material accumulation. Understanding is then tested and evidenced in observation, relationships, decisions, right-use of resources (*samriddhi*), and participation in family and society. Practice does not replace argument or evidence; it is where claims about knowledge, value, and conduct encounter lived consequences.
+Reading and logical reconstruction are the beginning, not the endpoint. Madhyasth Darshan presents its claims as proposals for rational scrutiny (*adhyayan*) and direct realisation (*anubhav*), not doctrines for sectarian belief or world-negating renunciation. This path treats understanding as something to be tested in first-person observation, in the shift from open-ended material accumulation to recognised sufficiency (*samriddhi*), and in relationships, decisions, and participation in family and society. Lived practice does not replace argument or evidence; it is where claims about reality, value, and conduct encounter their real consequences.
 
 ## How to contribute
 
