@@ -2,9 +2,9 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** September 19, 2026, 9:30 PM IST
+**Edited on:** December 25, 2026, 8:52 PM IST
 
-**Status:** Internal research note (not a catalog entry). First completed use of the institution-neutral [activity-to-sphere dossier template](Research-Template-Jeevan-Activity-Environment-Dossier.md).
+**Status:** Internal research note (not a catalog entry). First completed use of the institution-neutral [activity-to-sphere dossier template](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md).
 
 **Scope:** This note re-analyses eight contrasting *bal/shakti* pairs as sixteen activity-members. It does not begin with family, the five institutional functions, or any other social taxonomy. For each member it identifies the bearer, object, participant topology, endpoint of fulfilment, governing criterion, and the conditions required for development, orientation, performance, consequence visibility, evaluation, correction, sustaining, and transmission. These records yield provisional micro-spheres. Only after that derivation does the note ask whether any sphere requires durable organisation.
 
@@ -18,7 +18,7 @@ The sixty-one source-given pairs remain the documentary units, but their 122 mem
 
 The coding uses **D** for direct textual support, **I** for structural inference, **H** for a provisional sphere or organisational hypothesis, and **O** for an open question. External requirements are **N**, necessary; **S**, strongly supportive; **C**, context-dependent; or **U**, unclear. Participation topologies are **J**, intra-*jeevan*; **B**, embodied personal; **D**, dyadic or small-group; **R**, durable close or intergenerational relation; **C**, collective or public; **E**, material or ecological; and **T**, historical or intergenerational transmission.
 
-The full extension refines these codes in three ways. Every anatomy and lifecycle field receives its own evidential status. External conditions are classified as constitutive, enabling, evidential, protective, corrective, sustaining, or transmissive, with necessity scoped separately to occurrence, expression, evidence, correction, or continuity. Universality is also separated into what follows from common *jeevan* architecture, what follows from universal embodied-human dependence, and what remains a contextual design variable. The [dossier template](Research-Template-Jeevan-Activity-Environment-Dossier.md) defines the compact codes.
+The full extension refines these codes in three ways. Every anatomy and lifecycle field receives its own evidential status. External conditions are classified as constitutive, enabling, evidential, protective, corrective, sustaining, or transmissive, with necessity scoped separately to occurrence, expression, evidence, correction, or continuity. Universality is also separated into what follows from common *jeevan* architecture, what follows from universal embodied-human dependence, and what remains a contextual design variable. The [dossier template](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) defines the compact codes.
 
 ### 1.2 Derivation protocol
 

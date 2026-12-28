@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** August 16, 2026, 6:31 PM IST
+**Edited on:** December 25, 2026, 8:53 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Three of the activity-to-sphere analysis.
 
@@ -55,7 +55,7 @@ Similarity is the equal-weight mean of sixteen field-wise Jaccard scores. Within
 
 The source-order members become `X001` through `X122`. The anonymous matrix contains neither source ID nor member name. It excludes faculty labels and source-embedded terms for family relations, teaching roles, social institutions, governance, exchange, and production. Their structural implications remain available only through neutral features such as direct or durable counterpart, guided learning, material provision, affected-party voice, public review, and intergenerational transmission.
 
-The frozen anonymous matrix is [available as CSV](Research-Data-Jeevan-Pass-Three-Anonymous-Matrix.csv). Its SHA-256 digest is `D00CC76E386F4DC15A84CDD85EF78575725E148E4454A2018C6A6845E27BFD89`. The restored mapping is kept separately in [the membership register](Research-Data-Jeevan-Pass-Three-Restored-Memberships.csv), and the complete numerical diagnostics are in [the diagnostics file](Research-Data-Jeevan-Pass-Three-Diagnostics.json). The [analysis script](../../Scripts/_analyze_jeevan_pass_three.py) regenerates all three artifacts deterministically from the Pass-Two note and fails if prohibited vocabulary leaks into the anonymous matrix.
+The frozen anonymous matrix is [available as CSV](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Three-Anonymous-Matrix.csv). Its SHA-256 digest is `D00CC76E386F4DC15A84CDD85EF78575725E148E4454A2018C6A6845E27BFD89`. The restored mapping is kept separately in [the membership register](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Three-Restored-Memberships.csv), and the complete numerical diagnostics are in [the diagnostics file](Research-Data-Jeevan-Pass-Three-Diagnostics.json). The [analysis script](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Scripts/_analyze_jeevan_pass_three.py) regenerates all three artifacts deterministically from the Pass-Two note and fails if prohibited vocabulary leaks into the anonymous matrix.
 
 ### 2.3 Three treatments of unresolved fields
 
@@ -286,9 +286,9 @@ The [Pass-Four durable-function analysis](Research-Note-Jeevan-Durable-Functions
 - [*Pass-One Anatomy of the Remaining Jeevan Activities*](Research-Note-Jeevan-Activity-Anatomy-Pass-One.md) - source and anatomy records for the 106 non-pilot members.
 - [*Bottom-Up Pilot Derivation of Jeevan Activity Spheres*](Research-Note-Jeevan-Activity-Environment-Pilot-Dossiers.md) - the sixteen pilot records and the multi-pass protocol.
 - [*Pass-Two Lifecycle and Evidence Coding of All 122 Jeevan Members*](Research-Note-Jeevan-Activity-Lifecycle-Pass-Two.md) - the normalized lifecycle matrix and frozen feature order used here.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) - the provenance, lifecycle, clustering, institution-comparison, and validation schema.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) - the provenance, lifecycle, clustering, institution-comparison, and validation schema.
 - [*Pass-Four Derivation of Durable Social Functions from Jeevan*](Research-Note-Jeevan-Durable-Functions-Pass-Four.md) - the completed durability tests, five continuity channels, family-like field, and comparative institutional bundles.
 - [*From the Activity Architecture of Jeevan to Universal Human Order*](Research-Note-Jeevan-To-Universal-Human-Order.md) - the social hypothesis withheld from this clustering input and subsequently tested in Pass Four.
-- [Anonymous feature matrix](Research-Data-Jeevan-Pass-Three-Anonymous-Matrix.csv) - the frozen sixteen-position vectors for `X001`-`X122`.
-- [Restored membership register](Research-Data-Jeevan-Pass-Three-Restored-Memberships.csv) - source names and positions restored after partition formation, including primary, overlapping, and sensitivity assignments.
+- [Anonymous feature matrix](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Three-Anonymous-Matrix.csv) - the frozen sixteen-position vectors for `X001`-`X122`.
+- [Restored membership register](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Data-Jeevan-Pass-Three-Restored-Memberships.csv) - source names and positions restored after partition formation, including primary, overlapping, and sensitivity assignments.
 - [Diagnostics](Research-Data-Jeevan-Pass-Three-Diagnostics.json) - resolution scores, cluster signatures, stability comparisons, overlap interfaces, and post-restoration tests.
