@@ -4,12 +4,16 @@ name: Portal notifications
 # request to the submissions worker (/api/notify), which emails the contributor
 # via Resend when they have opted in. No-ops unless PORTAL_NOTIFY_SECRET is set
 # and the worker has RESEND_API_KEY configured.
+#
+# GitHub blocks `pull_request_target` in public repositories by default. The portal
+# opens its pull requests from branches of this repository, so `pull_request` can
+# read the secret too. A pull request from a fork gets no secret and sends nothing.
 
 on:
   issues:
     types:
       - labeled
-  pull_request_target:
+  pull_request:
     types:
       - closed
 
@@ -23,7 +27,8 @@ jobs:
     if: >-
       github.event.label.name == 'proposal-approved' ||
       github.event.label.name == 'proposal-declined' ||
-      (github.event.pull_request != null && github.event.pull_request.merged == true)
+      (github.event.pull_request.merged == true &&
+       contains(github.event.pull_request.body, 'Portal-GitHub: @'))
     runs-on: ubuntu-24.04
     steps:
       - name: Send notification to portal worker

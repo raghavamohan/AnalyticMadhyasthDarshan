@@ -18,6 +18,14 @@ class PortalSecurityTests(unittest.TestCase):
         result = subprocess.run(["node", str(BASE / "Scripts/_test_portal_security.mjs")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_no_workflow_uses_the_trigger_github_blocks(self):
+        # In a public repository GitHub fails such a run at startup by default, and
+        # nothing but the run's own web page says why.
+        for path in sorted((BASE / ".github/workflows").glob("*.yml")):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            code = "\n".join(line for line in lines if not line.lstrip().startswith("#"))
+            self.assertNotIn("pull_request_target", code, path.name)
+
     def test_magic_link_consumption_is_atomic_and_checks_expiry(self):
         source = (BASE / "infra/discussions-worker/src/db.js").read_text(encoding="utf-8")
         sql = re.search(r"UPDATE magic_tokens SET used_at = \?[\s\S]*?RETURNING email, display_name, return_to", source)[0]

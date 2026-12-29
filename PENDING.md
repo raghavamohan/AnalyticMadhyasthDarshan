@@ -97,7 +97,7 @@ the implementation document above.
 
 | ID | Pri | Status | Remaining need |
 | --- | --- | --- | --- |
-| CI-NOTIFY | P2 | pending | The `Portal notifications` workflow (`.github/workflows/portal-notify.yml`) has failed at startup on every run since 22 December 2026; the last success was 13 November. GitHub reports a workflow file issue, and the cause is not yet known. Until it is fixed, contributors who opted in may not be emailed about approvals and merges. |
+| CI-NOTIFY | P2 | partial | The `Portal notifications` workflow (`.github/workflows/portal-notify.yml`) failed at startup on every run from 22 to 29 December 2026, because GitHub now [blocks `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target) in public repositories by default. No portal pull request merged in that time, so no email was missed. The workflow now uses `pull_request`. What is left: when the next portal pull request merges, check that its run logs `Notify response` with `"success":true`. |
 
 ## API
 
