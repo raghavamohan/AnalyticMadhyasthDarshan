@@ -400,6 +400,8 @@ def rename_study(
     update_registry(old_slug, new_slug, title, resolved_issue, dry_run=dry_run)
     update_proposal_meta_file(old_slug, new_slug, title, resolved_issue, dry_run=dry_run)
     update_reference_paths(old_slug, new_slug, dry_run=dry_run)
+    from _build_not_found_page import record_rename
+    record_rename(old_slug, new_slug, root=BASE, dry_run=dry_run)
 
     if resolved_issue and not skip_issue and not dry_run:
         update_github_issue(resolved_issue, new_slug, title)

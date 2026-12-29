@@ -96,7 +96,24 @@ async function staticResponse(request, env, key, record, revision, historical) {
   return new Response(stream,{status:range?206:200,headers});
 }
 
+// A browser that asks for a missing page gets the site's own 404 page. Scripts,
+// images and other clients keep the short text answer.
+async function missingPage(request, env, current, answer) {
+  const record=current.files['/404.html'];
+  if (!record || new URL(request.url).pathname.startsWith('/api/') || !['GET','HEAD'].includes(request.method)
+      || !(request.headers.get('Accept') || '').includes('text/html')) return answer;
+  const page=await env.ASSETS.fetch(new Request(new URL('/404.html',request.url)));
+  if (!page.ok) return answer;
+  return new Response(request.method==='HEAD'?null:page.body,{status:404,headers:{'Content-Type':record.type,
+    'Cache-Control':'no-store','Vary':'Accept','X-Content-Type-Options':'nosniff','X-AMD-Release':current.revision}});
+}
+
 export async function handle(request, env, current = RELEASE) {
+  const answer=await respond(request,env,current);
+  return answer.status===404 ? missingPage(request,env,current,answer) : answer;
+}
+
+async function respond(request, env, current) {
   const url=new URL(request.url);
   const policyPath=canonicalPath(url.pathname,{});
   if (!policyPath) return fail(400,'Invalid path');

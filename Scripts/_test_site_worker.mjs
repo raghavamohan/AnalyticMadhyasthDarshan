@@ -45,6 +45,32 @@ assert.equal((await get('/Studies/A/A.html?r='+old,{headers:{Range:'bytes=9-'}})
 assert.deepEqual(rangeFor('bytes=-2',3),[1,2]);assert.throws(()=>rangeFor('bytes=1-0',3));
 const publication=await (await get('/.well-known/publication.json')).json();
 assert.equal(publication.sourceSha,current.sourceSha);assert.equal(publication.studies.A.status,'released');
+// A browser at a missing address gets the site's 404 page; everything else keeps the text.
+const browser={headers:{Accept:'text/html,application/xhtml+xml,*/*;q=0.8'}}, sitePages={...current.files};
+assert.equal(await (await get('/nope',browser)).text(),'Not published','A release without the page still answers');
+current.files={...sitePages,'/404.html':{...record,type:'text/html; charset=utf-8'}};
+const readAsset=env.ASSETS.fetch; let wanted='';
+env.ASSETS.fetch=async request=>{wanted=new URL(request.url).pathname+new URL(request.url).search;return new Response('the page');};
+for (const path of ['/nope','/Studies/Retired/Retired.html','/Studies/Retired/Retired.pdf','/Studies/A/A.html?r='+'e'.repeat(64),'/Studies/Planned/Planned.html?r='+old]) {
+  response=await get(path,browser);
+  assert.equal(response.status,404,path);assert.equal(await response.text(),'the page',path);assert.equal(wanted,'/404.html');
+  assert.equal(response.headers.get('Content-Type'),'text/html; charset=utf-8');assert.equal(response.headers.get('Cache-Control'),'no-store');
+  assert.equal(response.headers.get('Vary'),'Accept');
+}
+response=await get('/nope',{...browser,method:'HEAD'});
+assert.equal(response.status,404);assert.equal(await response.text(),'');
+for (const init of [undefined,{headers:{Accept:'image/avif,*/*;q=0.8'}},{...browser,method:'POST'}]) {
+  response=await get('/nope',init);
+  assert.equal(response.status,404);assert.equal(await response.text(),'Not published');
+}
+assert.equal((await get('/Studies/Withdrawn/Withdrawn.html',browser)).status,410,'Withdrawal keeps its own answer');
+assert.equal((await get('/Studies/A/A.html?r=invalid',browser)).status,400);
+const network=globalThis.fetch; globalThis.fetch=async()=>new Response('{"error":"none"}',{status:404});
+assert.equal(await (await get('/api/nope',browser)).text(),'{"error":"none"}','API answers pass through');
+globalThis.fetch=network;
+env.ASSETS.fetch=async()=>new Response('absent',{status:404});
+assert.equal(await (await get('/nope',browser)).text(),'Not published','A page that cannot load must not hide the answer');
+env.ASSETS.fetch=readAsset; current.files=sitePages;
 env.ASSETS.fetch=async()=>new Response('absent',{status:404});
 assert.equal((await get('/Studies/A/A.html')).status,503);
 // New packaging redirects canonical HTML once, then serves stable bytes at the

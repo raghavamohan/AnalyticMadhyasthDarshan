@@ -13,12 +13,13 @@ import subprocess
 
 BASE = Path(__file__).resolve().parent.parent
 ROOT_OUTPUTS = {
-    "sitemap.xml", "llms.txt", "llms-full.txt",
+    "sitemap.xml", "llms.txt", "llms-full.txt", "404.html",
     ".github/ISSUE_TEMPLATE/study-feedback.yml",
     "infra/generated-pdf-worker/src/generated-pdf-keys.js",
     "Scripts/presentation-pipeline.json",
     "Scripts/companion-pipeline.json",  # Writer separately restricts this to retirement/relocation.
     "Scripts/social-cards.json",
+    "Scripts/former-study-addresses.json",
     "Assets/Theme/study-visuals.json",
 }
 STUDIES_OUTPUTS = {

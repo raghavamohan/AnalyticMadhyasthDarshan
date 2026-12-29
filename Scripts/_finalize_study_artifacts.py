@@ -10,6 +10,7 @@ import argparse
 
 def finalize(studies: list[str] | None = None) -> None:
     from _build_glossary_page import write_glossary_page
+    from _build_not_found_page import write_not_found_page
     from _build_studies_index import write_index_html
     from _build_social_cards import build as build_social_cards
     from _companion_artifacts import write_registry
@@ -43,6 +44,7 @@ def finalize(studies: list[str] | None = None) -> None:
         flush_search_updates()
         # After the passage indexes, which decide what its search links can find.
         write_glossary_page()
+        write_not_found_page()
     errors = collect_index_errors() + verify_companions()
     if errors:
         raise ValueError('Study artifact finalization failed:\n  - ' + '\n  - '.join(errors))

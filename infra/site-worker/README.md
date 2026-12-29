@@ -11,6 +11,11 @@ documented in [the CI runbook](../../.github/CI.md). Public delivery is live:
 Remaining Cloudflare follow-ups live in [PENDING.md](../../PENDING.md#infrastructure).
 Do not treat GitHub Pages as the public HTML/PDF origin.
 
+A browser that asks for an address the release does not hold receives `/404.html`
+with status 404. Other clients, and withdrawn (410) or invalid (400) addresses, keep
+a short text answer. `Scripts/_build_not_found_page.py` builds that page from the
+catalogs and `Scripts/former-study-addresses.json`.
+
 The Worker requires `ASSETS`, `GENERATED_PDFS`, and `REFERENCE_PDFS` bindings. All
 file access is constrained by the release or approved reference inventory. Removal
 drops canonical URLs; retained release URLs remain readable. There is no automatic
