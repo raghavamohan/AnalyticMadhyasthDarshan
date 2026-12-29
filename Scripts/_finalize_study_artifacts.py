@@ -14,7 +14,7 @@ def finalize(studies: list[str] | None = None) -> None:
     from _build_social_cards import build as build_social_cards
     from _companion_artifacts import write_registry
     from _publish_generated_pdf_worker import sync_keys
-    from _study_reader import write_companion_notes
+    from _study_reader import outdated_short_versions, write_companion_notes
     from _study_search import batch_search_updates, flush_search_updates, write_search_catalog
     from _verify_companion_outputs import verify as verify_companions
     from _verify_studies_index import collect_index_errors
@@ -46,6 +46,8 @@ def finalize(studies: list[str] | None = None) -> None:
     errors = collect_index_errors() + verify_companions()
     if errors:
         raise ValueError('Study artifact finalization failed:\n  - ' + '\n  - '.join(errors))
+    for reminder in outdated_short_versions():
+        print(f'Check this five-minute version against its study: {reminder}')
     print('Study index, companion inventory, PDF keys, social cards, search/offline and companion outputs are current.')
 
 

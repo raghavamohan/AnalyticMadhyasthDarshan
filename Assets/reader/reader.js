@@ -120,9 +120,10 @@
     const meta = STAGE_META[stage];
     const isCompanion = fileStem.toLowerCase() !== slug.toLowerCase();
     const isCore = meta.core === slug && !isCompanion;
+    const companion = /^five-minute-version-/i.test(fileStem) ? 'Five-minute version' : 'Companion note';
     const label = stage > 0
-      ? `Stage ${stage} of 5 · ${meta.domain}${isCompanion ? ' · Companion note' : (isCore ? ' · Core study' : '')}`
-      : `Across all 5 stages · ${isCompanion ? 'Companion note' : 'Formal synthesis'}`;
+      ? `Stage ${stage} of 5 · ${meta.domain}${isCompanion ? ` · ${companion}` : (isCore ? ' · Core study' : '')}`
+      : `Across all 5 stages · ${isCompanion ? companion : 'Formal synthesis'}`;
     const stageHref = stage > 0 ? `../index.html?stage=${stage}#path-study-${slug}` : `../index.html#path-study-${slug}`;
     const nextHref = `../index.html?stage=${meta.nextStage}#path-stage-${meta.nextStage}`;
     return { slug, isCompanion, isCore, stage, domain: meta.domain, label, question: meta.question,
@@ -696,7 +697,12 @@
     line.textContent = [JSON.parse($('reader-document-visual').textContent).status, ...metadata.map(node => node.textContent.trim().startsWith('Author:')
       ? (node.querySelector('a')?.textContent || node.textContent.replace(/^Author:\s*/, '').split('(')[0]).trim()
       : node.textContent.replace(/^Edited on:/,'Updated')), mins ? `~${mins} min read` : ''].filter(Boolean).join(' · ');
-    const notes = document.querySelectorAll('#study-companions li').length;
+    const shortVersion = document.querySelector('#study-companions [data-short-version] a');
+    if (shortVersion) {
+      const link = document.createElement('a'); link.href = shortVersion.href; link.textContent = '5-minute version';
+      line.append(line.textContent ? ' · ' : '', link);
+    }
+    const notes = document.querySelectorAll('#study-companions li:not([data-short-version])').length;
     if (notes) {
       const link = document.createElement('a'); link.href = '#study-companions';
       link.textContent = notes === 1 ? '1 companion note' : `${notes} companion notes`;

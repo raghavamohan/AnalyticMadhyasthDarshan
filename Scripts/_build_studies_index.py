@@ -28,6 +28,7 @@ from _theme_icons import (  # noqa: E402
 )
 from _presentation_pipeline import DeckSpec, load_manifest  # noqa: E402
 from _study_passages import reading_minutes  # noqa: E402
+from _study_reader import short_version  # noqa: E402
 from _study_catalog import (  # noqa: E402
     CATALOG_TABLES,
     STUDY_FEEDBACK_TEMPLATE_PATH,
@@ -777,6 +778,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   }
   .card-reading { margin: 0 0 12px; font-family: var(--sans); font-size: 12px; color: var(--text-muted); }
   .path-reading { font-family: var(--sans); font-size: 12px; color: var(--text-muted); }
+  .card-reading a, .path-reading a { color: var(--accent); }
   .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
 
   .start-here {
@@ -2493,7 +2495,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     const topLine = `<div class="card-topline"><span class="card-status ${badgeClass}"${draftTitle}><span class="badge-dot"></span>${badgeLabel}</span>${updated}</div>`;
     const topicIcon = THEME_ICON_HTML[STUDY_VISUALS[s.slug]] || "";
     const minutes = avail && STUDY_READS[s.slug]?.minutes;
-    const reading = minutes ? `<p class="card-reading">~${minutes} min read</p>` : "";
+    const short = minutes && STUDY_READS[s.slug].short;
+    const reading = minutes ? `<p class="card-reading">~${minutes} min read${short ? ` · <a href="${escAttr(short)}">5-minute version</a>` : ""}</p>` : "";
     const foot = `<span class="card-actions">${presentationActions}<span class="card-actions-rest">${discussLinkHtml(s)}${readActions}</span></span>`;
     return `<li class="card ${cardClass}" id="study-${escAttr(s.slug)}">
       ${topLine}
@@ -3214,7 +3217,15 @@ def _card_presentation_links_html(entry: dict, build_id: str) -> str:
     return "".join(links)
 
 
-def _render_catalog_card(row: StudyRow, entry: dict, build_id: str, minutes: int = 0) -> str:
+def reading_line(read: dict) -> str:
+    """A study's reading time, and its five-minute version when it has one."""
+    if not read.get("minutes"):
+        return ""
+    short = f' · <a href="{_card_esc_attr(read["short"])}">5-minute version</a>' if read.get("short") else ""
+    return f'~{read["minutes"]} min read{short}'
+
+
+def _render_catalog_card(row: StudyRow, entry: dict, build_id: str, read: dict | None = None) -> str:
     """Reproduce the JS `cardHTML` for an available (draft/released) study so the
     server-rendered card and the client re-render have identical layout height."""
     version_query = _card_version_query(row)
@@ -3250,7 +3261,7 @@ def _render_catalog_card(row: StudyRow, entry: dict, build_id: str, minutes: int
         f"{_card_discuss_link_html(entry, version_query)}{read_actions}</span></span>"
     )
     topic_icon = topic_icon_html(study_icon_name(entry["slug"])) if study_icon_name(entry["slug"]) else ""
-    reading = f'<p class="card-reading">~{minutes} min read</p>' if minutes else ""
+    reading = f'<p class="card-reading">{reading_line(read)}</p>' if read and read.get("minutes") else ""
     return (
         f'<li class="card {card_class}" id="study-{_card_esc_attr(entry["slug"])}">\n'
         f"      {top_line}\n"
@@ -3273,6 +3284,8 @@ def study_reads(rows: list[StudyRow]) -> dict[str, dict]:
         reader = STUDIES / href.split("?")[0]
         minutes = reading_minutes(reader.read_text(encoding="utf-8")) if reader.is_file() else 0
         reads[row.slug] = {"title": entry["title"], "href": href, "minutes": minutes}
+        if short := short_version(reader.with_suffix(".md")):
+            reads[row.slug]["short"] = href.split("?")[0].rsplit("/", 1)[0] + f"/{short.stem}.html"
     return reads
 
 
@@ -3282,8 +3295,7 @@ def serialize_study_reads(reads: dict[str, dict]) -> str:
 
 def render_start_here_reading(html: str, reads: dict[str, dict]) -> str:
     def rewrite(match: re.Match) -> str:
-        minutes = reads.get(match[2], {}).get("minutes")
-        return f'{match[1]}{f"~{minutes} min read" if minutes else ""}</span>'
+        return f"{match[1]}{reading_line(reads.get(match[2], {}))}</span>"
 
     return START_HERE_READING_RE.sub(rewrite, html)
 
@@ -3317,7 +3329,7 @@ def render_catalog_cards(
             continue
         entry = row_to_catalog_entry(row)
         entry["presentations"] = presentations.get(row.slug, [])
-        parts.append(_render_catalog_card(row, entry, build_id, (reads or {}).get(row.slug, {}).get("minutes", 0)))
+        parts.append(_render_catalog_card(row, entry, build_id, (reads or {}).get(row.slug)))
     return "".join(parts)
 
 
@@ -3369,7 +3381,7 @@ def strip_grid_contents(content: str) -> str:
 
 
 START_HERE_READING_RE = re.compile(
-    r'(data-study-slug="([^"]+)"(?:(?!data-study-slug=).)*?<span class="path-reading" data-study-reading>)[^<]*</span>',
+    r'(data-study-slug="([^"]+)"(?:(?!data-study-slug=).)*?<span class="path-reading" data-study-reading>).*?</span>',
     re.DOTALL,
 )
 
