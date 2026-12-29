@@ -8,13 +8,16 @@ calculating content hashes and offline manifests, including reference-library
 HTML. The public site token in that script is an identifier, not a credential.
 It loads Cloudflare's beacon only on the production HTTPS hostname.
 
-The loader works with the existing enabled Web Analytics registration and token.
-Keep immutable responses marked `no-transform`: automatic injection cannot modify
-them or bypass the browser exclusion policy. If delivery changes to allow edge
-rewriting, switch Cloudflare to **manual JS snippet installation** first; otherwise
-an automatically injected beacon could bypass the opt-out. The CSP already allows `static.cloudflareinsights.com` and
-`cloudflareinsights.com`. Never inject analytics into PDF rendering sources or
-alter immutable HTML during delivery.
+The loader uses a **host-bound** Web Analytics site (`auto_install=false`) whose
+public token is embedded in `infra/site-worker/analytics.js`. Manual beacons post
+to `cloudflareinsights.com/cdn-cgi/rum`. A zone-bound / automatic site cannot
+collect those posts on this Worker delivery path: same-origin `/cdn-cgi/rum`
+returns 404, and `Cache-Control: … no-transform` blocks automatic injection.
+Keep immutable responses marked `no-transform`. If delivery ever allows edge
+rewriting, keep Cloudflare on **manual JS snippet installation**; otherwise an
+automatically injected beacon could bypass the opt-out. The CSP already allows
+`static.cloudflareinsights.com` and `cloudflareinsights.com`. Never inject
+analytics into PDF rendering sources or alter immutable HTML during delivery.
 
 ## Exclude maintainer browsing
 
@@ -68,8 +71,9 @@ node Scripts/_test_analytics.cjs --browser
 ```
 
 In an opted-out browser no beacon should load; a normal browser should load it
-once. Check fresh page-load data after allowing ingestion time. The missing
-September 10–16 data cannot be recovered from Web Analytics.
+once. Check fresh page-load data after allowing ingestion time. Reader beacons
+from mid-September 2026 through the host-bound token cutover were not stored and
+cannot be recovered from Web Analytics.
 
 Cloudflare documents the `no-transform` restriction in its
 [Web Analytics setup guide](https://developers.cloudflare.com/web-analytics/get-started/).

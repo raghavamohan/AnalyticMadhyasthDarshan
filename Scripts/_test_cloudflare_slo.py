@@ -70,7 +70,7 @@ class WebAnalyticsLoaderTests(unittest.TestCase):
     def test_live_pages_must_embed_the_compiled_loader(self) -> None:
         html = (
             "<html><head><script data-amd-analytics>token "
-            "d0ff8fdbff3b4fe39838c048896422ae</script></head></html>"
+            "ca86e6b8fd714e4984bb4aa854c4098f</script></head></html>"
         )
         with patch.object(
             cf,
