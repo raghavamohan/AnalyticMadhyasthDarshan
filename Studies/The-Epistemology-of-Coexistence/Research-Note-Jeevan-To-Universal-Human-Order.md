@@ -1,8 +1,8 @@
 # Research Note: From the Activity Architecture of *Jeevan* to Universal Human Order
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:24 AM IST
+**Edited on:** December 29, 2026, 5:36 AM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md).
 

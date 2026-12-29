@@ -1,8 +1,8 @@
 # Research Note: Pass-Two Lifecycle and Evidence Coding of All 122 *Jeevan* Members
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 25, 2026, 8:52 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Two of the activity-to-sphere analysis.
 

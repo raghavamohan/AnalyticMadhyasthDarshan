@@ -1,8 +1,8 @@
 # Research Note: The Physics of Coexistence — Force, Charge, Mass, and Time in Satta–Unit Interaction
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 20, 2026, 2:19 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support drafting on *The Ontology of Coexistence* §1.2 and related studies.
 
