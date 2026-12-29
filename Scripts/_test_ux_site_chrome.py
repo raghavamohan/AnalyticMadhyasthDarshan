@@ -11,6 +11,7 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 from _common import BASE
+from _build_sitemap import collect_sitemap_entries
 from _convert_to_pdf import convert_to_html, _term_tip_js
 from _site_chrome import THEME_BOOTSTRAP_SCRIPT, site_home_and_tools
 from _build_discussion_pages import DISCUSS_CSS
@@ -94,6 +95,7 @@ def main() -> int:
         test_not_found_page_works_from_any_address,
         test_renamed_study_keeps_its_former_address,
         test_reading_line_offers_the_five_minute_version,
+        test_sitemap_lists_the_glossary_and_five_minute_versions,
         test_every_fold_on_the_phone_home_page_can_be_opened,
         test_slide_buttons_have_plain_names,
         test_reading_time_counts_what_the_study_page_counts,
@@ -179,6 +181,15 @@ def test_reading_line_offers_the_five_minute_version() -> None:
     reads = {"X": {"minutes": 55, "short": "A/B.html"}}
     once = index.render_start_here_reading('<div data-study-slug="X"><span class="path-reading" data-study-reading></span></div>', reads)
     assert "5-minute version" in once and index.render_start_here_reading(once, reads) == once
+
+
+def test_sitemap_lists_the_glossary_and_five_minute_versions() -> None:
+    entries = {loc.partition("/Studies/")[2]: lastmod for loc, lastmod, _, _ in collect_sitemap_entries()}
+    # The glossary carries no date, and a rebuild must not invent one.
+    assert entries["glossary.html"] is None
+    short = sorted(path.relative_to(BASE / "Studies").as_posix() for path in BASE.glob("Studies/*/Five-Minute-Version-*.html"))
+    assert len(short) >= 5
+    assert all(entries.get(path) for path in short), [path for path in short if not entries.get(path)]
 
 
 def test_slide_buttons_have_plain_names() -> None:
