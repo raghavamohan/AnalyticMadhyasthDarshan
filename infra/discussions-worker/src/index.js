@@ -43,6 +43,13 @@ import { sendMagicLinkEmail } from './email.js';
 import { confirmationPage } from './confirm.js';
 import { deliverReplies, getPreferences, setPreferences, unsubscribe } from './notifications.js';
 import { reportComment, listReports, resolveReport } from './moderation.js';
+import {
+  deleteOldUnclearNotes,
+  listUnclearNotes,
+  readUnclearNote,
+  resolveUnclearNote,
+  saveUnclearNote,
+} from './unclear.js';
 
 const router = Router();
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -59,13 +66,16 @@ const MAGIC_LINK_LIMIT = 5;
 const MAGIC_LINK_WINDOW_SECONDS = 3600;
 const MAGIC_LINK_POLICY = `"magic-link-email";q=${MAGIC_LINK_LIMIT};w=${MAGIC_LINK_WINDOW_SECONDS}, "edge-ip";q=40;w=10`;
 const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
-const RESERVED_SLUGS = new Set(['health', 'stats', 'reports']);
+const RESERVED_SLUGS = new Set(['health', 'stats', 'reports', 'unclear']);
 const OBSERVABILITY_ROUTES = Object.freeze([
   ['GET', '/api/discussions/health', 'getDiscussionsHealth', 'none'],
   ['GET', '/api/discussions/stats', 'listDiscussionStats', 'd1'],
   ['GET', '/api/discussions/reports', 'listDiscussionReports', 'd1'],
   ['POST', /^\/api\/discussions\/reports\/[^/]+\/resolve$/, 'resolveDiscussionReport', 'd1'],
   ['POST', /^\/api\/discussions\/[A-Za-z0-9-]+\/comments\/[^/]+\/report$/, 'reportDiscussionComment', 'd1'],
+  ['GET', '/api/discussions/unclear', 'listUnclearNotes', 'd1'],
+  ['POST', '/api/discussions/unclear', 'sendUnclearNote', 'd1'],
+  ['POST', /^\/api\/discussions\/unclear\/[^/]+\/resolve$/, 'resolveUnclearNote', 'd1'],
   ['GET', '/api/discuss-auth/preferences', 'getDiscussionPreferences', 'd1'],
   ['POST', '/api/discuss-auth/preferences', 'setDiscussionPreferences', 'd1'],
   ['GET', '/api/discuss-auth/unsubscribe', 'showDiscussionUnsubscribe', 'none'],
@@ -296,6 +306,30 @@ router.post('/api/discussions/:slug/comments/:commentId/report', async (request,
   const state = await reportComment(db, session.userId, comment.id, slug, data.reason.trim());
   if (state === 'limited') throw httpError(429, 'Report limit reached. Try again later.', {headers:{'Retry-After':'3600'}});
   return jsonResponse(request, env, {success:true,duplicate:state === 'duplicate'}, state === 'created' ? 201 : 200);
+});
+// Reader notes about unclear passages: anyone may send one, moderators read them.
+router.post('/api/discussions/unclear', async (request, env) => {
+  const db = requireDb(env), data = await readJson(request);
+  const note = readUnclearNote(data);
+  await verifyTurnstile(data.turnstileToken, env, request);
+  if (!await saveUnclearNote(db, note)) {
+    throw httpError(429, 'We cannot take more notes at the moment. Try again later.', {headers:{'Retry-After':'3600'}});
+  }
+  return jsonResponse(request, env, {success:true}, 201);
+});
+router.get('/api/discussions/unclear', async (request, env) => {
+  const session = requireSession(await getSession(request, env));
+  if (!isAdmin(session, env)) throw httpError(403, 'Moderator access required.');
+  const {limit, offset} = parsePagination(new URL(request.url));
+  const result = await listUnclearNotes(requireDb(env), limit, offset);
+  return jsonResponse(request, env, {notes:result.notes, meta:paginationMeta(result.total,limit,offset)});
+});
+router.post('/api/discussions/unclear/:noteId/resolve', async (request, env) => {
+  const session = requireSession(await getSession(request, env));
+  if (!isAdmin(session, env)) throw httpError(403, 'Moderator access required.');
+  await readJson(request);
+  if (!await resolveUnclearNote(requireDb(env), request.params.noteId)) throw httpError(404, 'Open note not found.');
+  return jsonResponse(request, env, {success:true});
 });
 router.get('/api/discuss-auth/preferences', async (request, env) => {
   const session = requireSession(await getSession(request, env));
@@ -560,6 +594,7 @@ router.all('*', (request, env) => new Response('Not Found', { status: 404, heade
 export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(deliverReplies(env));
+    ctx.waitUntil(deleteOldUnclearNotes(env));
   },
   async fetch(request, env, ctx) {
     const startedAt = Date.now();

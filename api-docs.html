@@ -262,6 +262,8 @@ if ($rows.Count -ne $page.total) {
   Reply emails are off by default and can be enabled for direct replies to your
   comments. Each email has an explicit-confirmation unsubscribe link. Signed-in
   readers can submit private reports; only moderators can review or resolve them.
+  Study pages also accept a private note about an unclear passage without
+  sign-in. It stores nothing about the sender, and only moderators can read it.
 </p>
 <table>
   <thead>
@@ -290,8 +292,8 @@ if ($rows.Count -ne $page.total) {
   <code>Origin</code> and <code>Content-Type: application/json</code>, including
   magic-link requests and logout. The portal's
   cross-origin requests to the API subdomain include credentials. Turnstile is
-  required for proposal, submission, revision, status, deletion, and magic-link
-  requests; it is not repeated for signed-in comments, moderation, notification
+  required for proposal, submission, revision, status, deletion, magic-link, and
+  unclear-passage requests; it is not repeated for signed-in comments, moderation, notification
   preferences, or logout. The CI-only <code>POST /api/notify</code> uses
   <code>X-Notify-Secret</code> instead of a browser session.
 </p>
