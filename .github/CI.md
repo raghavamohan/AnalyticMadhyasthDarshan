@@ -66,7 +66,7 @@ flowchart TD
 
 Ignored PDFs are never input hashes. Their absence from a checkout is expected. A missing or mismatched **published R2 object** selects repair. Deck pairs remain atomic in repair and review reuse.
 
-Reproducibility smoke jobs use the graph's rendering-tool inputs. Ordinary PPTX changes run only their selected deck pair in review; they do not start the all-decks repeat-render smoke job. Renderer, toolchain and smoke-harness changes retain repeat-render verification. Planning helpers are excluded from renderer import traversal so they cannot pull unrelated web/Markdown builders into every deck's inputs.
+Reproducibility smoke jobs use the graph's rendering-tool inputs. Their workflows start only when a PR touches `Scripts/`, `requirements.txt` or their own file, and for PDFs also `Assets/KaTeX/` or `CNAME`; the plan job then decides from the graph. `_test_artifact_graph.py` fails if a graph input falls outside those paths. Neither workflow is a required check. Ordinary PPTX changes run only their selected deck pair in review; they do not start the all-decks repeat-render smoke job. Renderer, toolchain and smoke-harness changes retain repeat-render verification. Planning helpers are excluded from renderer import traversal so they cannot pull unrelated web/Markdown builders into every deck's inputs.
 
 ## Preparation and required verification
 
@@ -78,7 +78,7 @@ Portal submissions start as GitHub draft PRs. The context job reports Preparing 
 
 Review artifacts carry input graphs and byte checksums. `_review_artifacts.py` accepts only successful allowlisted runs from a merged same-repository PR or its verified preparation parent. Other heads, forks, changed inputs, expired artifacts, unsafe ZIP paths and bad checksums cannot establish reuse. Structural PDF checks run again in the consuming checkout without rendering. Missing proofs cause builds; partial deck proofs are discarded. Combined job outputs preserve all deck provenance and reject conflicting files. The collector accepts both download layouts: `download-artifact@v7` extracts one matching bundle directly into the destination, while multiple matches have one directory per artifact. Repository-relative output paths and the inventory allowlist apply to both layouts; missing collection prefixes are never inferred.
 
-`_ci_study_pr.py` batches global search/offline finalization and generates changed social cards. Required gates check lifecycle/catalogs, readers/search/offline, social seals, declared companion ownership, references and agent mirrors. `_run_test_suites.py` discovers every `_test_*.py` except its explicit documented hold list. Verification never pushes repairs or changes timestamps. Labels organize review; they do not disable validation.
+`_ci_study_pr.py` batches global search/offline finalization and generates changed social cards. Required gates check lifecycle/catalogs, readers/search/offline, social seals, declared companion ownership, references and agent mirrors. `_run_test_suites.py` discovers every `_test_*.py` except its explicit documented hold list and runs four at a time, so a suite must keep its files in a temporary directory and must not claim a fixed port. Verification never pushes repairs or changes timestamps. Labels organize review; they do not disable validation.
 
 ## Protected publication and storage
 
