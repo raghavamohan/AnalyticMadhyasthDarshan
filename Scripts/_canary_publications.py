@@ -11,11 +11,17 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import uuid
 
 import _cloudflare_performance as cf
 from _worker_deployment import digest
+
+# Each run creates new routes. Cloudflare usually serves one within seconds, but
+# has answered 404 for longer than the 34 seconds one round of audit retries
+# waits, so allow four rounds: a little over two minutes.
+NEW_ROUTE_ROUNDS = 4
 
 
 def candidates() -> dict:
@@ -63,6 +69,12 @@ def read(base: str, path: str, payload=None):
             if response.status != 200 or response.headers.get('cf-mitigated') == 'challenge':
                 raise ValueError(f'Canary request failed: {path}')
             return response.read()
+    for _ in range(NEW_ROUTE_ROUNDS - 1):
+        try:
+            return audit_retry(fetch, 'canary ' + path)
+        except HTTPError as error:
+            if error.code != 404:
+                raise
     return audit_retry(fetch, 'canary ' + path)
 
 

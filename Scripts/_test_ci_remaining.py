@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 import _canary_publications as canary
 import _review_artifacts as reviews
@@ -39,6 +40,27 @@ class CandidateTests(unittest.TestCase):
                 deployment.deploy_source('token', 'account', 'worker', 'source', {}, uploader)
             active.assert_not_called()
             uploader.assert_not_called()
+
+    def test_new_route_may_take_two_minutes_to_answer_but_not_for_ever(self):
+        def refuse(request, code):
+            raise HTTPError(request.full_url, code, 'Refused', {}, None)
+        def answer():
+            response = unittest.mock.MagicMock(status=200, headers={})
+            response.__enter__.return_value.read.return_value = b'ready'
+            response.__enter__.return_value.status = 200
+            response.__enter__.return_value.headers = {}
+            return response
+        for code, refusals, passes, least, most in [(404, 23, True, 120, 150), (404, 24, False, 120, 150), (503, 6, False, 30, 40), (403, 1, False, 0, 0)]:
+            replies = [lambda request, timeout: refuse(request, code)] * refusals + [lambda request, timeout: answer()]
+            with self.subTest(code=code, refusals=refusals), patch.object(canary.time, 'sleep') as sleep, \
+                 patch.object(canary, 'urlopen', side_effect=lambda request, timeout: replies.pop(0)(request, timeout)):
+                if passes:
+                    self.assertEqual(canary.read('https://example.test/__amd_ci/x/', '/auth.md'), b'ready')
+                else:
+                    with self.assertRaises(HTTPError):
+                        canary.read('https://example.test/__amd_ci/x/', '/auth.md')
+            waited = sum(call.args[0] for call in sleep.call_args_list)
+            self.assertTrue(least <= waited <= most, waited)
 
     def test_failed_audit_cleans_only_owned_route_and_script_and_emits_no_pass(self):
         import _publish_mcp_server_card as uploader

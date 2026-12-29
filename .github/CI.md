@@ -146,8 +146,9 @@ The first publication after migration has no prior build receipt. Generated PDFs
 `agent-publications.yml` audits all four exact candidates before its first live
 deployment. `_canary_publications.py` deploys unique, temporary same-zone routes,
 exercises discovery, MCP catalog/Markdown/glossary/reading-path reads and Studies
-API reads, then removes only its owned routes and scripts. Failed checks or cleanup
-prevent a passing receipt. The protected uploader requires a receipt no older than
+API reads, then removes only its owned routes and scripts. Cloudflare can answer 404
+on a new route for a while, so each read is retried for about two minutes. Failed
+checks or cleanup prevent a passing receipt. The protected uploader requires a receipt no older than
 one hour with the same account, executable and bindings. PR jobs have no deployment
 credentials. Post-deployment live audits remain required.
 
