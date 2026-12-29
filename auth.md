@@ -115,6 +115,11 @@ Signed-in readers can privately report another reader's comment; only discussion
 moderators can list or resolve reports. These controls are documented in the
 discussion OpenAPI contract and are interactive website actions.
 
+A reader can send a private note about an unclear passage from a study page
+(`POST /api/discussions/unclear`) without signing in. It requires a Turnstile
+check completed in the reader's browser and is meant for people, not agents.
+Only discussion moderators can list or settle these notes.
+
 Do not call those discussion routes from a passive agent scan. A magic-link
 request sends email.
 

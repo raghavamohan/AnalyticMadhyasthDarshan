@@ -53,7 +53,7 @@
   const preferenceStatus = document.getElementById('discussion-preference-status');
   const moderatorPanel = document.getElementById('discussion-moderation');
   const reportDialog = document.getElementById('discussion-report-dialog');
-  let reportTarget = '', reportOffset = 0;
+  let reportTarget = '', reportOffset = 0, noteOffset = 0;
   const draftStore = () => drafts || (drafts = AMDDiscussionDrafts.create(localStorage, STUDY_SLUG));
   const saveDraft = (parent = '', body = commentForm.body.value) => {
     if (!authVerified || !draftOwner) return;
@@ -307,6 +307,7 @@
         currentSession = {loggedIn:false};
         preferencePanel.classList.add('hidden'); moderatorPanel.classList.add('hidden');
         document.getElementById('discussion-reports').replaceChildren();
+        document.getElementById('discussion-notes').replaceChildren();
         showSignInPanel();
       }
       const message = typeof data.error === "string" ? data.error : data.error?.message || data.message;
@@ -517,7 +518,8 @@
     moderatorPanel.classList.toggle('hidden', !loggedIn || !currentSession.isAdmin);
     if (changed) {
       document.getElementById('discussion-reports').replaceChildren();
-      reportOffset = 0;
+      document.getElementById('discussion-notes').replaceChildren();
+      reportOffset = noteOffset = 0;
       preferenceCheckbox.checked = false; preferenceCheckbox.disabled = true;
       if (loggedIn) {
         const owner = draftOwner;
@@ -599,6 +601,47 @@
   };
   document.getElementById('discussion-load-reports').onclick = () => loadReports();
   document.getElementById('discussion-more-reports').onclick = () => loadReports(true);
+  const loadNotes = async (append = false) => {
+    const owner = draftOwner;
+    const button = document.getElementById('discussion-load-notes');
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      const offset = append ? noteOffset : 0;
+      const data = await fetchJson(`/api/discussions/unclear?limit=50&offset=${offset}`);
+      if (owner !== draftOwner || !currentSession.isAdmin) return;
+      const list = document.getElementById('discussion-notes');
+      if (!append) list.replaceChildren();
+      const count = document.getElementById('discussion-notes-status');
+      let total = data.meta?.total || 0;
+      const showCount = () => { count.textContent = total ? `${total} ${total === 1 ? 'note' : 'notes'}, grouped by passage. They are private, and the senders are unknown.` : 'No open notes.'; };
+      for (const entry of data.notes || []) {
+        const item = document.createElement('article');
+        const link = document.createElement('a');
+        link.href = entry.page + (entry.headingId ? '#' + encodeURIComponent(entry.headingId) : '');
+        link.textContent = entry.page.split('/').pop().replace(/\.html$/, '').replace(/-/g, ' ') + (entry.heading ? ': ' + entry.heading : '');
+        const body = document.createElement('p'); body.style.whiteSpace = 'pre-wrap'; body.textContent = entry.note;
+        const when = document.createElement('small'); when.textContent = new Date(entry.createdAt).toLocaleDateString();
+        const settle = document.createElement('button'); settle.type = 'button'; settle.className = 'btn btn-tiny'; settle.textContent = 'Mark as settled';
+        settle.setAttribute('aria-label', 'Mark as settled: ' + link.textContent);
+        settle.onclick = async () => {
+          settle.disabled = true;
+          try {
+            await fetchJson('/api/discussions/unclear/' + encodeURIComponent(entry.id) + '/resolve',{method:'POST',body:'{}'});
+            item.remove(); noteOffset = Math.max(0, noteOffset - 1); total = Math.max(0, total - 1); showCount();
+          } catch (error) { showAlert('error',readableError(error)); settle.disabled = false; }
+        };
+        item.append(link, body, when, ' ', settle);
+        list.append(item);
+      }
+      noteOffset = offset + (data.notes || []).length;
+      document.getElementById('discussion-more-notes').classList.toggle('hidden', !data.meta?.hasMore);
+      showCount();
+    } catch (error) { showAlert('error',readableError(error)); }
+    finally { button.disabled = false; }
+  };
+  document.getElementById('discussion-load-notes').onclick = () => loadNotes();
+  document.getElementById('discussion-more-notes').onclick = () => loadNotes(true);
 
   const removeComment = async (commentId, action) => {
     const prompt = action === "hide" ? "Hide this comment?" : "Delete this comment?";

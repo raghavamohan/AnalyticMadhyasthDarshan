@@ -431,6 +431,7 @@ a { color: var(--accent); }
 }
 .action-panel h2 { margin: 0 0 10px; font-size: 1rem; }
 .action-panel .auth-row { max-width: none; }
+.action-panel article + article { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .auth-sign-in-note { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted); }
 .compose-actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
@@ -549,7 +550,7 @@ DISCUSS_JS = r"""(() => {
   const preferenceStatus = document.getElementById('discussion-preference-status');
   const moderatorPanel = document.getElementById('discussion-moderation');
   const reportDialog = document.getElementById('discussion-report-dialog');
-  let reportTarget = '', reportOffset = 0;
+  let reportTarget = '', reportOffset = 0, noteOffset = 0;
   const draftStore = () => drafts || (drafts = AMDDiscussionDrafts.create(localStorage, STUDY_SLUG));
   const saveDraft = (parent = '', body = commentForm.body.value) => {
     if (!authVerified || !draftOwner) return;
@@ -803,6 +804,7 @@ DISCUSS_JS = r"""(() => {
         currentSession = {loggedIn:false};
         preferencePanel.classList.add('hidden'); moderatorPanel.classList.add('hidden');
         document.getElementById('discussion-reports').replaceChildren();
+        document.getElementById('discussion-notes').replaceChildren();
         showSignInPanel();
       }
       const message = typeof data.error === "string" ? data.error : data.error?.message || data.message;
@@ -1013,7 +1015,8 @@ DISCUSS_JS = r"""(() => {
     moderatorPanel.classList.toggle('hidden', !loggedIn || !currentSession.isAdmin);
     if (changed) {
       document.getElementById('discussion-reports').replaceChildren();
-      reportOffset = 0;
+      document.getElementById('discussion-notes').replaceChildren();
+      reportOffset = noteOffset = 0;
       preferenceCheckbox.checked = false; preferenceCheckbox.disabled = true;
       if (loggedIn) {
         const owner = draftOwner;
@@ -1095,6 +1098,47 @@ DISCUSS_JS = r"""(() => {
   };
   document.getElementById('discussion-load-reports').onclick = () => loadReports();
   document.getElementById('discussion-more-reports').onclick = () => loadReports(true);
+  const loadNotes = async (append = false) => {
+    const owner = draftOwner;
+    const button = document.getElementById('discussion-load-notes');
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      const offset = append ? noteOffset : 0;
+      const data = await fetchJson(`/api/discussions/unclear?limit=50&offset=${offset}`);
+      if (owner !== draftOwner || !currentSession.isAdmin) return;
+      const list = document.getElementById('discussion-notes');
+      if (!append) list.replaceChildren();
+      const count = document.getElementById('discussion-notes-status');
+      let total = data.meta?.total || 0;
+      const showCount = () => { count.textContent = total ? `${total} ${total === 1 ? 'note' : 'notes'}, grouped by passage. They are private, and the senders are unknown.` : 'No open notes.'; };
+      for (const entry of data.notes || []) {
+        const item = document.createElement('article');
+        const link = document.createElement('a');
+        link.href = entry.page + (entry.headingId ? '#' + encodeURIComponent(entry.headingId) : '');
+        link.textContent = entry.page.split('/').pop().replace(/\.html$/, '').replace(/-/g, ' ') + (entry.heading ? ': ' + entry.heading : '');
+        const body = document.createElement('p'); body.style.whiteSpace = 'pre-wrap'; body.textContent = entry.note;
+        const when = document.createElement('small'); when.textContent = new Date(entry.createdAt).toLocaleDateString();
+        const settle = document.createElement('button'); settle.type = 'button'; settle.className = 'btn btn-tiny'; settle.textContent = 'Mark as settled';
+        settle.setAttribute('aria-label', 'Mark as settled: ' + link.textContent);
+        settle.onclick = async () => {
+          settle.disabled = true;
+          try {
+            await fetchJson('/api/discussions/unclear/' + encodeURIComponent(entry.id) + '/resolve',{method:'POST',body:'{}'});
+            item.remove(); noteOffset = Math.max(0, noteOffset - 1); total = Math.max(0, total - 1); showCount();
+          } catch (error) { showAlert('error',readableError(error)); settle.disabled = false; }
+        };
+        item.append(link, body, when, ' ', settle);
+        list.append(item);
+      }
+      noteOffset = offset + (data.notes || []).length;
+      document.getElementById('discussion-more-notes').classList.toggle('hidden', !data.meta?.hasMore);
+      showCount();
+    } catch (error) { showAlert('error',readableError(error)); }
+    finally { button.disabled = false; }
+  };
+  document.getElementById('discussion-load-notes').onclick = () => loadNotes();
+  document.getElementById('discussion-more-notes').onclick = () => loadNotes(true);
 
   const removeComment = async (commentId, action) => {
     const prompt = action === "hide" ? "Hide this comment?" : "Delete this comment?";
@@ -1486,6 +1530,11 @@ def render_discussion_page(row: StudyRow) -> str:
     <p id="discussion-reports-status" role="status"></p>
     <div id="discussion-reports"></div>
     <button id="discussion-more-reports" type="button" class="btn btn-sm hidden">Load more reports</button>
+    <h2>Passages readers found unclear</h2>
+    <button id="discussion-load-notes" type="button" class="btn btn-sm">Load notes from all studies</button>
+    <p id="discussion-notes-status" role="status"></p>
+    <div id="discussion-notes"></div>
+    <button id="discussion-more-notes" type="button" class="btn btn-sm hidden">Load more notes</button>
   </section>
   <dialog id="discussion-report-dialog" aria-labelledby="discussion-report-heading" style="max-width:min(560px,90vw)">
     <h2 id="discussion-report-heading">Report a comment</h2>

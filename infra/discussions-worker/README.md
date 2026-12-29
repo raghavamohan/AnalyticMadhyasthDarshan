@@ -47,7 +47,7 @@ npx wrangler secret put ALLOWED_ORIGINS
 | `TURNSTILE_SECRET_KEY` | Same Turnstile widget secret as the submissions worker |
 | `RESEND_API_KEY` | [Resend](https://resend.com) API key for magic-link email |
 | `EMAIL_FROM` | Sender address (default: `Discussions <discussions@analyticmadhyasthdarshan.org>`) |
-| `ADMIN_EMAILS` | Comma-separated admin emails allowed to hide comments |
+| `ADMIN_EMAILS` | Comma-separated admin emails allowed to hide comments and read reports and notes about unclear passages |
 | `ALLOWED_ORIGINS` | Extra CORS origins for local preview |
 
 For local dev without email, copy [`.dev.vars.example`](.dev.vars.example) to `.dev.vars` and set your values:
@@ -120,6 +120,26 @@ can load the private report list on any discussion, resolve a report while
 leaving the comment visible, or explicitly hide the comment and resolve it.
 Hide retains the existing version-conflict protection.
 
+### Notes about unclear passages
+
+Every study page asks **Was anything unclear?** after the text and offers
+**Something unclear?** in its *More* menu, which selects the section being read.
+Readers send a note of 1–1000 characters without signing in. The page loads
+Cloudflare Turnstile only when the form is opened, and sends no cookie with the
+note. The Worker checks the page address and text first, then the Turnstile token.
+
+Migration `0005_unclear_notes.sql` stores the page, the section, the note and
+the time. It stores no name, email, account or network address, so notes cannot
+be answered. Because senders are unknown, the limits cover the whole site: 60
+notes per hour and 5,000 stored notes; beyond them the Worker returns `429` and
+the form keeps the reader's text.
+
+Accounts in `ADMIN_EMAILS` read the notes on any discussion page under
+**Passages readers found unclear**, grouped by passage, and mark each one as
+settled. No email announces new notes. The Worker cron deletes a note one year
+after it was sent, or 90 days after it was settled. If the wording changes, keep
+the form's privacy sentence in `Assets/reader/reader.js` true to these limits.
+
 Run `python Scripts/_test_discussion_features.py` for real SQLite outbox,
 preference, unsubscribe and moderation regressions. The existing browser suite
 also exercises preferences, reporting, moderator resolution and unsubscribe on
@@ -178,6 +198,9 @@ contract: `success: false`, stable `code`, human-readable `message`,
 | `POST /api/discussions/:slug/comments` | cookie | Post a comment (session required; Turnstile not repeated per post) |
 | `POST /api/discussions/:slug/comments/:id/hide` | admin cookie | Soft-hide another user's comment |
 | `POST /api/discussions/:slug/comments/:id/delete` | author cookie | Soft-hide your own comment |
+| `POST /api/discussions/unclear` | Turnstile | Send a private note about an unclear passage (`unclear` is reserved) |
+| `GET /api/discussions/unclear` | admin cookie | Paginated open notes from all studies |
+| `POST /api/discussions/unclear/:id/resolve` | admin cookie | Mark a note as settled |
 | `POST /api/discuss-auth/magic-link` | Turnstile | Send email sign-in link |
 | `GET /api/discuss-auth/verify#token=…` | — | Read-only confirmation page; no session creation or token consumption |
 | `POST /api/discuss-auth/confirm` | token + trusted Origin | Confirm JSON `{token}`; set session cookie and return the stored destination |

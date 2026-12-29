@@ -11,7 +11,7 @@ const navigation = {waitUntil:useWebKit ? 'networkidle' : 'networkidle0'};
   const source = fs.readFileSync(path.join(root,'infra/discussions-worker/src/confirm.js'),'utf8');
   const {confirmationPage} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
   let viewer = {loggedIn:false}, posts = 0, confirmations = 0, expired = false;
-  let replyEmail = false, reports = [], reportWrites = 0;
+  let replyEmail = false, reports = [], reportWrites = 0, notes = [];
   const server = http.createServer(async (req,res) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/api/discuss-auth/verify') {
@@ -41,6 +41,8 @@ const navigation = {waitUntil:useWebKit ? 'networkidle' : 'networkidle0'};
         reports.push({id:'report',commentId:'parent',reason:JSON.parse(body).reason,slug:'Nature-Of-Time',body:'A question',authorName:'Reader',status:'visible',sourceUpdatedAt:1}); reportWrites++;
         return res.end('{"success":true}');
       }
+      if (url.pathname === '/api/discussions/unclear') return res.end(JSON.stringify({notes,meta:{total:notes.length,hasMore:false}}));
+      if (url.pathname === '/api/discussions/unclear/first/resolve') {notes=notes.slice(1);return res.end('{"success":true}');}
       if (url.pathname.endsWith('/resolve')) {reports=[];return res.end('{"success":true}');}
       if (url.pathname === '/api/discussions/reports') return res.end(JSON.stringify({reports,meta:{hasMore:false}}));
       if (url.pathname === '/api/discuss-auth/logout') {viewer={loggedIn:false};return res.end('{"success":true}');}
@@ -137,6 +139,14 @@ const navigation = {waitUntil:useWebKit ? 'networkidle' : 'networkidle0'};
       assert.equal(await page.$eval('#discussion-reports',n=>n.querySelector('script')),null);
       await page.click('#discussion-reports button');
       await page.waitForFunction(()=>!document.querySelector('#discussion-reports article'));
+      notes=['first','second'].map(id=>({id,page:'/Studies/Nature-Of-Time/Nature-Of-Time.html',headingId:'1-time',heading:'1. Time',note:'Unclear <script>unsafe</script>',createdAt:1}));
+      await page.click('#discussion-load-notes');
+      await page.waitForSelector('#discussion-notes article + article');
+      assert.equal(await page.$eval('#discussion-notes a',n=>n.textContent+' '+n.getAttribute('href')),'Nature Of Time: 1. Time /Studies/Nature-Of-Time/Nature-Of-Time.html#1-time');
+      assert.ok(await page.$eval('#discussion-notes',n=>n.textContent.includes('<script>unsafe</script>') && !n.querySelector('script')));
+      await page.click('#discussion-notes button');
+      await page.waitForFunction(()=>document.getElementById('discussion-notes-status').textContent.startsWith('1 note,'));
+      assert.equal(await page.$$eval('#discussion-notes article',n=>n.length),1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       await page.goto(origin+'/api/discuss-auth/unsubscribe#token=fixture-unsubscribe',navigation);
       assert.equal(replyEmail,true); assert.equal(new URL(page.url()).hash,'');
