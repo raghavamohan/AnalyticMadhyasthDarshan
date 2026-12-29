@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -176,6 +177,22 @@ class ArtifactGraphTests(unittest.TestCase):
         self.assertFalse(inputs.intersection({'Scripts/_artifact_graph.py', 'Scripts/_publication_plan.py',
             'Scripts/_pdf_build_cache.py', 'Scripts/_html_to_pdf.js', 'Scripts/_site_release.py',
             'Scripts/_build_studies_index.py', 'Scripts/_study_reader.py'}))
+
+    def test_smoke_workflow_paths_cover_every_input_their_plans_select_on(self):
+        # A file missing from `paths` would skip the workflow before its plan runs.
+        for workflow, inputs, harness in (
+                ('pdf-pipeline-smoke.yml', graph.print_inputs(), 'Scripts/_verify_pdf_reproducible.py'),
+                ('presentation-pipeline-smoke.yml', graph.presentation_inputs(),
+                 'Scripts/_verify_presentation_reproducible.py')):
+            name = '.github/workflows/' + workflow
+            source = (graph.BASE / name).read_text(encoding='utf-8')
+            block = re.search(r'^    paths:\n((?:      - .+\n)+)', source, re.M)
+            self.assertIsNotNone(block, workflow)
+            patterns = [line.strip()[2:].strip("'") for line in block.group(1).splitlines()]
+            uncovered = [path for path in sorted(inputs | {harness, name, 'Scripts/presentation-pipeline.json'})
+                         if not any(path.startswith(pattern[:-2]) if pattern.endswith('/**') else path == pattern
+                                    for pattern in patterns)]
+            self.assertEqual(uncovered, [], workflow)
 
     def test_active_receipt_carries_pending_work_across_failed_merges(self):
         store = Store()
