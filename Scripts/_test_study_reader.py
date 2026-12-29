@@ -7,12 +7,16 @@ import tempfile
 import unittest
 from urllib.parse import parse_qs, urlparse
 from pathlib import Path
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
 from _common import BASE
 from _convert_to_pdf import convert_to_html, _study_toolbar_html
-from _study_reader import companion_notes, companion_notes_html, reader_assets, refresh_companion_notes
+import _study_reader
+from _study_passages import reading_minutes
+from _study_reader import (CONDENSED_FROM_RE, companion_notes, companion_notes_html, reader_assets,
+                           refresh_companion_notes, short_version)
 
 
 class StudyReaderTests(unittest.TestCase):
@@ -120,6 +124,39 @@ class StudyReaderTests(unittest.TestCase):
                 self.assertEqual(len(re.findall(r'id="reader-tools"', html)), 1)
             checked += 1
         self.assertGreater(checked, 30, "Reader discovery missed the published corpus")
+
+
+class ShortVersionTests(unittest.TestCase):
+    def test_short_version_is_listed_first_and_marked(self):
+        source = BASE / "Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.md"
+        short = short_version(source)
+        first = companion_notes(source)[0]
+        self.assertEqual((first["href"], first["kind"]), (f"{short.stem}.html", "Five-minute version"))
+        self.assertIn(f'<li data-short-version><a href="{short.stem}.html">', companion_notes_html(source))
+        self.assertIsNone(short_version(BASE / "Studies/Nature-Of-Time/Nature-Of-Time.md"))
+
+    def test_short_versions_take_five_minutes_and_name_their_edition(self):
+        found = sorted(BASE.glob("Studies/*/Five-Minute-Version-*.md"))
+        self.assertTrue(found)
+        for path in found:
+            with self.subTest(path.name):
+                self.assertEqual(path.stem, f"Five-Minute-Version-{path.parent.name}")
+                self.assertLessEqual(reading_minutes(path.with_suffix(".html").read_text(encoding="utf-8")), 5)
+                self.assertRegex(path.read_text(encoding="utf-8"), CONDENSED_FROM_RE)
+
+    def test_reminder_when_the_study_has_a_later_edition(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "Studies/A"
+            folder.mkdir(parents=True)
+            (folder / "A.md").write_text("# A\n\n**Edited on:** May 2, 2026, 7:00 AM IST\n", encoding="utf-8")
+            short = folder / "Five-Minute-Version-A.md"
+            short.with_suffix(".html").write_text("<main></main>", encoding="utf-8")
+            with patch.object(_study_reader, "BASE", Path(temp)), \
+                    patch.object(_study_reader, "public_markdown", return_value=True), \
+                    patch("_publication_inventory.public_studies", return_value={("Studies", "A")}):
+                for edition, count in (("May 2, 2026", 0), ("April 1, 2026", 1)):
+                    short.write_text(f"# A\n\ncondensed from the edition of {edition}.\n", encoding="utf-8")
+                    self.assertEqual(len(_study_reader.outdated_short_versions()), count, edition)
 
 
 if __name__ == "__main__":

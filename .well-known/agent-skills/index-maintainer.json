@@ -18,9 +18,9 @@
     {
       "name": "add-technical-note",
       "type": "skill-md",
-      "description": "Add a technical or research note beside an existing study, including SVG, raster, Mermaid and math dependencies; generate its HTML/PDF and refresh the companion/publication inventory using the same scripts and checks as CI. Use for new Technical-Note-* or Research-Note-* companion Markdown documents.",
+      "description": "Add a technical or research note beside an existing study, including SVG, raster, Mermaid and math dependencies; generate its HTML/PDF and refresh the companion/publication inventory using the same scripts and checks as CI. Use for new Technical-Note-* or Research-Note-* companion Markdown documents, and for the Five-Minute-Version-* of a study.",
       "url": "/.well-known/agent-skills/add-technical-note/SKILL.md",
-      "digest": "sha256:8aaec0d6f9b3a2fcaf3528cf0dfca5850e64629639b4001110a52a90ed30e6b5"
+      "digest": "sha256:8ef67c66c8835179813303e983bcab52456e56be4caa6e588dbba3b43b479166"
     },
     {
       "name": "check-references",

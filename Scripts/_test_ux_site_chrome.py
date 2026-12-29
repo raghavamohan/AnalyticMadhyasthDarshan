@@ -88,6 +88,7 @@ def main() -> int:
         test_submit_portal_does_not_wrap_nav_in_a_paragraph,
         test_glossary_page_lists_every_shared_term,
         test_changed_definition_makes_the_glossary_page_stale,
+        test_reading_line_offers_the_five_minute_version,
         test_slide_buttons_have_plain_names,
         test_reading_time_counts_what_the_study_page_counts,
         test_changed_reading_time_or_title_makes_the_index_stale,
@@ -131,6 +132,16 @@ def test_changed_definition_makes_the_glossary_page_stale() -> None:
         assert glossary.verify_glossary_page()
     finally:
         glossary.load_glossary = actual
+
+
+def test_reading_line_offers_the_five_minute_version() -> None:
+    assert index.reading_line({}) == index.reading_line({"minutes": 0, "short": "A/B.html"}) == ""
+    assert index.reading_line({"minutes": 23}) == "~23 min read"
+    assert index.reading_line({"minutes": 55, "short": "A/B.html"}) == '~55 min read · <a href="A/B.html">5-minute version</a>'
+    # Start here is rewritten in place, so a second build must give the same page.
+    reads = {"X": {"minutes": 55, "short": "A/B.html"}}
+    once = index.render_start_here_reading('<div data-study-slug="X"><span class="path-reading" data-study-reading></span></div>', reads)
+    assert "5-minute version" in once and index.render_start_here_reading(once, reads) == once
 
 
 def test_slide_buttons_have_plain_names() -> None:

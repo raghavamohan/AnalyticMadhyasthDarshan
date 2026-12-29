@@ -61,6 +61,7 @@ export const GENERATED_PDF_KEYS = [
   "Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf",
   "Studies/The-Ontology-of-Coexistence/The-Ontology-of-Existence-Madhyasth-Darshan-notes.pdf",
   "Studies/The-Ontology-of-Coexistence/The-Ontology-of-Existence-Madhyasth-Darshan.pdf",
+  "Studies/Why-Humans-Are-Not-Just-Material/Five-Minute-Version-Why-Humans-Are-Not-Just-Material.pdf",
   "Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material-presentation-notes.pdf",
   "Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material-presentation.pdf",
   "Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf"

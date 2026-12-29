@@ -328,6 +328,21 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     await page.waitForFunction(() => scrollY > 0);
     assert.ok(Math.abs(await page.evaluate(() => scrollY) - left) <= 2, 'Continue reading opens the place that was left');
     assert.equal(await page.$eval('#reader-resume', node => node.hidden), true, 'It does not ask a second time');
+    // Five-minute version: offered beside the reading time and under the study's title, and it opens the study at a section.
+    const core = 'Why-Humans-Are-Not-Just-Material', shortPath = `/Studies/${core}/Five-Minute-Version-${core}.html`;
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    for (const place of [`#study-${core} .card-reading a`, `.path-core[data-study-slug="${core}"] .path-reading a`]) {
+      assert.equal(await page.$eval(place, node => node.pathname), shortPath, place);
+    }
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click(`.path-core[data-study-slug="${core}"] .path-reading a`)]);
+    assert.match(await page.$eval('.reader-byline', node => node.textContent), /~[1-5] min read/);
+    assert.match(await page.$eval('.reader-path-badge', node => node.textContent), /Five-minute version/);
+    // Published pages link to studies by their full address, which this test does not reach: open the same page here.
+    const section = await page.$eval('main a[href*="#132-"]', node => node.pathname + node.hash);
+    assert.ok(section.startsWith(`/Studies/${core}/${core}.html#`), section);
+    await page.goto(base + section, {waitUntil:'networkidle0'});
+    assert.ok(await page.evaluate(() => Math.abs(document.getElementById(location.hash.slice(1)).getBoundingClientRect().top) < 300), 'The link opens the study at its section');
+    assert.equal(await page.$eval('.reader-byline a', node => `${node.textContent} ${node.pathname}`), `5-minute version ${shortPath}`);
     // Glossary: a word is found in Hindi or English, either spelling, and opens the passages that use it.
     await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
     await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.page-nav-tools a[href="glossary.html"]')]);
@@ -349,10 +364,10 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     const savedHeading = () => page.evaluate(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading, noted);
     await page.goto(base + noted, {waitUntil:'networkidle0'});
     await page.evaluate(() => localStorage.clear()); // Here, because the page left last saves its place on leaving.
-    const listed = await page.$$eval('#study-companions a', links => links.map(link => link.href));
-    assert.equal(await page.$eval('.reader-byline a', node => node.textContent), `${listed.length} companion notes`);
+    const listed = await page.$$eval('#study-companions li:not([data-short-version]) a', links => links.map(link => link.href));
+    assert.equal(await page.$eval('.reader-byline a[href$="#study-companions"]', node => node.textContent), `${listed.length} companion notes`);
     assert.ok((await Promise.all(listed.map(url => fetch(url)))).every(response => response.ok), 'Every listed note opens');
-    await page.click('.reader-byline a');
+    await page.click('.reader-byline a[href$="#study-companions"]');
     await page.waitForFunction(() => Math.abs(document.querySelector('#study-companions').getBoundingClientRect().top) < 200);
     await new Promise(resolve => setTimeout(resolve,1000));
     assert.notEqual(await savedHeading(), 'references');

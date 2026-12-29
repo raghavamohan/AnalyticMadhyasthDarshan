@@ -17,19 +17,53 @@ ASSETS = BASE / "Assets" / "reader"
 
 
 NOTE_KINDS = {"Research-Note-": "Research note", "Technical-Note-": "Technical note",
-              "Presenters-Companion-": "Presenter’s companion"}
+              "Presenters-Companion-": "Presenter’s companion",
+              "Five-Minute-Version-": "Five-minute version"}
+CONDENSED_FROM_RE = re.compile(r"condensed from the edition of (\w+ \d{1,2}, \d{4})")
+EDITED_ON_RE = re.compile(r"^\*\*Edited on:\*\* (\w+ \d{1,2}, \d{4})", re.M)
 NOTE_PREFIX_RE = re.compile(r"^(?:Research Note|Technical Note|Technical Companion|Presenter[’']s Companion):\s*")
 PASS_RE = re.compile(r"-Pass-(One|Two|Three|Four|Five|Six|Seven|Eight|Nine)$")
 PASSES = "One Two Three Four Five Six Seven Eight Nine".split()
 COMPANIONS_RE = re.compile(r'<section id="study-companions".*?</section>\n', re.S)
 
 
+def short_version(source: Path, *, root: Path = BASE) -> Path | None:
+    """The published five-minute version beside a study, if it has one."""
+    for path in sorted(source.parent.glob("Five-Minute-Version-*.md")):
+        if path.with_suffix(".html").is_file() and public_markdown(path, root=root):
+            return path
+    return None
+
+
+def outdated_short_versions() -> list[str]:
+    """Short versions condensed from an earlier edition of their study than the current one.
+
+    A reminder, not an error: many edits leave the short version true. Whoever
+    checks it against the study then moves its edition date forward.
+    """
+    from _publication_inventory import public_studies
+
+    found = []
+    for collection, slug in sorted(public_studies()):
+        source = BASE / collection / slug / f"{slug}.md"
+        short = short_version(source)
+        if not short:
+            continue
+        edition = CONDENSED_FROM_RE.search(short.read_text(encoding="utf-8"))
+        current = EDITED_ON_RE.search(source.read_text(encoding="utf-8"))
+        if not edition or not current or edition[1] != current[1]:
+            found.append(f"{short.relative_to(BASE).as_posix()}: condensed from {edition[1] if edition else 'an unstated edition'}, "
+                         f"study edited on {current[1] if current else 'an unstated date'}")
+    return found
+
+
 def companion_notes(source: Path, *, root: Path = BASE) -> list[dict]:
     """The published notes beside a study, in the order a reader would want them.
 
-    Everything comes from the notes, so there is no list to keep by hand. Notes
-    that name the study in their opening come first, a numbered series keeps its
-    order after the other notes, and a presenter's guide comes last.
+    Everything comes from the notes, so there is no list to keep by hand. The
+    five-minute version comes first, then notes that name the study in their
+    opening. A numbered series keeps its order after the other notes, and a
+    presenter's guide comes last.
     """
     if source.stem != source.parent.name or not source.is_file():
         return []
@@ -50,7 +84,7 @@ def companion_notes(source: Path, *, root: Path = BASE) -> list[dict]:
         title = NOTE_PREFIX_RE.sub("", display_document_title(path, heading_text))
         notes.append({
             "href": page.name, "title": title, "kind": kind, "minutes": reading_minutes(document),
-            "order": (kind == NOTE_KINDS["Presenters-Companion-"],
+            "order": ({NOTE_KINDS["Five-Minute-Version-"]: -1, NOTE_KINDS["Presenters-Companion-"]: 1}.get(kind, 0),
                       PASSES.index(number[1]) + 1 if number else 0,
                       not names_study.search(opening), page.name),
         })
@@ -62,7 +96,8 @@ def companion_notes_html(source: Path, *, root: Path = BASE) -> str:
     if not notes:
         return ""
     rows = "".join(
-        f'<li><a href="{html.escape(note["href"], quote=True)}">{html.escape(note["title"])}</a>'
+        f'<li{" data-short-version" if note["kind"] == NOTE_KINDS["Five-Minute-Version-"] else ""}>'
+        f'<a href="{html.escape(note["href"], quote=True)}">{html.escape(note["title"])}</a>'
         f'<span>{note["kind"]}{f" · ~{note['minutes']} min read" if note["minutes"] else ""}</span></li>\n'
         for note in notes
     )
