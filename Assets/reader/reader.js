@@ -747,6 +747,9 @@
   for (const [selector,mark] of [['.study-toolbar-discuss','discussion'],['.study-toolbar-download','download'],['.study-toolbar-feedback','notes']]) icon(toolbar.querySelector(selector),mark);
   toolbar.querySelector('.study-toolbar-download').lastChild.textContent = 'Download PDF';
   toolbar.querySelector('.study-toolbar-feedback').lastChild.textContent = 'Suggest a correction';
+  const glossary = document.createElement('a'); glossary.className = 'study-toolbar-link';
+  glossary.href = '/Studies/glossary.html'; glossary.textContent = 'Glossary';
+  toolbar.querySelector('.study-toolbar-actions').append(glossary);
   const contents = $('reader-contents'), passage = $('reader-passage-tools');
   const help = document.createElement('details'); help.className = 'reader-help';
   const helpTitle = document.createElement('summary'); helpTitle.textContent = 'Passage links & sources'; help.append(helpTitle);

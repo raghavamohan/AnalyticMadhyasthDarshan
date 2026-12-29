@@ -362,6 +362,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   }
 
   .nav-tool { position: relative; display: flex; }
+  /* On narrower screens this link would add a row to the sticky header; the page links to it twice below. */
+  @media (max-width: 900px) { .nav-tool--wide { display: none; } }
 
   .page-nav-link {
     display: inline-flex;
@@ -1741,6 +1743,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <a class="page-nav-link page-nav-search" href="search.html" aria-label="Search" aria-describedby="nav-search-tip">@amd-ui:search@<span class="nav-link-label">Search</span></a>
         <span class="nav-tooltip" role="tooltip" id="nav-search-tip">Find words and phrases inside studies and companion notes.</span>
       </div>
+      <div class="nav-tool nav-tool--wide">
+        <a class="page-nav-link" href="glossary.html" aria-label="Glossary" aria-describedby="nav-glossary-tip">@amd-ui:learning@<span class="nav-link-label">Glossary</span></a>
+        <span class="nav-tooltip" role="tooltip" id="nav-glossary-tip">Look up a Hindi or Sanskrit word used in the studies.</span>
+      </div>
       <div class="nav-tool">
         <a class="page-nav-link" href="notebook.html" aria-label="My Notes" aria-describedby="nav-notes-tip">@amd-ui:notes@<span class="nav-link-label">My Notes</span></a>
         <span class="nav-tooltip" role="tooltip" id="nav-notes-tip">Open your highlights, notes and offline studies saved in this browser.</span>
@@ -1962,7 +1968,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
-      <p class="path-invite">Follow the stages in order, question the order, or <a href="#contribute">take up a stage that is still unwritten</a>. To read outside the path, <a href="#browse-studies">browse the full collection</a>.</p>
+      <p class="path-invite">Follow the stages in order, question the order, or <a href="#contribute">take up a stage that is still unwritten</a>. To read outside the path, <a href="#browse-studies">browse the full collection</a>. The <a href="glossary.html">glossary</a> explains the Hindi words you will meet.</p>
     </div>
   </div>
 
@@ -2003,7 +2009,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </div>
     <button type="button" class="btn-reset-filters" id="reset-filters" disabled>Reset filters</button>
   </div>
-  <p class="search-passage-hint" id="search-passage-hint">Looking for a specific phrase in the full text? <a href="search.html">Passage Search</a></p>
+  <p class="search-passage-hint" id="search-passage-hint">Looking for a specific phrase in the full text? <a href="search.html">Passage Search</a> Unsure of a word? <a href="glossary.html">Glossary</a></p>
 
   <div class="cat-list-panel">
     <span class="cat-list-label" id="cat-list-label">Categories</span>

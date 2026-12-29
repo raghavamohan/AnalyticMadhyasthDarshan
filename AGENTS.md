@@ -502,7 +502,9 @@ The second form validates SVG figures for all studies.
   canonical markdown. `_html_to_pdf.js` unwraps the web-only tooltip markup before
   printing, so shared-glossary edits must not trigger or invalidate PDF builds.
   After editing the shared glossary, run `python Scripts/_sync_glossary_html.py --write`
-  and then `python Scripts/_build_reader_offline.py`; do not regenerate study PDFs.
+  and then `python Scripts/_finalize_study_artifacts.py`, which rebuilds the offline
+  catalog and the glossary page (`Studies/glossary.html`, generated from the same
+  file by `_build_glossary_page.py`); do not regenerate study PDFs.
 - **Fenced code and spec blocks** — ` ```text ` and other fenced code use `white-space:
   pre-wrap` so long lines wrap inside the page; verified by `_verify_pdf_fenced_code.py`.
   Prefer a **table** for multi-column formal specs (Petri transitions, type signatures)

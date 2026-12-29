@@ -15,6 +15,7 @@ from _build_discussion_pages import DISCUSS_CSS
 from _study_search import search_page
 from _build_studies_index import INDEX_TEMPLATE
 from _study_passages import reading_minutes
+import _build_glossary_page as glossary
 import _build_studies_index as index
 
 
@@ -85,6 +86,8 @@ def main() -> int:
         test_catalog_bridges_passage_search_and_related_chips,
         test_reader_toolbar_exposes_progress_offline_and_glossary_sheet,
         test_submit_portal_does_not_wrap_nav_in_a_paragraph,
+        test_glossary_page_lists_every_shared_term,
+        test_changed_definition_makes_the_glossary_page_stale,
         test_slide_buttons_have_plain_names,
         test_reading_time_counts_what_the_study_page_counts,
         test_changed_reading_time_or_title_makes_the_index_stale,
@@ -102,6 +105,32 @@ def main() -> int:
         return 1
     print(f"\nAll {len(tests)} test(s) passed.")
     return 0
+
+
+def test_glossary_page_lists_every_shared_term() -> None:
+    entries = {entry["id"]: entry for entry in glossary.glossary_entries()}
+    assert set(entries) == {term["id"] for term in glossary.load_glossary()}
+    page = glossary.render_glossary_page()
+    assert all(f'id="{term}"' in page for term in entries)
+    assert 'href="glossary.html"' in INDEX_TEMPLATE and 'href="glossary.html"' in search_page("test")
+    # The heading already names the word, so the definition does not repeat it.
+    kaal = entries["kaal"]
+    assert (kaal["name"], kaal["meaning"], kaal["definition"]) == ("kaal", "time", "Duration of an activity.")
+    assert entries["atman"]["varies"] and not entries["atman"]["meaning"]
+    assert entries["samadhan"]["searches"] == ["samadhan", "resolution"]
+    # A search link is offered only for words that passage search can find.
+    assert glossary._uses("no such words here") == 0
+    assert glossary._uses("right-use") and "value-grounded" not in entries["mulya-mulak"]["searches"]
+
+
+def test_changed_definition_makes_the_glossary_page_stale() -> None:
+    assert glossary.verify_glossary_page() == []
+    actual = glossary.load_glossary
+    try:
+        glossary.load_glossary = lambda: [{**term, "definition": "Changed."} for term in actual()]
+        assert glossary.verify_glossary_page()
+    finally:
+        glossary.load_glossary = actual
 
 
 def test_slide_buttons_have_plain_names() -> None:
