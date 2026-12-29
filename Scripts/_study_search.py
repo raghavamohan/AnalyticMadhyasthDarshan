@@ -156,7 +156,7 @@ def search_page(manifest_version: str) -> str:
 <label>Language<select id="search-language"><option value="">All languages</option></select></label>
 </div></form>
 <p class="search-status" role="status" aria-live="polite">{search_wait_html()}<span class="search-status-text">Enter a word or phrase to begin.</span></p>
-<ol class="search-results"></ol><button type="button" class="search-more" hidden>Show more results</button>
+<ol class="search-results"></ol><button type="button" class="search-more" hidden>Show more studies</button>
 </section><p class="search-help">Search runs in your browser. The selected documents load when you search. Primary-source PDFs, private submissions and in-progress studies are outside this index.</p>
 <noscript><p>Enable JavaScript for passage search, or open a study and use your browser’s Find command.</p></noscript></main></body></html>
 '''

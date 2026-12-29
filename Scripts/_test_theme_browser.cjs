@@ -303,6 +303,26 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     assert.equal(await page.$eval('#search-wait', node => getComputedStyle(node).display), 'none');
     assert.match(await page.$eval('.search-status', node => node.textContent), /matching passages/);
     await page.waitForSelector('.search-results a');
+    // The most relevant study leads, and no study hides the next one behind its own passages.
+    const search = async query => {
+      await page.$eval('#collection-query', (node, value) => { node.value = value; }, query);
+      await page.click('button[type=submit]');
+      await page.waitForFunction(() => !document.querySelector('#collection-search').hasAttribute('aria-busy'));
+      return page.$$eval('.search-results > li', rows => rows.map(row => row.className || 'result'));
+    };
+    for (const [query, study] of [['prosperity','Prosperity'],['time','Nature of Time'],['family','Family']]) {
+      const rows = await search(query);
+      assert.match(await page.$eval('.search-group', node => node.textContent), new RegExp('^' + study), `${query} should lead with ${study}`);
+      assert.deepEqual(rows.slice(0,6), ['search-group','result','result','result','search-group-more','search-group']);
+      assert.equal(rows.filter(row => row === 'search-group').length, 5);
+    }
+    await page.focus('.search-group-more button');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.search-results a')].indexOf(document.activeElement)), 3,
+      'Showing more passages moves focus to the first new one');
+    await page.click('.search-more');
+    assert.ok(await page.$$eval('.search-group', rows => rows.length > 5), 'Show more studies adds studies');
+    await search('coexistence');
     await page.focus('.search-results a');
     await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
     const passageDestination = new URL(page.url());

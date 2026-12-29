@@ -35,6 +35,7 @@ html[data-theme="dark"] .search-page {
 .search-results a { font-weight: 600; text-underline-offset: 3px; }
 .search-results p { margin: 8px 0 0; overflow-wrap: anywhere; }
 .search-results mark { background: #f4d87a; color: #242016; border-radius: 2px; }
+.search-results .search-group-more { border-top: 0; padding: 0 0 26px; }
 .search-more { margin: 24px 0; }
 @media (max-width: 640px) {
   .search-page { padding: 20px 16px 48px; }

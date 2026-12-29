@@ -40,4 +40,21 @@ assert.ok(S.rankHit({title:'Law'},{section:'Duration of activity',heading:''},[[
   S.rankHit({title:'Duration of activity'},{section:'Introduction',heading:''},[[0,8]],S.terms('"duration of activity"')));
 assert.equal(S.studyGroup('/Studies/The-Ontology-of-Coexistence/Presenters-Companion-Ontology-of-Existence.html'),
   'Studies/The-Ontology-of-Coexistence');
+
+// Studies are ordered by relevance, not by folder name or size.
+const doc = (slug,title,kind = 'study',file = slug) => ({ url:`/Studies/${slug}/${file}.html`,title,kind });
+const hit = (d,text,section = 'Introduction',groupTitle = d.title) => ({ doc:d,groupTitle,passage:{ section,heading:'',text },hits:S.match(text,S.terms('time')) });
+const order = (hits,sizes) => S.rankStudies(hits,new Map(Object.entries(sizes)),S.terms('time'));
+const long = doc('A-Long-Study','A Long Study'), named = doc('Nature-Of-Time','Nature of Time'), brief = doc('Brief','Brief');
+assert.deepEqual(order([...Array(9).fill(hit(long,'time')),hit(named,'time')],{ 'Studies/A-Long-Study':600,'Studies/Nature-Of-Time':130 })
+  .map(group => group.key), ['Studies/Nature-Of-Time','Studies/A-Long-Study']);
+assert.deepEqual(order([...Array(9).fill(hit(long,'time')),...Array(8).fill(hit(brief,'time'))],{ 'Studies/A-Long-Study':600,'Studies/Brief':20 })
+  .map(group => group.key), ['Studies/Brief','Studies/A-Long-Study']);
+const note = doc('Nature-Of-Time','A Note on Time','companion','Note'), about = hit(note,'time','What time is','Nature of Time');
+const [one] = order([hit(note,'time one','Introduction','Nature of Time'),hit(named,'time two'),hit(named,'time three'),about],{ 'Studies/Nature-Of-Time':130 });
+assert.equal(one.title,'Nature of Time');
+assert.deepEqual(one.hits.map(h => h.passage.text), ['time','time two','time three','time one']);
+assert.deepEqual(order([hit(named,'time time','9. References'),hit(named,'time')],{ 'Studies/Nature-Of-Time':130 })[0].hits
+  .map(h => h.passage.section), ['Introduction','9. References']);
+assert.deepEqual(S.rankStudies([],new Map(),S.terms('time')), []);
 console.log('Passage query, Unicode offsets and source URL checks passed');

@@ -89,7 +89,29 @@
     }
     return score + Math.min(hits.length, 6);
   }
-  const Core = { fold,normalized,terms,locations,match,search,excerpt,passageURL,rankHit,studyGroup };
+  const listed = hit => /^(\d+\.?\s*)?(references|bibliography)\b/i.test(hit.passage.section || '');
+  // Best study first: the words in its title, its best passage, and the share of its
+  // passages that match. The share keeps a long study from leading on size alone.
+  function rankStudies(matches, sizes, queryTerms) {
+    const groups = new Map();
+    for (const hit of matches) {
+      const key = studyGroup(hit.doc.url);
+      if (!groups.has(key)) groups.set(key,{ key,title:hit.groupTitle || hit.doc.title,hits:[] });
+      groups.get(key).hits.push({ ...hit,rank:rankHit(hit.doc,hit.passage,hit.hits,queryTerms) });
+    }
+    for (const group of groups.values()) {
+      // Equal passages keep reading order, the study before its companion notes. A
+      // bibliography entry comes after every passage that explains something.
+      group.hits.sort((a,b) => listed(a) - listed(b) || b.rank - a.rank || (a.doc.kind === 'companion') - (b.doc.kind === 'companion') ||
+        a.doc.title.localeCompare(b.doc.title));
+      const title = fold(group.title);
+      const named = queryTerms.filter(term => locations(title,term).length).length / queryTerms.length;
+      const share = group.hits.length / Math.max(sizes.get(group.key) || 0,group.hits.length);
+      group.score = group.hits[0].rank + 30 * named + 60 * share;
+    }
+    return [...groups.values()].sort((a,b) => b.score - a.score || a.title.localeCompare(b.title));
+  }
+  const Core = { fold,normalized,terms,locations,match,search,excerpt,passageURL,rankHit,rankStudies,studyGroup };
   if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   if (typeof document === 'undefined') return;
   window.AMDSearch = Core;
@@ -127,7 +149,8 @@
     if (wait) wait.hidden = !searching;
   };
   const input = $('collection-query'), fields = ['document','kind','status','language'];
-  let manifest, catalogRequest, matches = [], displayed = 0, request, run = 0, activeTerms = [], activeQuery = '';
+  const STUDIES = 5, FIRST = 3, MORE = 20;
+  let manifest, catalogRequest, studies = [], displayed = 0, request, run = 0, activeTerms = [], activeQuery = '';
   const cache = new Map();
   async function json(url, limit, signal) {
     const safe = new URL(url,location.href);
@@ -165,30 +188,48 @@
     if (languageFilter) languageFilter.hidden = [...new Set(manifest.map(doc => doc.language))].length < 2;
     return manifest;
   }
+  const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
+  function result({doc,passage,hits}) {
+    const li = document.createElement('li'), link = document.createElement('a'), description = document.createElement('p');
+    link.href = passageURL(doc.url,passage,activeQuery,doc.version,location.origin);
+    link.textContent = (doc.kind === 'companion' ? doc.title + ' · ' : '') + passage.section;
+    const metadata = document.createElement('p'); metadata.className = 'search-help';
+    metadata.textContent = doc.kind === 'companion' ? 'Companion note' : (doc.status === 'released' ? 'Released study' : 'Draft study');
+    Core.markText(description,excerpt(passage.text,hits),activeTerms);
+    li.append(link,metadata,description);
+    return li;
+  }
+  function displayStudy(study, first) {
+    const heading = document.createElement('li');
+    heading.className = 'search-group';
+    heading.textContent = `${study.title} · ${count(study.hits.length,'passage','passages')}`;
+    list.append(heading,...study.hits.slice(0,first).map(result));
+    if (study.hits.length <= first) return;
+    const row = document.createElement('li'), button = document.createElement('button');
+    let shown = first;
+    const label = () => {
+      const left = study.hits.length - shown;
+      button.textContent = `Show ${left > MORE ? `${MORE} of ${left}` : left} more from this study`;
+      button.setAttribute('aria-label',`${button.textContent}: ${study.title}`);
+    };
+    row.className = 'search-group-more'; button.type = 'button'; label();
+    button.addEventListener('click',() => {
+      const added = study.hits.slice(shown,shown + MORE).map(result);
+      row.before(...added); shown += added.length;
+      if (shown >= study.hits.length) row.remove(); else label();
+      added[0].querySelector('a').focus();
+    });
+    row.append(button); list.append(row);
+  }
   function displayNext() {
-    const next = matches.slice(displayed,displayed + 20);
-    for (const {doc,passage,hits,groupTitle} of next) {
-      if (list.dataset.group !== studyGroup(doc.url)) {
-        const heading = document.createElement('li');
-        heading.className = 'search-group';
-        heading.textContent = groupTitle || doc.title;
-        list.append(heading);
-        list.dataset.group = studyGroup(doc.url);
-      }
-      const li = document.createElement('li'), link = document.createElement('a'), description = document.createElement('p');
-      link.href = passageURL(doc.url,passage,activeQuery,doc.version,location.origin);
-      link.textContent = (doc.kind === 'companion' ? doc.title + ' · ' : '') + passage.section;
-      const metadata = document.createElement('p'); metadata.className = 'search-help';
-      metadata.textContent = doc.kind === 'companion' ? 'Companion note' : (doc.status === 'released' ? 'Released study' : 'Draft study');
-      Core.markText(description,excerpt(passage.text,hits),activeTerms);
-      li.append(link,metadata,description); list.append(li);
-    }
-    displayed += next.length; more.hidden = displayed >= matches.length;
+    const next = studies.slice(displayed,displayed + STUDIES);
+    for (const study of next) displayStudy(study,studies.length === 1 ? MORE : FIRST);
+    displayed += next.length; more.hidden = displayed >= studies.length;
   }
   async function perform(remember = true) {
     const thisRun = ++run; request?.abort(); request = new AbortController();
     panel.removeAttribute('aria-busy');
-    list.replaceChildren(); more.hidden = true; matches = []; displayed = 0;
+    list.replaceChildren(); more.hidden = true; studies = []; displayed = 0;
     activeQuery = input.value;
     let queryTerms;
     try { queryTerms = terms(activeQuery); } catch (error) { setStatus(error.message); return; }
@@ -227,17 +268,13 @@
       for (const doc of documents) {
         if (doc.kind === 'study') titles.set(studyGroup(doc.url), doc.title);
       }
-      matches = collected.map(hit => ({...hit, groupTitle: titles.get(studyGroup(hit.doc.url)) || hit.doc.title}))
-        .sort((a,b) => {
-          const group = studyGroup(a.doc.url).localeCompare(studyGroup(b.doc.url));
-          if (group) return group;
-          const rank = rankHit(b.doc,b.passage,b.hits,queryTerms) - rankHit(a.doc,a.passage,a.hits,queryTerms);
-          if (rank) return rank;
-          return a.doc.title.localeCompare(b.doc.title) || (a.passage.section || '').localeCompare(b.passage.section || '');
-        });
-      list.dataset.group = '';
-      setStatus(`${matches.length} matching passage${matches.length === 1 ? '' : 's'} in ${filtered.length - failed} searched document${filtered.length - failed === 1 ? '' : 's'}.` +
-        (failed ? ` ${failed} document${failed === 1 ? '' : 's'} could not load. Search again to retry.` : !matches.length ? ' Try fewer words or a different spelling.' : ''));
+      const sizes = new Map();
+      for (const doc of filtered) sizes.set(studyGroup(doc.url),(sizes.get(studyGroup(doc.url)) || 0) + doc.passages);
+      studies = rankStudies(collected.map(hit => ({...hit, groupTitle: titles.get(studyGroup(hit.doc.url))})),sizes,queryTerms);
+      const searched = count(filtered.length - failed,'searched document','searched documents');
+      setStatus((studies.length ? `${count(collected.length,'matching passage','matching passages')} in ${count(studies.length,'study','studies')}` +
+        (studies.length > 1 ? ', best matches first.' : '.') : `No matching passages in ${searched}.`) +
+        (failed ? ` ${count(failed,'document','documents')} could not load. Search again to retry.` : !studies.length ? ' Try fewer words or a different spelling.' : ''));
       displayNext();
     } catch (error) {
       if (thisRun === run) setStatus('Search could not load. Check your connection and search again.');
