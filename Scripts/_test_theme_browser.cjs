@@ -326,6 +326,22 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     await page.waitForFunction(() => scrollY > 0);
     assert.ok(Math.abs(await page.evaluate(() => scrollY) - left) <= 2, 'Continue reading opens the place that was left');
     assert.equal(await page.$eval('#reader-resume', node => node.hidden), true, 'It does not ask a second time');
+    // Companion notes: looking at the list keeps the reader's place; reading to the end finishes the study.
+    const noted = '/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html';
+    const savedHeading = () => page.evaluate(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading, noted);
+    await page.goto(base + noted, {waitUntil:'networkidle0'});
+    await page.evaluate(() => localStorage.clear()); // Here, because the page left last saves its place on leaving.
+    const listed = await page.$$eval('#study-companions a', links => links.map(link => link.href));
+    assert.equal(await page.$eval('.reader-byline a', node => node.textContent), `${listed.length} companion notes`);
+    assert.ok((await Promise.all(listed.map(url => fetch(url)))).every(response => response.ok), 'Every listed note opens');
+    await page.click('.reader-byline a');
+    await page.waitForFunction(() => Math.abs(document.querySelector('#study-companions').getBoundingClientRect().top) < 200);
+    await new Promise(resolve => setTimeout(resolve,1000));
+    assert.notEqual(await savedHeading(), 'references');
+    await page.mouse.wheel({deltaY:10});
+    await page.waitForFunction(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading === 'references', {}, noted);
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    assert.equal(await page.$eval('#hero-resume', node => node.hidden), true, 'A study read to its references is finished');
     await page.evaluate(() => localStorage.clear());
     await page.setViewport(narrow);
     await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});

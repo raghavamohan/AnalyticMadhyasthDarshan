@@ -696,6 +696,14 @@
     line.textContent = [JSON.parse($('reader-document-visual').textContent).status, ...metadata.map(node => node.textContent.trim().startsWith('Author:')
       ? (node.querySelector('a')?.textContent || node.textContent.replace(/^Author:\s*/, '').split('(')[0]).trim()
       : node.textContent.replace(/^Edited on:/,'Updated')), mins ? `~${mins} min read` : ''].filter(Boolean).join(' · ');
+    const notes = document.querySelectorAll('#study-companions li').length;
+    if (notes) {
+      const link = document.createElement('a'); link.href = '#study-companions';
+      link.textContent = notes === 1 ? '1 companion note' : `${notes} companion notes`;
+      // Looking at the list is not reading to the end: keep the place until the reader scrolls.
+      link.addEventListener('click',() => { persistPosition(); clearTimeout(saveTimer); tracking = false; });
+      line.append(line.textContent ? ' · ' : '', link);
+    }
     if (line.textContent) header.append(line);
     if (stageInfo) {
       const pathBar = document.createElement('div'); pathBar.className = 'reader-path-context';
@@ -810,7 +818,7 @@
       ending.append(next);
     }
   }
-  main.after(ending);
+  ($('study-companions') || main).after(ending);
   renderBookmarks(); opener.hidden = false;
   const fallback = $('study-contents'); if (fallback) fallback.hidden = true;
   measure();

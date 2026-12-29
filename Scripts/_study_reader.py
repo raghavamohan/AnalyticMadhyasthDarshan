@@ -1,14 +1,103 @@
 """Screen-only reader controls and content-versioned shared assets."""
 import hashlib
+import html
 import os
 import json
 import re
 from pathlib import Path
 
-from _common import BASE
+from bs4 import BeautifulSoup
+
+from _common import BASE, write_text_lf
+from _publication_inventory import public_markdown
+from _study_passages import clean_text, reading_minutes
 from _theme_icons import topic_icon_html, study_icon_name, ui_icon_html
 
 ASSETS = BASE / "Assets" / "reader"
+
+
+NOTE_KINDS = {"Research-Note-": "Research note", "Technical-Note-": "Technical note",
+              "Presenters-Companion-": "Presenter’s companion"}
+NOTE_PREFIX_RE = re.compile(r"^(?:Research Note|Technical Note|Technical Companion|Presenter[’']s Companion):\s*")
+PASS_RE = re.compile(r"-Pass-(One|Two|Three|Four|Five|Six|Seven|Eight|Nine)$")
+PASSES = "One Two Three Four Five Six Seven Eight Nine".split()
+COMPANIONS_RE = re.compile(r'<section id="study-companions".*?</section>\n', re.S)
+
+
+def companion_notes(source: Path, *, root: Path = BASE) -> list[dict]:
+    """The published notes beside a study, in the order a reader would want them.
+
+    Everything comes from the notes, so there is no list to keep by hand. Notes
+    that name the study in their opening come first, a numbered series keeps its
+    order after the other notes, and a presenter's guide comes last.
+    """
+    if source.stem != source.parent.name or not source.is_file():
+        return []
+    from _study_search import display_document_title
+
+    names_study = re.compile(rf"\({re.escape(source.stem)}\.(?:md|html|pdf)\b")
+    notes = []
+    for path in source.parent.glob("*.md"):
+        page = path.with_suffix(".html")
+        if path == source or not page.is_file() or not public_markdown(path, root=root):
+            continue
+        document = page.read_text(encoding="utf-8")
+        heading = BeautifulSoup(document, "html.parser").select_one("main h1")
+        opening = re.split(r"^## ", path.read_text(encoding="utf-8"), maxsplit=1, flags=re.M)[0]
+        kind = next((name for prefix, name in NOTE_KINDS.items() if path.name.startswith(prefix)), "Study aid")
+        number = PASS_RE.search(path.stem)
+        heading_text = clean_text(heading.get_text()) if heading else path.stem.replace("-", " ")
+        title = NOTE_PREFIX_RE.sub("", display_document_title(path, heading_text))
+        notes.append({
+            "href": page.name, "title": title, "kind": kind, "minutes": reading_minutes(document),
+            "order": (kind == NOTE_KINDS["Presenters-Companion-"],
+                      PASSES.index(number[1]) + 1 if number else 0,
+                      not names_study.search(opening), page.name),
+        })
+    return sorted(notes, key=lambda note: note["order"])
+
+
+def companion_notes_html(source: Path, *, root: Path = BASE) -> str:
+    notes = companion_notes(source, root=root)
+    if not notes:
+        return ""
+    rows = "".join(
+        f'<li><a href="{html.escape(note["href"], quote=True)}">{html.escape(note["title"])}</a>'
+        f'<span>{note["kind"]}{f" · ~{note['minutes']} min read" if note["minutes"] else ""}</span></li>\n'
+        for note in notes
+    )
+    return (
+        '<section id="study-companions" class="reader-chrome" aria-labelledby="study-companions-title">\n'
+        '<h2 id="study-companions-title">Companion notes</h2>\n'
+        '<p>Working notes and study aids that go with this study. They are not part of its text.</p>\n'
+        f'<ul>\n{rows}</ul>\n</section>\n'
+    )
+
+
+def refresh_companion_notes(document: str, source: Path, *, root: Path = BASE) -> str:
+    """Bring the list in a rendered study page up to date with the notes beside it."""
+    listed = companion_notes_html(source, root=root)
+    if COMPANIONS_RE.search(document):
+        return COMPANIONS_RE.sub(lambda _: listed, document, count=1)
+    return re.sub(r'(?=<script defer src="[^"]*Assets/reader/search\.js)', lambda _: listed, document, count=1)
+
+
+def write_companion_notes() -> list[Path]:
+    """Refresh every published study's list; return the pages that changed."""
+    from _publication_inventory import public_studies
+
+    changed = []
+    for collection, slug in sorted(public_studies()):
+        source = BASE / collection / slug / f"{slug}.md"
+        page = source.with_suffix(".html")
+        if not page.is_file():
+            continue
+        original = page.read_text(encoding="utf-8")
+        refreshed = refresh_companion_notes(original, source)
+        if refreshed != original:
+            write_text_lf(page, refreshed)
+            changed.append(page)
+    return changed
 
 
 def reader_assets(source: Path) -> tuple[str, str]:
@@ -24,7 +113,7 @@ def reader_assets(source: Path) -> tuple[str, str]:
         f'<link rel="stylesheet" media="screen" href="{url("reader.css")}"/>\n'
         f'<link rel="stylesheet" media="screen" href="{url("search.css")}"/>\n'
         f'<link rel="stylesheet" media="screen" href="{url("study-tools.css")}"/>',
-        f'<script defer src="{url("search.js")}"></script>\n'
+        f'{companion_notes_html(source)}<script defer src="{url("search.js")}"></script>\n'
         f'<script defer src="{url("reader-features.js")}"></script>\n'
         f'<script defer src="{url("notes-core.js")}"></script>\n'
         f'<script defer src="{url("speech-core.js")}"></script>\n'

@@ -57,7 +57,8 @@ description: >-
    before finalization.
 5. Complete [manage-studies: shared finish](../manage-studies/SKILL.md#shared-finish-before-review)
    without `--study` for a note-only change. Confirm the new note appears in the
-   My Submissions registry, generated-PDF keys and search/offline data. Ordinary
+   My Submissions registry, generated-PDF keys, search/offline data and the
+   "Companion notes" list at the end of its study's page. Ordinary
    technical notes do not go in `companion-pipeline.json`; that manifest is for
    presenter MD/DOCX/JSON/PPTX ownership.
 6. Commit the note, figures/resources, sibling HTML and finalization outputs in

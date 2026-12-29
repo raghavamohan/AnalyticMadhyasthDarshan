@@ -85,6 +85,7 @@ def main() -> int:
         test_catalog_bridges_passage_search_and_related_chips,
         test_reader_toolbar_exposes_progress_offline_and_glossary_sheet,
         test_submit_portal_does_not_wrap_nav_in_a_paragraph,
+        test_slide_buttons_have_plain_names,
         test_reading_time_counts_what_the_study_page_counts,
         test_changed_reading_time_or_title_makes_the_index_stale,
     ]
@@ -101,6 +102,15 @@ def main() -> int:
         return 1
     print(f"\nAll {len(tests)} test(s) passed.")
     return 0
+
+
+def test_slide_buttons_have_plain_names() -> None:
+    links = index.presentation_links_by_slug()
+    names = {slug: [link["shortLabel"] for link in decks] for slug, decks in links.items()}
+    assert names["The-Ontology-of-Coexistence"] == ["Slides", "Comparison slides"]
+    assert names["Prosperity-Economics-And-Right-Use"] == ["Slides", "Primer slides"]
+    for decks in names.values():
+        assert decks[0] == "Slides" and len(set(decks)) == len(decks)
 
 
 def test_reading_time_counts_what_the_study_page_counts() -> None:
