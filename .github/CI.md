@@ -118,6 +118,8 @@ the release's integrity and promotion gates.
 `api-synthetics.yml` runs 13 standard-library-only production checks, including MCP
 search tool execution and database-backed discussion statistics reads. Empty
 discussion tables are healthy; missing response fields and MCP tool errors fail.
+Discovery documents that differ from `master` are reported as a release in progress
+until the newest commit is 30 minutes old, and fail after that.
 These supplement configuration readiness and do not exercise authenticated writes
 or email delivery. Run `python -S Scripts/_api_synthetics.py` locally.
 

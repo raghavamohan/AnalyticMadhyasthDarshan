@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +18,9 @@ BASE = Path(__file__).resolve().parent.parent
 SITE = "https://analyticmadhyasthdarshan.org"
 SUBMISSIONS = "https://api.analyticmadhyasthdarshan.org"
 USER_AGENT = "AnalyticMadhyasthDarshan-api-synthetic/1.0"
+# After a merge the site keeps its previous files until the release finishes,
+# usually within 7 minutes. A site that is still behind after this is a fault.
+RELEASE_MINUTES = 30
 
 
 @dataclass
@@ -181,6 +185,16 @@ def auth_rejection(url: str, *, method: str = "GET"):
     return check
 
 
+def minutes_since_commit() -> float | None:
+    """Age of the checked-out commit, or None when Git cannot tell."""
+    try:
+        found = subprocess.run(["git", "log", "-1", "--format=%ct"], cwd=BASE, capture_output=True,
+                               text=True, check=True, timeout=30)
+        return (time.time() - int(found.stdout)) / 60
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
 def discovery_equality():
     paths = [
         ".well-known/api-catalog",
@@ -188,13 +202,20 @@ def discovery_equality():
         "openapi/submissions.json",
         "openapi/discussions.json",
     ]
+    different = []
     for path in paths:
         status, _headers, body, _ = request(f"{SITE}/{path}")
         if status != 200:
             raise AssertionError(f"{path} returned HTTP {status}")
         expected = (BASE / path).read_bytes()
         if json.loads(body) != json.loads(expected):
-            raise AssertionError(f"{path} differs from the checked-out canonical file")
+            different.append(path)
+    if different:
+        names = ", ".join(different)
+        age = minutes_since_commit()
+        if age is None or abs(age) >= RELEASE_MINUTES:
+            raise AssertionError(f"{names} differs from the checked-out canonical file")
+        return None, f"release in progress: {names} not yet updated, {max(age, 0):.0f} minutes after the commit"
     return None, f"{len(paths)} canonical documents"
 
 
