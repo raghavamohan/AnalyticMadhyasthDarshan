@@ -1195,11 +1195,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     align-items: center;
     justify-content: flex-start;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 5px;
     width: 100%;
     min-width: 0;
   }
+  /* Longer slide names push these two to a second row together. */
+  .card-actions-rest { display: flex; flex: 1 0 auto; align-items: center; gap: 5px; }
   .discuss-link, .presentation-link {
     display: inline-flex;
     align-items: center;
@@ -1689,7 +1691,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
           let place = null;
           try { place = JSON.parse(localStorage.getItem(key)).position; } catch {}
           if (!place || typeof place.label !== "string") continue;
-          if (/^(\\d+\\.?\\s*)?(references|bibliography)\\b/i.test(place.label)) continue; // Read to the end.
+          // Read to the end. The heading is the section; a label may name one part of the list.
+          if (/^(references|bibliography)\\b/i.test(place.heading) || /^(references|bibliography)\\b/i.test(place.label)) continue;
           const at = Number(place.at) || 0;
           if (!latest || at > latest.at) latest = { at, label: place.label.slice(0, 200), study: reads[study[1]] };
         }
@@ -2485,7 +2488,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     const topicIcon = THEME_ICON_HTML[STUDY_VISUALS[s.slug]] || "";
     const minutes = avail && STUDY_READS[s.slug]?.minutes;
     const reading = minutes ? `<p class="card-reading">~${minutes} min read</p>` : "";
-    const foot = `<span class="card-actions">${presentationActions}${discussLinkHtml(s)}${readActions}</span>`;
+    const foot = `<span class="card-actions">${presentationActions}<span class="card-actions-rest">${discussLinkHtml(s)}${readActions}</span></span>`;
     return `<li class="card ${cardClass}" id="study-${escAttr(s.slug)}">
       ${topLine}
       <div class="card-title-row">${topicIcon}<h3 class="card-title">${titleInner}</h3></div>
@@ -3053,18 +3056,15 @@ def presentation_links_by_slug() -> dict[str, list[dict[str, str]]]:
         used_labels: set[str] = set()
         for deck in decks:
             identifying_text = f"{deck.id} {deck.source.stem}".lower()
-            if len(decks) == 1:
-                label = "Slides"
-                short_label = label
-            elif "comparison" in identifying_text:
-                label = "Comparison slides"
-                short_label = "Compare"
+            if "comparison" in identifying_text and len(decks) > 1:
+                label = short_label = "Comparison slides"
             else:
-                label = "Study slides"
-                short_label = "Main"
+                label = short_label = "Slides"
             if label in used_labels:
+                # Name a further deck by what its id adds to the first one's.
                 label = f"{deck.id.replace('-', ' ').title()} slides"
-                short_label = "Deck"
+                added = deck.id.removeprefix(f"{decks[0].id}-").replace("-", " ")
+                short_label = f"{added.capitalize()} slides"
             used_labels.add(label)
 
             repo_path = deck.slides_pdf.resolve().relative_to(BASE.resolve())
@@ -3240,8 +3240,8 @@ def _render_catalog_card(row: StudyRow, entry: dict, build_id: str, minutes: int
         f'<span class="badge-dot"></span>{badge_label}</span>{updated_line}</div>'
     )
     foot = (
-        f'<span class="card-actions">{presentation_actions}'
-        f"{_card_discuss_link_html(entry, version_query)}{read_actions}</span>"
+        f'<span class="card-actions">{presentation_actions}<span class="card-actions-rest">'
+        f"{_card_discuss_link_html(entry, version_query)}{read_actions}</span></span>"
     )
     topic_icon = topic_icon_html(study_icon_name(entry["slug"])) if study_icon_name(entry["slug"]) else ""
     reading = f'<p class="card-reading">~{minutes} min read</p>' if minutes else ""

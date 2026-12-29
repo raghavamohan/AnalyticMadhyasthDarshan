@@ -13,6 +13,7 @@ def finalize(studies: list[str] | None = None) -> None:
     from _build_social_cards import build as build_social_cards
     from _companion_artifacts import write_registry
     from _publish_generated_pdf_worker import sync_keys
+    from _study_reader import write_companion_notes
     from _study_search import batch_search_updates, flush_search_updates, write_search_catalog
     from _verify_companion_outputs import verify as verify_companions
     from _verify_studies_index import collect_index_errors
@@ -30,6 +31,8 @@ def finalize(studies: list[str] | None = None) -> None:
                 if row.status in {StudyStatus.DRAFT, StudyStatus.RELEASED}:
                     mark_registry_in_catalog(slug)
                 write_discussion_page(row)
+        # Before the catalogs, which record what each study page contains.
+        write_companion_notes()
         write_index_html()
         write_registry()
         sync_keys()

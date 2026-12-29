@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 from _common import BASE
 from _convert_to_pdf import convert_to_html, _study_toolbar_html
-from _study_reader import reader_assets
+from _study_reader import companion_notes, companion_notes_html, reader_assets, refresh_companion_notes
 
 
 class StudyReaderTests(unittest.TestCase):
@@ -34,6 +34,47 @@ class StudyReaderTests(unittest.TestCase):
         self.assertEqual(inputs['location'],'input')
         self.assertEqual(inputs['description'],'textarea')
         self.assertIn('required: true',form.split('    id: description\n',1)[1])
+
+    def test_study_lists_the_published_notes_beside_it(self):
+        # A real slug: only studies in the catalog have published notes.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "Studies" / "Nature-Of-Time"
+            folder.mkdir(parents=True)
+
+            def write(stem, heading, opening="", page=True):
+                (folder / f"{stem}.md").write_text(f"# {heading}\n\n{opening}\n\n## 1. Start\n", encoding="utf-8")
+                if page:
+                    (folder / f"{stem}.html").write_text(
+                        f'<main id="main"><h1>{heading}</h1><p data-reader-passage id="a">Text.</p></main>', encoding="utf-8")
+
+            write("Nature-Of-Time", "Nature of Time")
+            write("Presenters-Companion-Time", "PRESENTER'S COMPANION")
+            write("Research-Note-A-Pass-Two", "Research Note: Second")
+            write("Research-Note-B-Pass-One", "Research Note: First")
+            write("Research-Note-C", "Research Note: Unlinked")
+            write("Technical-Note-D", "Technical Note: Linked &lt;b&gt;", "For [the study](Nature-Of-Time.md).")
+            write("Time-Map", "A Map")
+            write("Research-Note-E", "No page yet", page=False)
+            write("Research-Template-F", "Template")
+            source = folder / "Nature-Of-Time.md"
+
+            notes = companion_notes(source, root=root)
+            self.assertEqual([(note["title"], note["kind"]) for note in notes], [
+                ("Linked <b>", "Technical note"), ("Unlinked", "Research note"), ("A Map", "Study aid"),
+                ("First", "Research note"), ("Second", "Research note"), ("Time", "Presenter’s companion")])
+            listed = companion_notes_html(source, root=root)
+            self.assertIn("Linked &lt;b&gt;</a><span>Technical note · ~1 min read", listed)
+            self.assertEqual(companion_notes_html(folder / "Research-Note-C.md", root=root), "")
+
+            script = '<script defer src="../../Assets/reader/search.js?v=1"></script>'
+            page = refresh_companion_notes(f"<main></main>{script}", source, root=root)
+            self.assertEqual(page, f"<main></main>{listed}{script}")
+            self.assertEqual(refresh_companion_notes(page, source, root=root), page)
+            for path in folder.glob("*-*.md"):
+                if path != source:
+                    path.unlink()
+            self.assertEqual(refresh_companion_notes(page, source, root=root), f"<main></main>{script}")
 
     def test_reader_data_and_recovery(self):
         result = subprocess.run(["node", str(BASE / "Scripts/_test_study_reader.mjs")], capture_output=True, text=True)
