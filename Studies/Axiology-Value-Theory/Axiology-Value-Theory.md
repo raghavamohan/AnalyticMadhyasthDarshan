@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 4, 2026, 8:56 AM IST
+**Edited on:** December 29, 2026, 5:24 AM IST
 **Status:** Released
 **The question:** How does value belong to a unit as activity in coexistence, and how is it understood, established, and fulfilled in human living? What forms does value take, what endures or changes with time, and in what senses can values be compared? How does the Co-existentialism of Shri A. Nagraj compare with Advaita Vedanta, modern Western value theory, and the natural and social sciences?
 
@@ -796,7 +796,7 @@ The scientific discussion separates reward prediction error from decision valuat
 - [Aesthetics](../Aesthetics/Aesthetics.pdf) — beauty, taste, and aesthetic judgment (§2.2); usefulness, aesthetic addition, and the taste of values (§§4.1, 4.5).
 - [Family Relationships and Values](../Family-Relationships-And-Values/Family-Relationships-And-Values.pdf) — named relationships, their purposes, and the responsibilities through which their values are fulfilled (§§1.1.3–1.2.1); Advaita's account of householder discipline and renunciation (§2.1).
 - [Spiritual Practice and Realization](../Spiritual-Practice-And-Realization/Spiritual-Practice-And-Realization.pdf) — practice, understanding, and evidence in conduct.
-- [Human Behaviour and Social Organisation](../Human-Behavior-And-Society/Human-Behavior-And-Society.pdf) — the wider social account of family-based organisation and human fulfilment (§1.4), beyond the present study's account of continuity of value.
+- [Human Behavior and Society](../Human-Behavior-And-Society/Human-Behavior-And-Society.pdf) — the wider social account of family-based organisation and human fulfilment (§1.4), beyond the present study's account of continuity of value.
 - [How Undivided Society Is Established](../How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.pdf) — undivided society and universal orderliness as the social ends of purposeful-use (§1.1).
 
 ### Modern Western philosophy
@@ -811,7 +811,7 @@ The scientific discussion separates reward prediction error from decision valuat
 - **Marx 1867** — Marx, K. [*Capital*, Volume I](https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm), Chapter 1. Cited: use-value, concrete and abstract labour, socially necessary labour time, and exchange-value (§§3.8, 5.7).
 - **Moore 1903** — Moore, G. E. [*Principia Ethica*](https://www.gutenberg.org/ebooks/53430). Cambridge University Press. Cited: the naturalistic fallacy, the open question argument, the isolation test, and organic unities (§§3.1–3.2).
 - **Noddings 1984** — Noddings, N. [*Caring: A Feminine Approach to Ethics and Moral Education*](https://www.ucpress.edu/book/9780520275706/caring). University of California Press. Cited: the caring relation as primary (§3.9).
-- **Nozick 1974** — Nozick, R. [*Anarchy, State, and Utopia*](https://www.wiley.com/en-us/Anarchy%2C+State%2C+and+Utopia-p-9780631197805). Basic Books. Cited: the experience machine (§3.5).
+- **Nozick 1974** — Nozick, R. [*Anarchy, State, and Utopia*](https://www.hachettebookgroup.com/titles/robert-nozick/anarchy-state-and-utopia/9780465051007/). Basic Books. Cited: the experience machine (§3.5).
 - **Nussbaum 2011** — Nussbaum, M. [*Creating Capabilities: The Human Development Approach*](https://www.hup.harvard.edu/books/9780674072350). Harvard University Press. Cited: central capabilities (§3.8).
 - **Parfit 1984** — Parfit, D. [*Reasons and Persons*](https://global.oup.com/academic/product/reasons-and-persons-9780198249085), Appendix I. Oxford University Press. Cited: theories of self-interest and global preferences (§3.5).
 - **Raz 1986** — Raz, J. [*The Morality of Freedom*](https://global.oup.com/academic/product/the-morality-of-freedom-9780198248071). Oxford University Press. Cited: incommensurability as failure of comparative relations (§3.6).

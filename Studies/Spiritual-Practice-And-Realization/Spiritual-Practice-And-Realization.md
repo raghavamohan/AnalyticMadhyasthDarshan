@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 17, 2026, 7:26 AM IST
+**Edited on:** December 29, 2026, 5:24 AM IST
 **Status:** Released
 **The question:** What does Madhyasth Darshan mean by spirituality and realisation, what practice leads to realisation, and how would anyone know it had occurred? How does its answer compare with Advaita Vedanta's path of knowledge, and with what modern philosophy and contemplative science have established about practice and religious experience?
 
@@ -711,7 +711,7 @@ MVD page numbers follow the printed page footers of the bilingual edition; where
 - **Forman 1990** — Forman, R. K. C. (ed.) [*The Problem of Pure Consciousness: Mysticism and Philosophy*](https://global.oup.com/academic/product/the-problem-of-pure-consciousness-9780195109764). Oxford University Press. Cited: the pure consciousness event (§3.2).
 - **Hadot 1995** — Hadot, P. [*Philosophy as a Way of Life: Spiritual Exercises from Socrates to Foucault*](https://www.wiley.com/en-us/Philosophy+as+a+Way+of+Life%3A+Spiritual+Exercises+from+Socrates+to+Foucault-p-9780631180333). Blackwell. Cited: spiritual exercises in ancient philosophy (§§3.1, 4.5).
 - **James 1902** — James, W. [*The Varieties of Religious Experience*](https://www.gutenberg.org/ebooks/621). Longmans, Green. Cited: marks of mystical experience and the test of fruits (§3.2).
-- **Katz 1978** — Katz, S. T. "Language, Epistemology, and Mysticism." In [*Mysticism and Philosophical Analysis*](https://archive.org/details/mysticismphiloso0000katz), Oxford University Press. Cited: constructivism about mystical experience (§§3.2, 6.3).
+- **Katz 1978** — Katz, S. T. "Language, Epistemology, and Mysticism." In [*Mysticism and Philosophical Analysis*](https://archive.org/details/mysticismphiloso0000unse), Oxford University Press. Cited: constructivism about mystical experience (§§3.2, 6.3).
 - **Paul 2014** — Paul, L. A. [*Transformative Experience*](https://global.oup.com/academic/product/transformative-experience-9780198717959). Oxford University Press. Cited: epistemically transformative experience and the appraisal problem (§§3.4, 4.5).
 - **SEP Mysticism** — Gellman, J. ["Mysticism."](https://plato.stanford.edu/entries/mysticism/) *Stanford Encyclopedia of Philosophy*. Cited: the perennialist–constructivist dispute (§3.2).
 - **SEP Religious Experience** — Webb, M. O. ["Religious Experience."](https://plato.stanford.edu/entries/religious-experience/) *Stanford Encyclopedia of Philosophy*. Cited: justification from religious experience (§3.3).

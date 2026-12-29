@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 25, 2026, 7:43 AM IST
+**Edited on:** December 29, 2026, 5:24 AM IST
 **Status:** Released
 
 **The question:** What is Existence? What exists? Does what exists begin at some time? Does the individual self (*jeevan*) begin or end with the body? Is the world finally real?
@@ -1410,7 +1410,7 @@ The primary texts below are read with the cited commentaries. Verse and sutra id
 - **Guth 2007** — Guth, A. H. ["Eternal inflation and its implications."](../References/Science/Guth-2007-Eternal-Inflation.pdf) *Journal of Physics A: Mathematical and Theoretical*, 40(25), 6811. Cited: §4.2.
 - **Weinberg 1995** — Weinberg, S. [*The Quantum Theory of Fields*, Vol. 1: *Foundations*](https://www.cambridge.org/core/books/quantum-theory-of-fields/22986119910BF6A2EFE42684801A3BDF). Cambridge University Press. Cited: §4.3.
 - **Carroll 2010** — Carroll, S. ["Energy Is Not Conserved."](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) *Preposterous Universe* (blog), 2010. Cited: §4.3 (energy conservation in GR).
-- **Maturana and Varela 1980** — Maturana, H. R., and Varela, F. J. [*Autopoiesis and Cognition*](https://archive.org/details/autopoiesisandco0000matu). Reidel. Cited: §4.4 (p. 78).
+- **Maturana and Varela 1980** — Maturana, H. R., and Varela, F. J. [*Autopoiesis and Cognition*](https://archive.org/details/autopoiesiscogni0042matu). Reidel. Cited: §4.4 (p. 78).
 - **Tong Statistical Physics** — Tong, D. *Statistical Physics*. University of Cambridge lecture notes: [§1.2.1, entropy and the second law](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html), and [§4.3.3, entropy](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S4.html). Cited: §4.4 (isolated-system entropy and entropy exchange).
 - **Metzinger 2003** — Metzinger, T. [*Being No One: The Self-Model Theory of Subjectivity*](https://mitpress.mit.edu/9780262632870/being-no-one/). MIT Press. Cited: §4.5.
 - **Limanowski and Blankenburg 2013** — Limanowski, J., and Blankenburg, F. ["Minimal self-models and the free energy principle."](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) *Frontiers in Human Neuroscience*, 7. Cited: §4.5.
