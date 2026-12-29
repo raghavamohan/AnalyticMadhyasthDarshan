@@ -99,6 +99,7 @@ the implementation document above.
 | ID | Pri | Status | Remaining need |
 | --- | --- | --- | --- |
 | CI-NOTIFY | P2 | partial | The `Portal notifications` workflow (`.github/workflows/portal-notify.yml`) failed at startup on every run from 22 to 29 December 2026, because GitHub now [blocks `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target) in public repositories by default. No portal pull request merged in that time, so no email was missed. The workflow now uses `pull_request`. What is left: when the next portal pull request merges, check that its run logs `Notify response` with `"success":true`. |
+| CI-DEPS | P3 | later | Five Dependabot alerts stay open after the update of 29 December 2026; none can be reached here. **KaTeX** (1, low): the fix, 0.18.2, changes the markup of every formula, so take it with the next Puppeteer and Chrome upgrade, which re-renders all PDFs anyway. Update the portal copy in the same change. **extract-zip** (2): no fixed release exists; `Scripts/vendor/extract-zip-guard` already refuses symlinks and `_test_extract_zip_guard.py` checks it. The owner can dismiss both alerts. **Pillow** (2, `ImageMath`): no fixed release exists and nothing here uses `ImageMath`; raise the pin in both requirements files when one appears. |
 
 ## API
 
