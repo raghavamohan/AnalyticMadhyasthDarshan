@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parent
 SCRIPTS = ROOT / "Scripts"
 sys.path.insert(0, str(SCRIPTS))
 sys.stdout.reconfigure(encoding="utf-8")
@@ -152,6 +152,8 @@ def main():
     convert_to_html(BOOK, is_draft=False, include_web_chrome=True, output_path=BASE, update_search=False)
     scrap = [BASE]
     try:
+        # the converter writes the formula fonts' path for a study, one folder deeper than this book
+        BASE.write_text(BASE.read_text(encoding="utf-8").replace("url(../../Assets/", "url(../Assets/"), encoding="utf-8")
         titles = shape(BASE.read_text(encoding="utf-8"), {}, {})[1]
         with ThreadPoolExecutor(3) as pool:
             trials = list(pool.map(lambda i: print_book(f"trial{i}", {}, dict.fromkeys(titles, i)), range(len(SPACINGS))))
