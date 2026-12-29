@@ -28,13 +28,50 @@
       normalized(word.replace(/^"|"$/g,'')).value.trim()).filter(Boolean))];
   }
   const word = character => Boolean(character && /[\p{L}\p{N}\p{M}_]/u.test(character));
+  // British and American spellings: what comes before, the two forms, what comes after.
+  // Endings that also tell real words apart (four/for, filling/filing) name their words.
+  const SPELLINGS = [
+    [/^(.{2,}[iy])([sz])(e|ed|er|ers|es|ing|ings|able|ations?|ational(?:ly)?)$/,'s','z'],
+    [/^((?:dis|mis|un)?(?:arm|behavi|cand|col|demean|endeav|fav|ferv|flav|harb|hon|hum|lab|neighb|od|rig|rum|sav|savi|splend|val|vap|vig))(ou?)(r.*)$/,'ou','o'],
+    [/^(.*(?:cent|fib|lit|met|theat))(re|er)(s?)$/,'re','er'],
+    [/^(.*cent)(e?)(r(?:ed|ing))$/,'','e'],
+    [/^(defen|licen|offen|practi|preten)([cs])(e.*|ing)$/,'c','s'],
+    [/^((?:un)?(?:cancel|channel|counsel|label|level|marvel|model|signal|travel))(l?)(ed|ers?|ing|ors?|ous(?:ly)?)$/,'l',''],
+    [/^(enrol|fulfil|instil)(l?)(s|ments?|)$/,'','l'],
+    [/^(skil|wil)(l?)(ful.*)$/,'','l'],
+    [/^(acknowledg|judg)(e?)(ments?)$/,'e',''],
+    [/^(ag)(e?)(ing)$/,'e',''],
+    [/^(analog|catalog|dialog)(ue|)(s?)$/,'ue',''],
+    [/^(program)(me|)(s?)$/,'me',''],
+    [/^(art)([ei])(facts?)$/,'e','i'],
+    [/^(s)([ck])(eptic.*)$/,'c','k'],
+    [/^(gr)([ae])(y.*)$/,'e','a'],
+    [/^(m|sm)(ou?)(ld.*)$/,'ou','o']
+  ];
+  const spelled = new Map();
+  function spellings(term) {
+    if (spelled.has(term)) return spelled.get(term);
+    let forms = [''];
+    for (const part of term.split(/([a-z]+)/)) {
+      const options = [part];
+      for (const [pattern,one,other] of SPELLINGS) for (const option of [...options]) {
+        const found = option.match(pattern);
+        if (found) options.push(found[1] + (found[2] === one ? other : one) + found[3]);
+      }
+      // A phrase with many such words keeps its first 16 combinations, as typed first.
+      forms = forms.flatMap(form => options.map(option => form + option)).slice(0,16);
+    }
+    if (spelled.size > 200) spelled.clear();
+    spelled.set(term,forms);
+    return forms;
+  }
   function locations(text, term) {
     const found = [];
     if (!term) return found;
-    for (let from = 0; from < text.length;) {
-      const start = text.indexOf(term,from); if (start < 0) break;
-      const end = start + term.length;
-      if ((!word(term[0]) || !word(text[start - 1])) && (!word(term.at(-1)) || !word(text[end]))) found.push([start,end]);
+    for (const form of spellings(term)) for (let from = 0; from < text.length;) {
+      const start = text.indexOf(form,from); if (start < 0) break;
+      const end = start + form.length;
+      if ((!word(form[0]) || !word(text[start - 1])) && (!word(form.at(-1)) || !word(text[end]))) found.push([start,end]);
       from = end;
     }
     return found;
@@ -111,7 +148,7 @@
     }
     return [...groups.values()].sort((a,b) => b.score - a.score || a.title.localeCompare(b.title));
   }
-  const Core = { fold,normalized,terms,locations,match,search,excerpt,passageURL,rankHit,rankStudies,studyGroup };
+  const Core = { fold,normalized,terms,spellings,locations,match,search,excerpt,passageURL,rankHit,rankStudies,studyGroup };
   if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   if (typeof document === 'undefined') return;
   window.AMDSearch = Core;

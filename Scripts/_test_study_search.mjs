@@ -41,6 +41,24 @@ assert.ok(S.rankHit({title:'Law'},{section:'Duration of activity',heading:''},[[
 assert.equal(S.studyGroup('/Studies/The-Ontology-of-Coexistence/Presenters-Companion-Ontology-of-Existence.html'),
   'Studies/The-Ontology-of-Coexistence');
 
+// British and American spellings find each other, in both directions and inside phrases.
+for (const [british,american] of [['realisation','realization'],['organisations','organizations'],['recognised','recognized'],
+  ['analyse','analyze'],['behaviour','behavior'],['labour','labor'],['centre','center'],['centred','centered'],['defence','defense'],
+  ['practising','practicing'],['modelling','modeling'],['fulfilment','fulfillment'],['fulfils','fulfills'],['judgement','judgment'],
+  ['programme','program'],['catalogue','catalog'],['artefacts','artifacts'],['sceptical','skeptical'],['ageing','aging'],
+  ['human behaviour','human behavior'],['self-realisation','self-realization']]) {
+  assert.deepEqual(S.match(`The ${british}.`,S.terms(`"${american}"`)), [[4,4 + british.length]], `${american} should find ${british}`);
+  assert.deepEqual(S.match(`The ${american}.`,S.terms(`"${british}"`)), [[4,4 + american.length]], `${british} should find ${american}`);
+}
+for (const [one,other] of [['four','for'],['our','or'],['hour','hor'],['fourth','forth'],['filling','filing'],['all','al'],['size','sise'],
+  ['will','wil'],['here','heer'],['analysis','analyzis'],['once','onse']]) {
+  assert.deepEqual(S.spellings(one), [one], `${one} has one spelling`);
+  assert.deepEqual(S.match(other,S.terms(one)), []);
+}
+assert.equal(S.spellings('organised centre behaviour').length, 8);
+assert.ok(S.spellings(Array(20).fill('realise').join(' ')).length <= 16);
+assert.deepEqual(S.match('ज्ञान realisation',S.terms('ज्ञान realization')), [[0,5],[6,17]]);
+
 // Studies are ordered by relevance, not by folder name or size.
 const doc = (slug,title,kind = 'study',file = slug) => ({ url:`/Studies/${slug}/${file}.html`,title,kind });
 const hit = (d,text,section = 'Introduction',groupTitle = d.title) => ({ doc:d,groupTitle,passage:{ section,heading:'',text },hits:S.match(text,S.terms('time')) });

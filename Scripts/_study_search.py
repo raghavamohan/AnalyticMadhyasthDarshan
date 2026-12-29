@@ -148,7 +148,7 @@ def search_page(manifest_version: str) -> str:
 <main><h1>Find a passage</h1><p>Search the text of published studies and companion notes. Open a result at its passage, then use its sources to check the claim.</p>
 <section class="study-search" id="collection-search" data-manifest="search-data/manifest.json?v={manifest_version}" aria-label="Search published documents">
 <form class="search-form"><label for="collection-query">Words or phrase</label><div class="search-input-row"><input id="collection-query" type="search" maxlength="200" placeholder='e.g. "duration of activity"' required/><button type="submit">{ui_icon_html("search")}<span>Search</span></button></div>
-<p class="search-help">All words must occur in the same passage. Use quotation marks for a phrase. Latin accents are ignored; Hindi spelling is preserved.</p>
+<p class="search-help">All words must occur in the same passage. Use quotation marks for a phrase. British and American spellings both match. Latin accents are ignored; Hindi spelling is preserved.</p>
 <div class="search-filters">
 <label>Document<select id="search-document"><option value="">All documents</option></select></label>
 <label>Type<select id="search-kind"><option value="">Studies and notes</option><option value="study">Studies</option><option value="companion">Companion notes</option></select></label>

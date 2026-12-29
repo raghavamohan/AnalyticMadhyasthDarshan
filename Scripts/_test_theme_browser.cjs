@@ -310,12 +310,14 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       await page.waitForFunction(() => !document.querySelector('#collection-search').hasAttribute('aria-busy'));
       return page.$$eval('.search-results > li', rows => rows.map(row => row.className || 'result'));
     };
-    for (const [query, study] of [['prosperity','Prosperity'],['time','Nature of Time'],['family','Family']]) {
+    for (const [query, study] of [['prosperity','Prosperity'],['time','Nature of Time'],['family','Family'],['organizations','How to Form']]) {
       const rows = await search(query);
       assert.match(await page.$eval('.search-group', node => node.textContent), new RegExp('^' + study), `${query} should lead with ${study}`);
       assert.deepEqual(rows.slice(0,6), ['search-group','result','result','result','search-group-more','search-group']);
       assert.equal(rows.filter(row => row === 'search-group').length, 5);
     }
+    assert.ok(await page.$$eval('.search-results mark', marks => marks.some(mark => mark.textContent === 'organisations')),
+      'An American spelling finds and marks the British one');
     await page.focus('.search-group-more button');
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => [...document.querySelectorAll('.search-results a')].indexOf(document.activeElement)), 3,
