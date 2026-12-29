@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 4, 2026, 8:57 AM IST
+**Edited on:** December 29, 2026, 8:02 AM IST
 **Status:** Released
 **The question:** What is knowledge, who is the knower, and what is it that one can know? How are these concepts grounded in experience, and how does the Co-existentialism of Shri A. Nagraj compare with Advaita Vedanta, modern Western philosophy, and the natural sciences?
 
@@ -232,7 +232,7 @@ This evidence operates across three inseparable levels (*tri-vidha pramana*) (MV
 
 These are three fields in which the same claimed understanding must become evident: in the knower, in human relationships, and in work with nature. The family's developing understanding, its conduct toward the child, and the practical result of preparing food can each be examined. This everyday illustration leaves full realisation unestablished. Confidence in one field cannot excuse failure in another. The wider philosophical question is how such evidence establishes the reality asserted by the account (§7.6).
 
-This framework reinterprets the classical Indian concept of proof (*pramana*). Shri A. Nagraj's founding inquiry questioned whether ultimate proof resides in the written word or its living bearer, in an authoritative scripture or the person who enunciates it (KD, *Alternative*, point 10). Madhyasth Darshan establishes that a living person carries the proof through understanding and conduct (*pramanik vyakti*), not the recorded text or formal syllogism alone.
+This framework reinterprets the classical Indian concept of proof (*pramana*). Shri A. Nagraj's founding inquiry questioned whether ultimate proof resides in the written word or its living bearer, in an authoritative scripture or the person who enunciates it (KD, *Alternative*, point 10). Madhyasth Darshan holds that a living person carries the proof through understanding and conduct (*pramanik vyakti*), not the recorded text or formal syllogism alone.
 
 In *Manav Karm Darshan* (KD, pp. 20–21), apprehension is analyzed through direct perception (*pratyaksha*), inference (*anuman*), and testimony-activity (*agama-kriya*). Direct perception is the realization of continuous proximity; inference is recognizing the possibility of such continuity; and testimony-activity concerns existence beyond what immediate proximity alone can establish. Apprehension operates across gross (*sthoola*), subtle (*sookshma*), and causal (*karan*) levels, engaging ordinary, special, and particular intellectual capacities (*samanya, vishesh, vishisht buddhi*): gross apprehension grasps form and properties (*roop* and *guna*); subtle apprehension grasps properties and essential nature (*guna* and *swabhav*); and causal apprehension grasps essential nature and *dharma* (*swabhav* and *dharma*).
 
@@ -600,7 +600,7 @@ No view escapes serious objections. Here is where each is strong and where each 
 - The asserted passage from resolved knowledge and just relationship to mutual satisfaction and the four *jeevan* values needs operational descriptions that can distinguish durable harmony from conformity, self-report, or temporary affect.
 - The method needs safeguards against circularity when awakening validates the teaching and the teaching identifies awakening, as well as a clearer boundary between structural certitude and corrigible empirical knowledge (§§7.1 and 7.5).
 
-Madhyasth Darshan is best read as an internally integrated epistemology whose decisive tests remain conduct-based and publicly contestable, not as a demonstrated ontology.
+Madhyasth Darshan is best read as an internally integrated epistemology, not as a demonstrated ontology. Conduct offers its strongest tests for claims about understanding, relationship, and humane participation, and those tests remain publicly contestable. The constitution of *jeevan* and its continuity after bodily death require public tests of their own (§7.6).
 
 The meal example makes the evidential boundary concrete. Better recognition of the child's needs and their fulfilment can support a claim of improved understanding of care. Those observations do not determine whether the knower is an indivisible *jeevan*, nor whether that unit persists after bodily death. Establishing those further claims requires evidence that distinguishes them from alternative explanations of the same humane conduct.
 
