@@ -5,6 +5,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
@@ -89,6 +91,7 @@ def main() -> int:
         test_glossary_page_lists_every_shared_term,
         test_changed_definition_makes_the_glossary_page_stale,
         test_reading_line_offers_the_five_minute_version,
+        test_every_fold_on_the_phone_home_page_can_be_opened,
         test_slide_buttons_have_plain_names,
         test_reading_time_counts_what_the_study_page_counts,
         test_changed_reading_time_or_title_makes_the_index_stale,
@@ -151,6 +154,22 @@ def test_slide_buttons_have_plain_names() -> None:
     assert names["Prosperity-Economics-And-Right-Use"] == ["Slides", "Primer slides"]
     for decks in names.values():
         assert decks[0] == "Slides" and len(set(decks)) == len(decks)
+
+
+def test_every_fold_on_the_phone_home_page_can_be_opened() -> None:
+    page = BeautifulSoup(INDEX_TEMPLATE, "html.parser")
+    folds = page.select("[data-fold]")
+    assert len({fold["data-fold"] for fold in folds}) == len(folds) == 8
+    for fold in folds:
+        buttons = fold.select(".fold-toggle")
+        assert len(buttons) == 1, fold["data-fold"]
+        # A list of studies has its own rule; every other button names the parts it opens.
+        controls = set(buttons[0].get("aria-controls", "").split())
+        assert controls == {part["id"] for part in fold.select(".fold-rest")}, fold["data-fold"]
+        assert bool(controls) != ("catalog-group" in fold.get("class", []))
+    assert not [part for part in page.select(".fold-rest") if not part.find_parent(attrs={"data-fold": True})]
+    # Nothing folds unless a script has said it can open the parts again.
+    assert INDEX_TEMPLATE.count('classList.add("folds")') == 1
 
 
 def test_reading_time_counts_what_the_study_page_counts() -> None:

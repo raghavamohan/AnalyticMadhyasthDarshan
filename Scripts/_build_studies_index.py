@@ -110,6 +110,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 </script>
 <script>
 (function(){try{var t=localStorage.getItem("amd-theme");if(t==="sepia")t="light";if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+document.documentElement.classList.add("folds");
 </script>
 <script>
 (function(){
@@ -1665,6 +1666,33 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     .page-nav-inner { gap: 6px; }
     .page-nav-link { font-size: 11px; gap: 4px; }
   }
+
+  /* A phone folds the long parts of this page behind buttons. Wider screens and
+     print show everything, and so does a browser without scripts: only a script
+     puts "folds" on the page. */
+  .fold, .fold-body { display: contents; }
+  .fold-toggle { display: none; }
+  @media screen and (max-width: 600px) {
+    .folds .fold-toggle:not([hidden]) {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; min-height: 44px; margin: 4px 0 14px; padding: 8px 14px;
+      font: 600 14px/1.35 var(--sans); text-align: left;
+      color: var(--accent); background: transparent;
+      border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+    }
+    .folds .fold-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .folds .fold-toggle::after {
+      content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin: -3px 3px 0 0;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .folds .fold-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+    .folds .toolbar .fold-toggle { width: auto; flex: 1 1 auto; margin: 0; }
+    .folds .catalog-group .fold-toggle { margin-top: 14px; }
+    .folds [data-fold]:not(.is-open) .fold-rest { display: none; }
+    .folds [data-fold="filters"]:not(.is-open) .btn-reset-filters:disabled { display: none; }
+    .folds .catalog-group:not(.is-open):not(.is-whole) .card:nth-child(n+6) { display: none; }
+    .folds .catalog-group.is-open .fold-toggle { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1776,7 +1804,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   <div class="start-here" id="start-here">
     <p class="start-here-kicker">A guided path through the collection</p>
     <h2>Start here: the study path we are following</h2>
-    <p class="start-here-intro">We begin with the human being, then examine existence, knowledge, value, and social life. Across these five stages, the path tests a central diagnostic claim of Madhyasth Darshan: that treating a human as only a physical body turns finite bodily needs into open-ended material accumulation, whereas understanding the conscious self (<em>jeevan</em>) and coexistence grounds lasting resolution, definite human values, and shared prosperity. Each study asks what the competing accounts explain and what remains unresolved.</p>
+    <div class="fold" data-fold="path">
+    <p class="start-here-intro">We begin with the human being, then examine existence, knowledge, value, and social life. <span class="fold-rest" id="fold-path">Across these five stages, the path tests a central diagnostic claim of Madhyasth Darshan: that treating a human as only a physical body turns finite bodily needs into open-ended material accumulation, whereas understanding the conscious self (<em>jeevan</em>) and coexistence grounds lasting resolution, definite human values, and shared prosperity. Each study asks what the competing accounts explain and what remains unresolved.</span></p>
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-path">What this path tests</button>
+    </div>
 
     <div class="study-path">
       <div class="path-rail" role="radiogroup" aria-label="Five stages in the study path">
@@ -1978,6 +2009,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     <h2>Browse all studies</h2>
   </div>
 
+  <div class="fold" data-fold="filters">
   <div class="toolbar" role="search">
     <label class="search">
       <span class="sr-only">Search studies</span>
@@ -1985,7 +2017,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       <input type="text" id="q" placeholder="Search title, topic, or category&hellip;" autocomplete="off"/>
       <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">&times;</button>
     </label>
-    <div class="seg-group">
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-collection fold-status fold-sort fold-categories"><span>Filter and sort<span id="filters-on"></span></span></button>
+    <div class="seg-group fold-rest" id="fold-collection">
       <span class="seg-label" id="coll-seg-label">Collection</span>
       <div class="seg" id="coll-seg" role="group" aria-labelledby="coll-seg-label">
         <button type="button" data-coll="all" aria-pressed="true">All</button>
@@ -1994,7 +2027,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <button type="button" data-coll="applied" aria-pressed="false">Applied</button>
       </div>
     </div>
-    <div class="seg-group">
+    <div class="seg-group fold-rest" id="fold-status">
       <span class="seg-label" id="status-seg-label">Status</span>
       <div class="seg" id="status-seg" role="group" aria-labelledby="status-seg-label">
         <button type="button" data-status="all" aria-pressed="false">All</button>
@@ -2002,7 +2035,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <button type="button" data-status="planned" aria-pressed="false">In progress</button>
       </div>
     </div>
-    <div class="seg-group">
+    <div class="seg-group fold-rest" id="fold-sort">
       <label class="seg-label" for="sort">Sort</label>
       <select class="field" id="sort">
         <option value="recent">Recently updated</option>
@@ -2013,43 +2046,49 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   </div>
   <p class="search-passage-hint" id="search-passage-hint">Looking for a specific phrase in the full text? <a href="search.html">Passage Search</a> Unsure of a word? <a href="glossary.html">Glossary</a></p>
 
-  <div class="cat-list-panel">
+  <div class="cat-list-panel fold-rest" id="fold-categories">
     <span class="cat-list-label" id="cat-list-label">Categories</span>
     <div class="cat-list" id="cat-list" role="group" aria-labelledby="cat-list-label"></div>
+  </div>
   </div>
 
   <p class="filter-notice is-hidden" id="filter-notice" aria-live="polite"></p>
 
   <p class="sr-only" id="count" aria-live="polite"></p>
 
-  <div class="catalog-group" id="topical-studies">
+  <div class="catalog-group" id="topical-studies" data-fold="topical">
   <p class="cat-group-label">Topical studies <span class="count" data-count-for="topical"></span></p>
   <ul class="grid" id="grid-topical"></ul>
+  <button type="button" class="fold-toggle">Show more studies</button>
   <p class="empty is-hidden" id="empty-topical">No topical studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 
-  <div class="catalog-group" id="formal-studies">
+  <div class="catalog-group" id="formal-studies" data-fold="formal">
   <p class="cat-group-label">Formal studies <span class="count" data-count-for="formal"></span></p>
   <ul class="grid" id="grid-formal"></ul>
+  <button type="button" class="fold-toggle" hidden>Show more studies</button>
   <p class="empty is-hidden" id="empty-formal">No formal studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 
-  <div class="catalog-group" id="applied-studies">
+  <div class="catalog-group" id="applied-studies" data-fold="applied">
   <p class="cat-group-label">Applied studies <span class="count" data-count-for="applied"></span></p>
   <ul class="grid" id="grid-applied"></ul>
+  <button type="button" class="fold-toggle" hidden>Show more studies</button>
   <p class="empty is-hidden" id="empty-applied">No applied studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 </section>
 
 <section class="section" id="approach">
   <h2>How we work</h2>
-  <div class="section-card">
+  <div class="section-card" data-fold="approach">
     <h3 class="section-heading"><span class="section-heading-icon" aria-hidden="true">@amd-topic:learning@</span>Our approach</h3>
   <figure class="approach-illustration">
     <img class="illustration-light" src="../Assets/Theme/illustrations/shared-study-courtyard.png" width="2172" height="724" loading="lazy" decoding="async" alt="Four people studying an open book together in a softly outlined courtyard, with a potted plant and a repaired stool nearby."/>
     <img class="illustration-dark" src="../Assets/Theme/illustrations/shared-study-courtyard-dark.png" width="2172" height="724" loading="lazy" decoding="async" alt="Four people studying an open book together in a softly outlined courtyard, with a potted plant and a repaired stool nearby."/>
   </figure>
     <p>The project reads primary <strong>Madhyasth Darshan</strong> texts closely, reconstructs their claims as clearly as possible, and compares them with the natural sciences, Advaita Vedanta, and modern philosophy. The aim is rigorous comparative understanding: to test definitions, internal consistency, explanatory scope, and compatibility with evidence &mdash; not to persuade or offer devotional endorsement.</p>
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-approach">More on how we work</button>
+    <div class="fold-body fold-rest" id="fold-approach">
     <p>The founding studies draw on a scientist and technologist&rsquo;s training in graduate-level physics and mathematics. Matter-first explanations are a familiar starting point, but the success of scientific methods does not by itself settle the nature of consciousness, self, or value. Physics and mathematics are one leg of the comparison; each tradition is examined through its own concepts and arguments, with its claims open to criticism.</p>
     <p>Textual warrant, logical coherence, first-person verification, evidence in conduct, and instrument-based confirmation are kept distinct. Agreement at one level does not establish a claim at another. Clear, checkable prose comes first; formal models are used where they help and do not by themselves prove the existence of what they represent. Individual studies state their particular questions, sources, assumptions, and limits where these bear on the argument.</p>
 
@@ -2080,6 +2119,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 
     <h3 class="section-heading"><span class="section-heading-icon" aria-hidden="true">@amd-topic:coexistence@</span>From study to understanding</h3>
     <p>Reading and logical reconstruction are the beginning, not the endpoint. Madhyasth Darshan presents its claims as proposals for rational scrutiny (<em>adhyayan</em>) and direct realisation (<em>anubhav</em>), not doctrines for sectarian belief or world-negating renunciation. This path treats understanding as something to be tested in first-person observation, in the shift from open-ended material accumulation to recognised sufficiency (<em>samriddhi</em>), and in relationships, decisions, and participation in family and society. Lived practice does not replace argument or evidence; it is where claims about reality, value, and conduct encounter their real consequences.</p>
+    </div>
   </div>
 </section>
 
@@ -2087,9 +2127,11 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   <h2>How to contribute</h2>
   <div class="section-card">
     <div class="contribute-paths">
-      <div class="contribute-path contribute-path--feedback" id="comments-and-corrections">
+      <div class="contribute-path contribute-path--feedback" id="comments-and-corrections" data-fold="discuss">
         <h3 class="contribute-heading">@amd-topic:discussion@<span>Discuss or improve a study</span></h3>
         <p class="path-lead">Open <strong>Discuss</strong> to ask a question, challenge an interpretation, suggest sources, or help shape an in-progress study. Use <strong>Suggest a correction</strong> when you can identify a specific factual, textual, citation, or presentation problem.</p>
+        <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-discuss">How to discuss or correct</button>
+        <div class="fold-body fold-rest" id="fold-discuss">
         <ol>
           <li>Select <strong>Discuss</strong> on any study to join its ongoing inquiry.</li>
           <li>Select <strong>Suggest a correction</strong> for a concrete change to a published study.</li>
@@ -2097,17 +2139,21 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         </ol>
         <p class="path-note">Corrections go directly to the maintainers for review; a separate study proposal is not required. A GitHub account is required to file a correction.</p>
         <p class="path-note">Discussions use a separate email sign-in. You can write a comment before signing in; browser drafts can be recovered when you return. Reading studies never requires sign-in.</p>
+        </div>
         <p class="path-action"><a class="contribute-action" href="?status=all&amp;sort=recent#browse-studies">@amd-topic:discussion@<span>Browse discussions</span></a> <a class="contribute-action" href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/issues/new?template=study-feedback.yml">@amd-topic:art@<span>Suggest a correction</span></a></p>
       </div>
-      <div class="contribute-path contribute-path--study" id="propose-a-new-study">
+      <div class="contribute-path contribute-path--study" id="propose-a-new-study" data-fold="propose">
         <h3 class="contribute-heading">@amd-topic:notes@<span>Write or substantially revise a study</span></h3>
         <p class="path-lead">Use the Web Submission Portal if you want to take responsibility for a new analytic paper or a substantial revision. Read the <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/README.md">study format guide</a> and the <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/CONTRIBUTING.md">contributor guide</a> before you start.</p>
+        <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-propose">How to propose and submit</button>
+        <div class="fold-body fold-rest" id="fold-propose">
         <p class="path-note">A free <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub account</a> is required to propose or submit &mdash; it is how we track your proposal, pull request, and review history, and how you receive updates. Creating one takes a minute; reading studies never requires an account.</p>
         <ol>
           <li>Sign in to <a href="submit.html"><strong>My Submissions</strong></a> and submit a proposal.</li>
           <li>After approval, prepare the study using the provided template and submit the draft.</li>
           <li>Track review, checks, revisions, and release status from the same page.</li>
         </ol>
+        </div>
         <p class="path-action"><a class="contribute-action" href="submit.html">@amd-topic:notes@<span>Open My Submissions</span></a></p>
       </div>
     </div>
@@ -2124,6 +2170,41 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 </section>
 
 </main>
+
+<script>
+// The folded parts of the phone page. What a reader opens stays open in this tab, so
+// that Back from a study returns to the same place.
+(() => {
+  const KEY = "amd-home-open";
+  const folds = Array.from(document.querySelectorAll("[data-fold]"));
+  const set = (fold, open) => {
+    fold.classList.toggle("is-open", open);
+    const button = fold.querySelector(".fold-toggle[aria-expanded]");
+    if (button) button.setAttribute("aria-expanded", String(open));
+  };
+  try {
+    const open = JSON.parse(sessionStorage.getItem(KEY));
+    if (Array.isArray(open)) folds.forEach(fold => { if (open.includes(fold.dataset.fold)) set(fold, true); });
+  } catch {}
+  window.openHomeFold = element => {
+    const fold = element.closest("[data-fold]");
+    if (fold) set(fold, true);
+  };
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".fold-toggle");
+    if (!button) return;
+    const fold = button.closest("[data-fold]");
+    // "Show more studies" goes away when used, so the first new study takes the focus.
+    const next = button.hasAttribute("aria-expanded") ? null
+      : Array.from(fold.querySelectorAll(".card")).find(card => !card.getClientRects().length);
+    set(fold, !fold.classList.contains("is-open"));
+    if (next) next.querySelector("a, button")?.focus({ preventScroll: true });
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(folds.filter(item => item.classList.contains("is-open")).map(item => item.dataset.fold)));
+    } catch {}
+  });
+})();
+</script>
 
 </div>
 
@@ -2407,6 +2488,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   const updateResetButton = () => {
     const btn = document.getElementById("reset-filters");
     if (btn) btn.disabled = !filtersActive();
+    // A phone folds these controls away, so their button says when some are in use.
+    const on = [state.coll !== "all", state.status !== DEFAULT_STATUS, state.cat !== "all", state.sort !== "recent"].filter(Boolean).length;
+    const label = document.getElementById("filters-on");
+    if (label) label.textContent = on ? ` · ${on} on` : "";
   };
 
   const resetFilters = () => {
@@ -2543,10 +2628,18 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       const empty = document.getElementById(`empty-${coll}`);
       if (empty) empty.classList.toggle("is-hidden", items.length > 0);
       const countEl = document.querySelector(`[data-count-for="${coll}"]`);
-      if (countEl) countEl.textContent = `${items.length} of ${total} shown`;
+      if (countEl) countEl.textContent = `${items.length} of ${total} listed`;
+      // A phone lists the first five of a long, unfiltered collection (see .is-whole).
+      const whole = items.length < 8 || !!state.q || state.coll !== "all" || state.status !== DEFAULT_STATUS || state.cat !== "all";
+      if (group) group.classList.toggle("is-whole", whole);
+      const more = group && group.querySelector(".fold-toggle");
+      if (more) {
+        more.hidden = whole;
+        more.textContent = `Show ${items.length - 5} more studies`;
+      }
     });
     const count = document.getElementById("count");
-    if (count) count.textContent = `${shown} studies shown`;
+    if (count) count.textContent = `${shown} ${shown === 1 ? "study" : "studies"} found`;
     const passageHint = document.getElementById("search-passage-hint");
     if (passageHint) passageHint.classList.toggle("is-emphasized", Boolean(state.q) && shown === 0);
     const notice = document.getElementById("filter-notice");
@@ -2695,8 +2788,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     if (!chip || chip.closest("#cat-list")) return;
     state.cat = chip.dataset.cat || "all";
     renderCatalog();
-    const studies = document.getElementById("studies");
-    if (studies) studies.scrollIntoView({ behavior: "smooth", block: "start" });
+    const list = document.getElementById("browse-studies");
+    if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   Array.from(document.querySelectorAll(".clear-all")).forEach(b => {
@@ -2847,6 +2940,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       return;
     }
     if (!hashStudyScrolled) {
+      if (!target.getClientRects().length) window.openHomeFold(target);
       target.scrollIntoView({ behavior: "auto", block: "center" });
       hashStudyScrolled = true;
     }
