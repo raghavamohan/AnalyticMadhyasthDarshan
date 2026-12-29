@@ -2,6 +2,7 @@
 """Regression tests for the presentation manifest and artifact verifier."""
 from __future__ import annotations
 
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,9 @@ from pathlib import Path
 import pymupdf as fitz
 from pptx import Presentation
 from pptx.util import Inches
+from pypdf import PdfReader
 
+from _presentation_pdf_metadata import canonicalize
 from _presentation_pipeline import DeckSpec, load_manifest, manifest_errors
 from _pptx_to_pdf import resolve_output
 from _verify_presentation_reproducible import compare_artifact
@@ -70,6 +73,25 @@ class PresentationVerifierTests(unittest.TestCase):
             self.assertTrue(any("aspect ratio" in error for error in errors))
             self.assertTrue(any("preserves only" in error for error in errors))
             self.assertTrue(any("required font family" in error for error in errors))
+
+    def test_canonical_pdf_identifier_comes_from_the_deck(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            deck = root / "deck.pptx"
+            Presentation().save(deck)
+            outputs = []
+            for export in ("11", "22"):
+                pdf = root / f"{export}.pdf"
+                with fitz.open() as document:
+                    document.new_page().insert_text((72, 72), "Same slide")
+                    document.xref_set_key(-1, "ID", f"[<{export * 16}><{export * 16}>]")
+                    document.save(pdf, no_new_id=True)
+                canonicalize(deck, pdf)
+                outputs.append(pdf)
+            self.assertEqual(outputs[0].read_bytes(), outputs[1].read_bytes())
+            expected = hashlib.sha256(deck.read_bytes()).digest()[:16]
+            written = [value.original_bytes for value in PdfReader(outputs[0]).trailer["/ID"]]
+            self.assertEqual(written, [expected, expected])
 
     def test_reproducibility_ignores_metadata_but_not_rendered_content(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
