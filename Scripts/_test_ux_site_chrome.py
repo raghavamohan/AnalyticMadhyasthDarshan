@@ -18,6 +18,7 @@ from _study_search import search_page
 from _build_studies_index import INDEX_TEMPLATE
 from _study_passages import reading_minutes
 import _build_glossary_page as glossary
+import _build_not_found_page as not_found
 import _build_studies_index as index
 
 
@@ -90,6 +91,8 @@ def main() -> int:
         test_submit_portal_does_not_wrap_nav_in_a_paragraph,
         test_glossary_page_lists_every_shared_term,
         test_changed_definition_makes_the_glossary_page_stale,
+        test_not_found_page_works_from_any_address,
+        test_renamed_study_keeps_its_former_address,
         test_reading_line_offers_the_five_minute_version,
         test_every_fold_on_the_phone_home_page_can_be_opened,
         test_slide_buttons_have_plain_names,
@@ -135,6 +138,37 @@ def test_changed_definition_makes_the_glossary_page_stale() -> None:
         assert glossary.verify_glossary_page()
     finally:
         glossary.load_glossary = actual
+
+
+def test_not_found_page_works_from_any_address() -> None:
+    assert not_found.verify_not_found_page() == []
+    page = BeautifulSoup(not_found.render_not_found_page(), "html.parser")
+    # It is sent for addresses at any depth, so nothing on it may be relative.
+    for node in page.select("[href], [src], [action]"):
+        address = node.get("href") or node.get("src") or node.get("action")
+        assert address.startswith(("/", "https://")), address
+        path = address.split("?")[0].split("#")[0]
+        assert address.startswith("https://") or (BASE / path.lstrip("/")).is_file(), address
+    # A gone release in the address must not follow the reader (see _release_assets.CLIENT).
+    assert all(link.has_attr("data-publication-live") for link in page.select("a"))
+    assert page.select_one('meta[name="robots"]')["content"] == "noindex"
+    listed = {link["href"].split("/")[2] for link in page.select("[data-names]")}
+    assert listed == {slug for _, slug in not_found.public_studies()}
+
+
+def test_renamed_study_keeps_its_former_address() -> None:
+    known = {slug for _, slug in not_found.public_studies()}
+    assert not set(not_found.former_addresses()) & known, "An address in use is not a former address"
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "Scripts").mkdir()
+        not_found.record_rename("First", "Second", root=root, dry_run=True)
+        assert not_found.former_addresses(root) == {}
+        not_found.record_rename("First", "Second", root=root)
+        not_found.record_rename("Second", "Third", root=root)
+        assert not_found.former_addresses(root) == {"First": "Third", "Second": "Third"}
+        not_found.record_rename("Third", "First", root=root)
+        assert not_found.former_addresses(root) == {"Second": "First", "Third": "First"}
 
 
 def test_reading_line_offers_the_five_minute_version() -> None:

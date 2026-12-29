@@ -16,7 +16,11 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
       response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       response.end(fs.readFileSync(file));
-    } catch { response.writeHead(404).end(); }
+    } catch {
+      // As the site Worker does for a browser at a missing address.
+      if ((request.headers.accept || '').includes('text/html')) response.writeHead(404, {'Content-Type':'text/html'}).end(fs.readFileSync(path.join(root,'404.html')));
+      else response.writeHead(404).end();
+    }
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -340,6 +344,30 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     assert.ok(await page.$('#theme-toggle .theme-icon-sun use[href$="#sun"]'), 'portal theme toggle missing sun icon');
     assert.ok(await page.$eval('#amd-portal-wait', node => !!node.content.querySelector('.amd-wait')), 'portal missing branded waiter');
     assert.ok(await page.$('#propose-download-draft use[href$="#download"]'), 'portal download action missing icon');
+    // A missing address gets a page that suggests what the reader may have wanted.
+    for (const [address, expected] of [
+      ['/Studies/The-Ontology-of-Coexistence', ['The Ontology of Coexistence']],
+      ['/Studies/What-Is-Existence/What-Is-Existence.html', ['The Ontology of Coexistence']],
+      ['/studies/nature-of-time/Nature-Of-Time.html)', ['Nature of Time']],
+      ['/Studies/Epistomology-Of-Coexistance.html', ['The Epistemology of Coexistence']],
+      ['/old/studies/', ['Browse all studies']],
+      ['/glossary.html', ['Glossary']],
+      ['/wp-login.php', []],
+    ]) {
+      await page.goto(base + address, {waitUntil:'networkidle0'});
+      assert.equal(await page.$eval('h1', node => node.textContent), 'There is no page at this address');
+      assert.deepEqual(await page.$$eval('.missing-suggestions li a', links => links.map(link => link.textContent)), expected, address);
+      assert.equal(await page.$eval('.missing-suggestions', node => node.getClientRects().length > 0), expected.length > 0, address);
+    }
+    for (const width of [320,390,1280]) {
+      await page.setViewport({width,height:844});
+      await page.goto(base + '/Studies/What-Is-Existence/', {waitUntil:'networkidle0'});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `The not-found page scrolls sideways at ${width}px`);
+    }
+    await page.type('#missing-query', 'coexistence');
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
+    assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, '/Studies/search.html?q=coexistence');
+    await page.waitForFunction(() => document.querySelectorAll('.search-results a').length > 0);
     // Home page: reading times, title search in either spelling, and the place left last.
     // Wide, because a phone's toolbar shrinks on scrolling and reopens two lines higher.
     const narrow = page.viewport();

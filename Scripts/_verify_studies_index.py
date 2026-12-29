@@ -23,6 +23,7 @@ from _build_sitemap import verify_sitemap_sync  # noqa: E402
 from _study_search import verify_search  # noqa: E402
 from _build_reader_offline import verify_offline  # noqa: E402
 from _build_glossary_page import verify_glossary_page  # noqa: E402
+from _build_not_found_page import verify_not_found_page  # noqa: E402
 from _publication_inventory import verify_publication_inventory  # noqa: E402
 from _study_catalog import (  # noqa: E402
     verify_all_catalog_sync,
@@ -59,6 +60,7 @@ def collect_index_errors(*, shell: bool = True, catalog: bool = True) -> list[st
         errors.extend(verify_search())
         errors.extend(verify_offline())
         errors.extend(verify_glossary_page())
+        errors.extend(verify_not_found_page())
     return errors
 
 
