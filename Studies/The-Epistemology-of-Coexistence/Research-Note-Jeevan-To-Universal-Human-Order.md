@@ -2,7 +2,7 @@
 
 **Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
 
-**Edited on:** December 25, 2026, 8:52 PM IST
+**Edited on:** December 29, 2026, 5:24 AM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md).
 
@@ -302,6 +302,6 @@ Universality has two derived levels. Constitutional universals follow from the c
 - [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md) — knowledge, knower, error, evidence, and comparison.
 - [*Axiology: Value Theory*](../Axiology-Value-Theory/Axiology-Value-Theory.md) — the four harmonies, relationship-values, justice, evaluation, and public-evidence problems.
 - [*Family Relationships and Values*](../Family-Relationships-And-Values/Family-Relationships-And-Values.md) — family, need, prosperity, work, education-*sanskar*, and the limits of the family account.
-- [*Human Behaviour and Social Organisation*](../Human-Behavior-And-Society/Human-Behavior-And-Society.md) — humane conduct, production, and family-based social organisation.
+- [*Human Behavior and Society*](../Human-Behavior-And-Society/Human-Behavior-And-Society.md) — humane conduct, production, and family-based social organisation.
 - [*How Undivided Society Is Established*](../How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.md) — family as the first field of evidence, five social dimensions, transition, and evidence at each scale.
 - [*The Ontology of Coexistence*](../The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.md) — constitutional completeness, the human joint form, coexistence, and the four human goals.

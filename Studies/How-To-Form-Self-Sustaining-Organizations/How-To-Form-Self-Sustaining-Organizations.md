@@ -1,9 +1,9 @@
-# How to form Self-Sustaining Organizations ?
+# How to Form Self-Sustaining Organizations
 ## Based on Madhyasth Darshan — so that organisations sustain and members are not instrumentalised
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 17, 2026, 7:26 AM IST
+**Edited on:** December 29, 2026, 5:24 AM IST
 **Status:** Released
 **The question:** must organisations be built on fear or accumulation, or is there a basis on which they sustain *and* their members are not used as instruments?
 
