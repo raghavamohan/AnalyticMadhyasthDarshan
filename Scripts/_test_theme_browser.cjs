@@ -116,7 +116,7 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       assert.ok(entrance.top >= 0 && entrance.bottom <= entrance.height, `First reading below initial screen at ${width}px`);
       if (width <= 820) assert.ok(entrance.top >= entrance.navBottom, `First reading obscured by mobile navigation at ${width}px`);
       if (width <= 600) {
-        const labels = await page.$$eval('.page-nav-tools .nav-link-label', nodes => nodes.map(node => ({text:node.textContent.trim(),visible:getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().width > 0})));
+        const labels = await page.$$eval('.page-nav-tools .nav-link-label', nodes => nodes.filter(node => !node.closest('.nav-tool--wide')).map(node => ({text:node.textContent.trim(),visible:getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().width > 0})));
         assert.deepEqual(labels, [{text:'Search',visible:true},{text:'My Notes',visible:true}], `Mobile tools need understandable labels at ${width}px`);
       }
       if ([320,390,1280].includes(width)) {
@@ -129,12 +129,14 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
         const primary = nodes.find(node => node.role === 'link' && node.name === 'Begin with the human question');
         assert.match(primary.description || '', /Recommended first reading: Why Humans Are Not Just Material/);
       }
+      const glossaryLinks = await page.$$eval('a[href="glossary.html"]', nodes => nodes.filter(node => node.getClientRects().length).length);
+      assert.equal(glossaryLinks, width > 900 ? 3 : 2, `Glossary links at ${width}px`);
       if (width <= 820) {
         const mobileNav = await page.evaluate(() => {
           const round = value => Math.round(value);
           const nav = document.querySelector('.page-nav').getBoundingClientRect();
           const toc = [...document.querySelectorAll('.toc a')].map(node => node.getBoundingClientRect());
-          const tools = [...document.querySelectorAll('.page-nav-tools a, .page-nav-tools .theme-toggle')].map(node => node.getBoundingClientRect());
+          const tools = [...document.querySelectorAll('.page-nav-tools a, .page-nav-tools .theme-toggle')].map(node => node.getBoundingClientRect()).filter(box => box.width);
           const allTops = [...new Set([...toc, ...tools].map(box => round(box.top)))].sort((a, b) => a - b);
           const toolTop = Math.min(...tools.map(box => round(box.top)));
           const lastTocOnToolRow = toc.filter(box => Math.abs(round(box.top) - toolTop) <= 2).sort((a, b) => a.right - b.right).at(-1);
@@ -326,6 +328,22 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     await page.waitForFunction(() => scrollY > 0);
     assert.ok(Math.abs(await page.evaluate(() => scrollY) - left) <= 2, 'Continue reading opens the place that was left');
     assert.equal(await page.$eval('#reader-resume', node => node.hidden), true, 'It does not ask a second time');
+    // Glossary: a word is found in Hindi or English, either spelling, and opens the passages that use it.
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.page-nav-tools a[href="glossary.html"]')]);
+    const firstTerm = async query => {
+      await page.$eval('#glossary-filter', (node, value) => { node.value = value; node.dispatchEvent(new Event('input')); }, query);
+      return page.$eval('.glossary-terms', node => node.querySelector('dfn')?.textContent || '');
+    };
+    for (const [query, term] of [['resolution','samadhan'],['Samādhān','samadhan'],['realization','anubhav'],['right use','sadupayog'],['zzz','']]) {
+      assert.equal(await firstTerm(query), term, query);
+    }
+    assert.equal(await page.$eval('#glossary-none', node => node.hidden), false);
+    await firstTerm('samadhan');
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.glossary-find a')]);
+    await page.waitForFunction(() => /^\d+ matching passages/.test(document.querySelector('.search-status-text').textContent));
+    await page.goto(base + '/Studies/glossary.html#samadhan', {waitUntil:'networkidle0'});
+    assert.ok(await page.evaluate(() => document.querySelector(':target dt').getBoundingClientRect().top >= document.querySelector('.glossary-tools').getBoundingClientRect().bottom), 'The filter does not cover the term');
     // Companion notes: looking at the list keeps the reader's place; reading to the end finishes the study.
     const noted = '/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html';
     const savedHeading = () => page.evaluate(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading, noted);

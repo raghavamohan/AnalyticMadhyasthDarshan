@@ -25,7 +25,7 @@ STUDIES_OUTPUTS = {
     "README.md", "index.html", "catalog-topical.json", "catalog-formal.json",
     "catalog-applied.json", "catalog-all.json", "feed.json", "atom.xml", "studies.txt",
     "companion-artifacts.json", "proposal-registry.json", "search.html",
-    "notebook.html", "offline-manifest.json",
+    "notebook.html", "glossary.html", "offline-manifest.json",
 }
 
 

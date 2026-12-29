@@ -28,6 +28,7 @@ Scripts/_reference_cache/
 *.html
 !Studies/search.html
 !Studies/notebook.html
+!Studies/glossary.html
 !Scripts/_test_study_notes_browser.html
 !References/**/*.html
 !Studies/index.html
