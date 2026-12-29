@@ -278,11 +278,56 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       assert.equal(new URL(page.url()).hash, '#browse-studies');
       assert.ok(await page.$eval('#browse-studies', node => node.getBoundingClientRect().top >= document.querySelector('.page-nav').getBoundingClientRect().bottom - 1), 'Browse heading clears sticky navigation');
       await page.type('#q', 'Nature of Time');
-      await page.waitForFunction(() => document.querySelector('#count').textContent === '1 studies shown');
+      await page.waitForFunction(() => document.querySelector('#count').textContent === '1 study found');
       assert.match(await page.$eval('#study-Nature-Of-Time .card-title', node => node.textContent), /Nature of Time/);
       await page.focus('#study-Nature-Of-Time .card-title a');
       await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
       assert.match(new URL(page.url()).pathname, /\/Nature-Of-Time\/Nature-Of-Time\.html$/);
+    }
+    // A phone folds the long parts of the home page; wider screens show all of them.
+    {
+      const shown = selector => page.$$eval(selector, nodes => nodes.filter(node => node.getClientRects().length).length);
+      await page.setViewport({width:1280,height:900});
+      await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+      const cards = await shown('#grid-topical .card');
+      assert.ok(cards > 7, 'A wide screen lists every study');
+      assert.equal(await shown('.fold-toggle'), 0, 'A wide screen has no fold buttons');
+      const parts = await page.$$eval('.fold-rest', nodes => nodes.length);
+      assert.equal(await page.$$eval('.fold-rest', nodes => nodes.filter(node => getComputedStyle(node).display !== 'none').length), parts);
+      await page.setViewport({width:390,height:844});
+      await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 8500, 'The phone home page stays under about ten screens');
+      assert.equal(await shown('.fold-rest'), 0);
+      for (const button of await page.$$('.fold-toggle[aria-expanded]')) {
+        const state = () => button.evaluate(node => ({open:node.getAttribute('aria-expanded'), tall:node.getBoundingClientRect().height,
+          parts:node.getAttribute('aria-controls').split(' ').map(id => getComputedStyle(document.getElementById(id)).display !== 'none')}));
+        const closed = await state();
+        assert.ok(closed.open === 'false' && closed.tall >= 44 && closed.parts.every(part => !part), JSON.stringify(closed));
+        await button.focus();
+        await page.keyboard.press('Enter');
+        const opened = await state();
+        assert.ok(opened.open === 'true' && opened.parts.every(Boolean), JSON.stringify(opened));
+        await page.keyboard.press('Enter');
+        assert.deepEqual(await state(), closed);
+      }
+      assert.equal(await shown('#grid-topical .card'), 5);
+      const more = '#topical-studies .fold-toggle';
+      assert.equal(await page.$eval(more, node => node.textContent), `Show ${cards - 5} more studies`);
+      await page.type('#q', 'coexistence');
+      await page.waitForFunction(() => /found$/.test(document.querySelector('#count').textContent) && document.querySelector('#topical-studies').matches('.is-whole'));
+      assert.equal(await shown(more), 0, 'A search lists every result');
+      await page.click('#search-clear');
+      await page.focus(more);
+      await page.keyboard.press('Enter');
+      assert.equal(await shown('#grid-topical .card'), cards);
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('#grid-topical .card')].indexOf(document.activeElement.closest('.card'))), 5, 'The first added study takes the focus');
+      const last = await page.$$eval('#grid-topical .card', nodes => nodes.at(-1).id);
+      await page.reload({waitUntil:'networkidle0'});
+      assert.equal(await shown('#grid-topical .card'), cards, 'What was opened stays open in this tab');
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto(`${base}/Studies/?fresh=1#${last}`, {waitUntil:'networkidle0'});
+      assert.equal(await shown(`#${last}`), 1, 'A link to a folded study opens the list');
+      await page.evaluate(() => sessionStorage.clear());
     }
     for (const name of ['search','notebook','submit']) {
       await page.goto(`${base}/Studies/${name}.html`, {waitUntil:'networkidle0'});
