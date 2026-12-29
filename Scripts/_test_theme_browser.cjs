@@ -293,6 +293,41 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     assert.ok(await page.$('#theme-toggle .theme-icon-sun use[href$="#sun"]'), 'portal theme toggle missing sun icon');
     assert.ok(await page.$eval('#amd-portal-wait', node => !!node.content.querySelector('.amd-wait')), 'portal missing branded waiter');
     assert.ok(await page.$('#propose-download-draft use[href$="#download"]'), 'portal download action missing icon');
+    // Home page: reading times, title search in either spelling, and the place left last.
+    // Wide, because a phone's toolbar shrinks on scrolling and reopens two lines higher.
+    const narrow = page.viewport();
+    await page.setViewport({width:1280,height:900});
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(base + '/Studies/?q=behaviour', {waitUntil:'networkidle0'});
+    assert.deepEqual(await page.$$eval('.card-title', nodes => nodes.map(node => node.textContent)), ['Human Behavior and Society']);
+    assert.match(await page.$eval('.card-reading', node => node.textContent), /^~\d+ min read$/);
+    assert.equal(await page.$eval('#hero-resume', node => node.hidden), true, 'A first visit has nothing to continue');
+    const time = '/Studies/Nature-Of-Time/Nature-Of-Time.html';
+    await page.goto(base + time, {waitUntil:'networkidle0'});
+    const homeMinutes = await page.evaluate(async () => {
+      const home = new DOMParser().parseFromString(await (await fetch('/Studies/index.html')).text(), 'text/html');
+      return JSON.parse(home.getElementById('study-reads').textContent)['Nature-Of-Time'].minutes;
+    });
+    assert.ok((await page.$eval('.reader-byline', node => node.textContent)).includes(`~${homeMinutes} min read`), 'Both pages give one reading time');
+    await page.evaluate(() => scrollTo({top:document.documentElement.scrollHeight * .5,behavior:'instant'}));
+    await page.waitForFunction(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.at, {}, time);
+    const left = await page.evaluate(() => scrollY);
+    await page.evaluate(() => {
+      const place = (label, at) => JSON.stringify({version:1,position:{anchor:'x',heading:'',quote:'',label,fraction:0,at},bookmarks:[]});
+      const key = slug => `amd-reader-v1:/Studies/${slug}/${slug}.html`;
+      localStorage.setItem(key('Aesthetics'), place('2. Beauty', 1));
+      localStorage.setItem(key('Axiology-Value-Theory'), place('References', Date.now() + 9e6));
+      localStorage.setItem(key('No-Such-Study'), place('1. Gone', Date.now() + 9e6));
+      localStorage.setItem(key('The-Ontology-of-Coexistence'), '{damaged');
+    });
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    assert.match(await page.$eval('#hero-resume', node => node.textContent), /^Continue reading: Nature of Time, at “.+”$/);
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('#hero-resume a')]);
+    await page.waitForFunction(() => scrollY > 0);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - left) <= 2, 'Continue reading opens the place that was left');
+    assert.equal(await page.$eval('#reader-resume', node => node.hidden), true, 'It does not ask a second time');
+    await page.evaluate(() => localStorage.clear());
+    await page.setViewport(narrow);
     await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
     await page.focus('#search-passage-hint a');
     await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);

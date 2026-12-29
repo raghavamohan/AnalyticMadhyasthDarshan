@@ -33,6 +33,9 @@ assert.equal(restored.bookmarks.length, 1);
 // Untrusted names remain strings; DOM rendering uses textContent.
 assert.equal(restored.bookmarks[0].name, hostileName);
 assert.deepEqual(restored.position, place);
+// The studies page offers the latest saved place, so its time must survive a reload.
+assert.equal(state({ version: 1, position: { ...place, at: 1798500000000 }, bookmarks: [] }).position.at, 1798500000000);
+for (const at of ['soon', -1, NaN, null]) assert.ok(!('at' in state({ version: 1, position: { ...place, at }, bookmarks: [] }).position));
 assert.equal(state({ version: 1, bookmarks: Array.from({ length: 120 }, (_, i) => ({ id: 'id-' + i, name: 'n'.repeat(100), place })) }).bookmarks.length, 100);
 
 const exact = { id: place.anchor, heading: place.heading, text: place.quote };

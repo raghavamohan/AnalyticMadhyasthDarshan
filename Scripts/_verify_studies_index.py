@@ -15,6 +15,7 @@ from _build_studies_index import (  # noqa: E402
     verify_index_shell_sync,
     verify_presentation_links_sync,
     verify_start_here_sync,
+    verify_study_reads_sync,
 )
 from _theme_icons import verify_study_visuals_sync  # noqa: E402
 from _build_discussion_pages import verify_discussion_pages  # noqa: E402
@@ -49,6 +50,7 @@ def collect_index_errors(*, shell: bool = True, catalog: bool = True) -> list[st
         errors.extend(verify_catalog_bootstrap_sync())
         errors.extend(verify_presentation_links_sync())
         errors.extend(verify_start_here_sync())
+        errors.extend(verify_study_reads_sync())
         errors.extend(verify_study_visuals_sync())
         errors.extend(verify_discussion_pages())
         errors.extend(verify_sitemap_sync())

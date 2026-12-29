@@ -32,6 +32,20 @@ def search_text(node) -> str:
     return clean_text(node.get_text())
 
 
+def reading_minutes(html: str) -> int:
+    """The study page's own "min read" figure: readingMinutes() in reader.js."""
+    main = BeautifulSoup(html, "html.parser").find("main", id="main")
+    words = 0
+    for node in main.select("[data-reader-passage]") if main else []:
+        if re.fullmatch(r"h[1-6]|table|pre", node.name):
+            continue
+        text = clean_text(node.get("data-reader-source") or node.get_text())
+        if not text and (image := node.find("img")):
+            text = clean_text(image.get("alt", ""))
+        words += len(text.split())
+    return max(1, int(words / 220 + 0.5)) if words else 0
+
+
 def annotate_passages(fragment: str) -> str:
     soup = BeautifulSoup(fragment, "html.parser")
     used = {node["id"] for node in soup.select("[id]")}

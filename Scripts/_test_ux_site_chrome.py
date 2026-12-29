@@ -14,6 +14,8 @@ from _site_chrome import THEME_BOOTSTRAP_SCRIPT, site_home_and_tools
 from _build_discussion_pages import DISCUSS_CSS
 from _study_search import search_page
 from _build_studies_index import INDEX_TEMPLATE
+from _study_passages import reading_minutes
+import _build_studies_index as index
 
 
 def test_shared_pages_bootstrap_and_toggle_theme() -> None:
@@ -83,6 +85,8 @@ def main() -> int:
         test_catalog_bridges_passage_search_and_related_chips,
         test_reader_toolbar_exposes_progress_offline_and_glossary_sheet,
         test_submit_portal_does_not_wrap_nav_in_a_paragraph,
+        test_reading_time_counts_what_the_study_page_counts,
+        test_changed_reading_time_or_title_makes_the_index_stale,
     ]
     failed = 0
     for test in tests:
@@ -97,6 +101,29 @@ def main() -> int:
         return 1
     print(f"\nAll {len(tests)} test(s) passed.")
     return 0
+
+
+def test_reading_time_counts_what_the_study_page_counts() -> None:
+    words = " ".join(["word"] * 330)
+    body = (
+        f'<p data-reader-passage id="a">{words}</p><h2 data-reader-passage id="b">{words}</h2>'
+        f'<table data-reader-passage id="c"><tr><td>{words}</td></tr></table>'
+        f'<p data-reader-passage id="d"><img alt="{words}"/></p><p>{words}</p>'
+    )
+    assert reading_minutes(f'<main id="main">{body}</main>') == 3
+    assert reading_minutes('<main id="main"><p data-reader-passage id="a">Brief.</p></main>') == 1
+    assert reading_minutes("<p>No study here</p>") == 0
+
+
+def test_changed_reading_time_or_title_makes_the_index_stale() -> None:
+    assert index.verify_study_reads_sync() == []
+    actual = index.study_reads
+    try:
+        for change in ({"minutes": 1}, {"title": "Another title"}):
+            index.study_reads = lambda rows: (reads := actual(rows)) | {"Nature-Of-Time": reads["Nature-Of-Time"] | change}
+            assert index.verify_study_reads_sync(), change
+    finally:
+        index.study_reads = actual
 
 
 if __name__ == "__main__":
