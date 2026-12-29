@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 7:23 AM IST
+**Edited on:** December 29, 2026, 7:30 AM IST
 
 This is the short version of [Why Humans Are Not Just Material](Why-Humans-Are-Not-Just-Material.html), condensed from the edition of November 13, 2026. The full study gives the sources, the evidence, and the replies to each objection. The section numbers below open it at the matching place.
 
@@ -26,7 +26,7 @@ Two of the three reject a body-only account, yet they do not agree with each oth
 
 It begins with familiar experience. A meal answers hunger, but it does not mend a broken relationship. We look for happiness that lasts, and having more does not settle how to live. We can notice our own body in pain or growing old, and ask what this means for us. We also want justice, and not merely what pleases us ([§1.2](Why-Humans-Are-Not-Just-Material.html#12-the-argument-from-experience)).
 
-Madhyasth Darshan reads these as expressions of *jeevan*. Eating and sleeping serve the body; values and evaluation serve the self. Pleasure, health, and provision keep their place under the guidance of justice, *dharma*, and truth. *Dharma* here means understanding how to live so that the wish for happiness can be fulfilled. Fulfilment then lies in how we live in relationships, rather than in how much we consume.
+Madhyasth Darshan reads these as expressions of *jeevan*. Eating and sleeping serve the body; values and evaluation serve the self. Pleasure, health, and provision keep their place under the guidance of justice, *dharma*, and truth. *Dharma* here means to understand the overall orderliness and how to live in accordance with it, so that the wish for happiness can be fulfilled. Fulfilment then lies in how we live in relationships, rather than in how much we consume.
 
 Animals, too, are body and *jeevan* together in this account. What sets humans apart is a body through which *jeevan* can imagine freely, choose how to act, and come to understand existence. The same openness allows a mistake: taking oneself to be the body. **Awakening** corrects it, and shows in relationships, work, and the care of nature ([§1.3.6](Why-Humans-Are-Not-Just-Material.html#136-why-the-human-joint-form-constitutes-a-distinct-order)).
 
