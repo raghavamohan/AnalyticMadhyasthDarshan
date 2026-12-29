@@ -26,7 +26,9 @@
         || raw.anchor.length > 400 || !Number.isFinite(raw.fraction)) return null;
     return { anchor: raw.anchor, heading: bounded(raw.heading,400), quote: bounded(raw.quote,160),
       label: bounded(raw.label,200), fraction: Math.max(0,Math.min(1,raw.fraction)),
-      ...(typeof raw.subheading === 'string' && raw.subheading ? { subheading: bounded(raw.subheading,400) } : {}) };
+      ...(typeof raw.subheading === 'string' && raw.subheading ? { subheading: bounded(raw.subheading,400) } : {}),
+      // When the place was saved, so the studies page can offer the latest one.
+      ...(Number.isFinite(raw.at) && raw.at > 0 ? { at: raw.at } : {}) };
   }
   function state(raw) {
     if (!raw || raw.version !== 1 || !Array.isArray(raw.bookmarks)) throw new Error('Unrecognized reading data');
@@ -342,7 +344,7 @@
     if (!$('reader-resume').hidden) { $('reader-resume').hidden = true; scheduleMeasure(); }
   }
   function persistPosition() {
-    if (tracking) { const place = capture(); if (place) updateState(data => { data.position = place; }); }
+    if (tracking) { const place = capture(); if (place) updateState(data => { data.position = { ...place, at: Date.now() }; }); }
   }
   function go(place, options = {}) {
     const { focus = true, history: useHistory = true, announce = true, preserveBookmarkTarget = false } = options;
@@ -815,7 +817,9 @@
   if (wide.matches && prefs.sidebar) openPanel(false);
   let savedPosition = model.position;
   tracking = !savedPosition || Boolean(location.hash);
-  if (savedPosition && !location.hash) {
+  // "Continue reading" on the studies page has already asked, so go straight there.
+  const resume = Boolean(savedPosition) && !location.hash && origin.has('resume');
+  if (savedPosition && !location.hash && !resume) {
     $('reader-resume-label').textContent = savedPosition.label || 'Your saved passage';
     $('reader-resume').hidden = false;
   }
@@ -826,5 +830,9 @@
   for (const button of main.querySelectorAll('.reader-enlarge')) icon(button,'expand');
   window.AMDStudyTools?.({ main,passages,headings,tools,wide,capture,go,scheduleMeasure,
     currentPlace,onPlaceChange:listener => placeListeners.add(listener),closePanel,openPanel,selectTab,message,cleanText });
-  requestAnimationFrame(() => { measure(); if (location.hash) followHash(); });
+  requestAnimationFrame(() => {
+    measure();
+    if (location.hash) followHash();
+    else if (resume) { startTracking(); go(savedPosition,{ history: false }); }
+  });
 })();
