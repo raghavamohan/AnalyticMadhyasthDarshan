@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 9:14 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 **Status:** Draft
 
 **The question:** How should humans behave and organise themselves? Can science alone, or religion alone, define correct ethical behaviour and the right form of society?
@@ -57,7 +57,7 @@ Wealth and production are not rejected in this chain; they are subordinated to:
 
 - use (`upyog`)
 - right-use (`sadupyog`)
-- purposeful-use (`prayojansheelta`)
+- purposeful use (`prayojansheelta`)
 - humane conduct
 - undivided society
 
@@ -209,14 +209,14 @@ MVD defines human groupings:
 
 The intended progression runs from person through family and community to undivided society and universal orderliness. The decisive point is that the family or community must not remain sectarian, defensive, or identity-bound; it must move toward **undivided society**.
 
-### 1.4.3 Family-based self-organising orderliness
+### 1.4.3 The family-based self-governing system
 
 MVD defines higher-humane social order:
 
 > **"A higher-humanely societal orderliness is exemplified by undivided society, family-based self-organising orderliness, as evidence of humane tradition."**  
 > - MVD, Ch. 4
 
-This suggests that the family is not treated merely as a private emotional unit. It is the first school of:
+"Self-organising orderliness" is the published English for *swarajya vyavastha*; this study says "self-governing system". This suggests that the family is not treated merely as a private emotional unit. It is the first school of:
 
 - production
 - relationship
@@ -477,8 +477,8 @@ Religion often provides values, community, restraint, and discipline, but it can
 | Root problem | Delusion: not understanding existence, *jeevan*, and humane conduct | Ignorance, maladaptation, bad incentives, poor systems | Sin, ego, ignorance, disobedience, attachment | Ignorance of non-duality (*avidya*) |
 | Ethical basis | Coexistence, justice, dharma/orderliness, truth, relationship-values | Evidence of consequences; wellbeing metrics; evolutionary/social models | Scripture, divine command, tradition, virtue, ritual discipline | Realisation of non-duality; detachment; seeing unity |
 | Proper behaviour | Fulfil values in relationships; live with justice, resolution, right-use, compassion | Behave in ways that improve measurable outcomes | Follow duties, commandments, ideals, vows, rituals | Often expressed as compassion, detachment, non-harm, equanimity |
-| Proper society | Family-based self-organising orderliness -> undivided society -> universal orderliness | Efficient, adaptive, evidence-based institutions | Religious community or moral order under sacred law | Often less explicit; worldly order may be secondary to liberation |
-| Economy | Production for need; wealth for right-use and purposeful-use | Production, efficiency, growth, distribution models | Charity, restraint, duty, sometimes renunciation | May incline toward renunciation or non-attachment rather than production/right-use |
+| Proper society | Family-based self-governing system -> undivided society -> universal orderliness | Efficient, adaptive, evidence-based institutions | Religious community or moral order under sacred law | Often less explicit; worldly order may be secondary to liberation |
+| Economy | Production for need; wealth for right-use and purposeful use | Production, efficiency, growth, distribution models | Charity, restraint, duty, sometimes renunciation | May incline toward renunciation or non-attachment rather than production/right-use |
 | Nature | Complementary order; right-use of natural abundance | Resource/ecosystem studied empirically | Creation/sacred nature/stewardship, depending on tradition | World may be treated as *mithya*/appearance |
 | Failure mode | Can become metaphysical assertion without public verification | Can become technocratic, reductionist, value-blind | Can become dogmatic, sectarian, fear/guilt-based | Can become too abstract or inward to define concrete family/social/economic conduct |
 

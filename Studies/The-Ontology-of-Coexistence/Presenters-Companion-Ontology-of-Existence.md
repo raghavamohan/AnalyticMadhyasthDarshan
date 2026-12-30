@@ -953,7 +953,7 @@ Effort settled in realisation is T2. Understanding proven in conduct is T3.
 
 Four goals at four levels: resolution in every person; prosperity in every family; fearlessness — trust — in society; coexistence with all of nature.
 
-Five social systems carry that continuity: education and formative culture; justice and preservation; health and restraint; production and work; exchange and storage. These differ from the four dimensions of a person's living — realisation, thought, behaviour and work.
+Five social systems carry that continuity: education and formative culture; justice and preservation; health and restraint; production; and the exchange-reserve. These differ from the four dimensions of a person's living — realisation, thought, behaviour and work.
 
 And here is where the other half of the composition slide returns. Families and societies are not a further compositional tier — you cannot get a humane society by stacking bodies the way you stack molecules. They are relational achievements: they persist humanely while relationships are recognised, values fulfilled, evaluation completed, and mutual satisfaction achieved. Fear, force, or extraction can hold a group together for a while; on this account they do not make it an orderly society.
 

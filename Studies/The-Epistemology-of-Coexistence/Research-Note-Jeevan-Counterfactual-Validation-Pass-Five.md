@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:11 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Five of the activity-to-sphere analysis.
 
@@ -16,7 +16,7 @@ Throughout this analysis, **voice** has a precise operational meaning: the effec
 
 ## 1. What Pass Five can validate
 
-Pass Four started from the anonymous activity matrix and recovered five objects that must remain continuous in embodied social life: understood orientation, claims between persons, bodily capability, transformed material means, and access to provision across persons and time. Those objects were restored as education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. The selected bundle covered all 185 channel memberships of the 122 activity records at the chosen grain.
+Pass Four started from the anonymous activity matrix and recovered five objects that must remain continuous in embodied social life: understood orientation, claims between persons, bodily capability, transformed material means, and access to provision across persons and time. Those objects were restored as education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. The selected bundle covered all 185 channel memberships of the 122 activity records at the chosen grain.
 
 That result left three distinct claims open. The first concerned **equivalence**: a materially different family or organisational form might preserve the same activity lifecycle. The second concerned **robustness**: scarcity, concentrated power, delay, or dependency might reveal a condition not captured by the five functions and their cross-cutting safeguards. The third concerned **evidence**: a system might look orderly, prosperous, consensual, or productive while obstructing the activity criterion it purports to maintain.
 
@@ -166,7 +166,7 @@ No single indicator establishes correct functioning. Evidence must match the con
 | Education-*sanskar* | A person can state, test, apply, and revise understanding; learning appears in conduct and survives teacher turnover | Attendance, certificate, recitation, teacher reputation | Each person has access to language, inquiry, feedback, safe dissent, and demonstrated competence |
 | Justice-security | Recognition, informed consent or refusal, reciprocal fulfilment, harm repair, and non-retaliatory appeal | Obedience, majority support, low complaints, reported harmony | Each person has voice, boundaries, reasons, protection, appeal, and effective remedy |
 | Health-restraint | Bodily report, condition, exposure, accommodation, intervention, and delayed outcome | Productivity, appearance, attendance, absence of diagnosis | Each person has sufficient means, informed participation, care, accommodation, refusal of unsafe exposure, and appeal |
-| Production-work | Need, inputs, skill, labour conditions, use, maintenance, waste, and ecological effect | Output, profit, saleability, efficiency, worker compliance | Each person has useful skill, safe contribution, user feedback, stop rights, and a route to redesign, repair, restoration, or cessation |
+| Production | Need, inputs, skill, labour conditions, use, maintenance, waste, and ecological effect | Output, profit, saleability, efficiency, worker compliance | Each person has useful skill, safe contribution, user feedback, stop rights, and a route to redesign, repair, restoration, or cessation |
 | Exchange-reserve | Need, stock, terms, access, exclusion, reserve, future reliability, and displaced effect | Transaction volume, price, aggregate surplus, delivery speed | Each person has dependable access, need-voice, transparent terms, review, and remedy against exclusion or exploitation |
 
 The evaluator set changes by function but cannot be reduced to the institution's own report. Relevant combinations include the first person, counterpart, affected third party, embodied or material evidence, skilled peer, independent reviewer, and a proxy for remote or future consequence. Convergence among these standpoints is stronger than any isolated measure. Disagreement triggers inquiry and correction rather than automatic averaging.

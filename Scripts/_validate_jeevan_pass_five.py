@@ -32,7 +32,7 @@ FUNCTIONS = {
     "U01": "education-sanskar",
     "U02": "justice-security",
     "U03": "health-restraint",
-    "U04": "production-work",
+    "U04": "production",
     "U05": "exchange-reserve",
 }
 
@@ -411,7 +411,7 @@ EVIDENCE_PROTOCOL = (
     },
     {
         "function_code": "U04",
-        "function": "production-work",
+        "function": "production",
         "continuity_object": "transformed-material-means",
         "minimum_observables": "assessed-need;inputs;skill;labour-condition;use;maintenance;waste;ecological-effect",
         "required_standpoints": "worker;user;material-custodian;safety-witness;ecological-observer",

@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 9:02 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 **Status:** Released
 **The question:** What is knowledge, who is the knower, and what is it that one can know? How are these concepts grounded in experience, and how does the Co-existentialism of Shri A. Nagraj compare with Advaita Vedanta, modern Western philosophy, and the natural sciences?
 
@@ -174,7 +174,7 @@ Humane conduct (*manaviyata purna acharan*) is structured into three concrete pi
 2. **Character (*Charitra*)**: Righteous wealth acquired through productive labor (*swadhana*), fidelity in marital relationships (*swadari / swapurusha*), and compassionate behavior and work (*dayapurna karya-vyavahar*).
 3. **Ethics (*Neeti*)**: The protection and right use of body, mind, and material resources across personal ethics (*dharma neeti*), economic ethics (*artha neeti*), and social/political governance (*rajya neeti*).
 
-This understanding is lived across the four dimensions of human existence: realization (*anubhav*), thought (*vichar*), behavior (*vyavahar*), and productive work (*karya*). These dimensions express themselves in five universal societal systems (*sarvabhaum vyavastha*): Education and Culture (*Shiksha-Sanskar*), Health and Restraint (*Swasthya-Samyama*), Production and Work (*Utpadan-Karya*), Exchange and Storage (*Vinimaya-Kosh*), and Justice and Protection (*Nyaya-Suraksha*). Epistemology thus directly culminates in universal human orderliness.
+This understanding is lived across the four dimensions of human existence: realization (*anubhav*), thought (*vichar*), behavior (*vyavahar*), and productive work (*karya*). These dimensions express themselves in five universal societal systems (*sarvabhaum vyavastha*): Education and Culture (*Shiksha-Sanskar*), Health and Restraint (*Swasthya-Samyama*), Production (*Utpadan-Karya*), Exchange-Reserve (*Vinimaya-Kosh*), and Justice and Protection (*Nyaya-Suraksha*). Epistemology thus directly culminates in universal human orderliness.
 
 The four dimensions describe a person's living: what is realised, thought, expressed in relationships, and done in production. The five systems organise the shared conditions of that living. Feeding a child involves knowledge and thought, care in behaviour, and work with food; it also depends on education, health, production, exchange, and justice. The same action can involve several systems because the systems coordinate distinct responsibilities within a common life.
 
