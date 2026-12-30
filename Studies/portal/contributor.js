@@ -134,6 +134,7 @@ const contributor = (() => {
   const states = {submit:{}, propose:{}};
   let account = '', storePromise, queue = Promise.resolve(), timer;
   let epoch = 0;
+  let loadedAccount = ''; // The account whose drafts both forms now hold.
   const store = () => storePromise || (storePromise = AMDContributorDrafts.open().catch(error => { storePromise = null; throw error; }));
   const serial = action => { const next = queue.then(action); queue = next.catch(() => {}); return next; };
   const status = (kind, message) => { el(kind + '-draft-status').textContent = message; };
@@ -451,6 +452,8 @@ const contributor = (() => {
       return true;
     },
     setProposal(value) { if (states.submit.proposal !== String(value)) { states.submit.proposal = String(value); schedule('submit'); } },
+    // True once the drafts of the signed-in account are in both forms, or could not be read.
+    get ready() { return Boolean(account) && loadedAccount === account && account === currentUser?.login?.toLowerCase(); },
     get fileName() { return states.submit.fileName; },
     set fileName(value) { states.submit.fileName = value; },
     get sourceSha() { return states.submit.source?.sha; },
@@ -458,14 +461,22 @@ const contributor = (() => {
     checkpoint: () => serial(() => save('submit', true)),
     flush: () => serial(async () => { await save('submit'); await save('propose'); syncUrl(); }),
     async auth(user, options = {}) {
-      const next = (user?.login || '').toLowerCase(); if (next === account) return;
+      const next = (user?.login || '').toLowerCase();
       await serial(async () => {
+        if (next === account) return;
         if (account && !options.discardUnsaved) { await save('submit'); await save('propose'); }
-        account = next; epoch++;
-        for (const kind of ['submit','propose']) { states[kind] = {}; apply(kind); }
+        account = next; loadedAccount = ''; epoch++;
+        // This empties both forms, so updateFormLock keeps them locked until the drafts are in.
+        for (const kind of ['submit','propose']) {
+          states[kind] = {}; apply(kind);
+          status(kind, account ? 'Loading your browser drafts…' : 'Your browser drafts load once you are signed in.');
+        }
+        updateFormLock();
         el('browser-drafts').hidden = !account;
         if (account) {
-          await restore('submit'); await restore('propose'); await listDrafts();
+          await Promise.all([restore('submit'), restore('propose')]);
+          loadedAccount = account; updateFormLock();
+          await listDrafts();
           try { el('recover-legacy-draft').hidden = !localStorage.getItem('amd-submit-draft') && !localStorage.getItem('amd-propose-draft'); } catch (_) {}
         }
       });

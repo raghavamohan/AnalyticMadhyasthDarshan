@@ -25,11 +25,16 @@ async function main() {
       if (url.startsWith(origin + '/') || url.startsWith('data:') || url.startsWith('blob:')) request.continue();
       else request.abort();
     });
+    // Until the drafts are loaded, both forms are locked and hold no recovered text.
+    const draftsLoaded = () => page.waitForFunction(() => typeof contributor !== 'undefined' && currentUser?.login === 'alice' && contributor.ready);
     async function visit(query) {
       await page.goto(origin+'/Studies/submit.html?'+query,{waitUntil:'networkidle0'});
-      await page.waitForFunction(() => typeof contributor !== 'undefined' && currentUser?.login === 'alice');
-      await page.waitForFunction(() => document.getElementById('submit-draft-status').textContent && document.getElementById('propose-draft-status').textContent);
+      await draftsLoaded();
       assert.deepEqual(errors,[]);
+    }
+    async function reload() {
+      await page.reload({waitUntil:'networkidle0'});
+      await draftsLoaded();
     }
     await visit('tab=submit&mode=update&slug=Test-Study&artifact=presenter&target=Presenters-Companion-Test.md');
     await page.waitForFunction(() => document.getElementById('s-presenter-deck').value === 'Test-Deck.pptx');
@@ -40,7 +45,7 @@ async function main() {
       document.getElementById('s-author').value = 'Alice';
       scheduleDraftSave(); await contributor.checkpoint();
     });
-    await page.reload({waitUntil:'networkidle0'});
+    await reload();
     await page.waitForFunction(() => document.getElementById('s-content').value.includes('Revised presenter text'));
     results.push({scenario:'presenter ownership and draft recovery',status:'passed'});
     await page.click('#s-submit-btn');
@@ -60,7 +65,7 @@ async function main() {
     await (await page.$('#s-assets')).uploadFile(svg);
     await page.waitForFunction(() => uploadedAssets.length === 1);
     await page.evaluate(async () => {document.getElementById('s-author').value='Alice';await contributor.checkpoint();});
-    await page.reload({waitUntil:'networkidle0'});
+    await reload();
     await page.waitForFunction(() => uploadedAssets.length === 1 && document.getElementById('s-content').value.includes('acceptance.svg'));
     results.push({scenario:'note plus figure survives page reload',status:'passed'});
     await page.select('#fixture-submit','lost');
@@ -71,7 +76,7 @@ async function main() {
     assert.equal(payload.fileName,'Technical-Note-Acceptance.md');
     assert.equal(await page.evaluate(() => contributor.pending),true);
     await page.evaluate(async () => {await contributor.checkpoint();});
-    await page.reload({waitUntil:'networkidle0'});
+    await reload();
     await page.waitForFunction(() => contributor.pending && uploadedAssets.length === 1);
     await page.click('#submit-check-result');
     await page.waitForFunction(() => !contributor.pending);
@@ -80,7 +85,7 @@ async function main() {
     await visit('tab=propose');
     await page.select('#p-collection','applied');
     await page.evaluate(async () => {document.getElementById('p-title').value='Applied fixture';scheduleProposeDraftSave();await contributor.flush();});
-    await page.reload({waitUntil:'networkidle0'});
+    await reload();
     await page.waitForFunction(() => document.getElementById('p-collection').value === 'applied');
     results.push({scenario:'applied proposal selection survives draft recovery',status:'passed'});
     await visit('tab=dashboard');

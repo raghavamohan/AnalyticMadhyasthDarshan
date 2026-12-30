@@ -169,15 +169,18 @@ const navigation = {waitUntil:useWebKit ? 'networkidle' : 'networkidle0'};
     await page.reload(navigation);
     assert.equal(await page.$eval('#comment-form textarea',n=>n.value),'');
 
+    // True only once the drafts of this account are in both forms. A string runs alike in both browser drivers.
+    const portalReady=login=>page.waitForFunction(`typeof contributor !== 'undefined' && currentUser?.login === '${login}' && contributor.ready`);
     const draft='11111111-1111-4111-8111-111111111111';
     stage = 'portal proposal recovery';
     await page.goto(origin+'/Studies/submit.html?tab=propose&draft='+draft,navigation);
-    await page.waitForFunction(()=>currentUser?.login==='alice' && document.getElementById('propose-draft-status').textContent);
+    await portalReady('alice');
     await page.type('#p-title','Saved proposal');
     await page.type('#p-desc','Proposal description');
     await page.evaluate(()=>contributor.flush());
     await page.reload(navigation);
-    await page.waitForFunction(()=>document.getElementById('p-title').value==='Saved proposal');
+    await portalReady('alice');
+    assert.equal(await page.$eval('#p-title',n=>n.value),'Saved proposal');
     assert.equal(await page.$eval('#p-draft-id',n=>n.value),draft);
     await page.evaluate(async()=>{
       const previous=window.fetch;
@@ -187,13 +190,61 @@ const navigation = {waitUntil:useWebKit ? 'networkidle' : 'networkidle0'};
     assert.equal(await page.evaluate(()=>currentUser),null);
     assert.equal(await page.$eval('#p-title',n=>n.value),'Saved proposal');
     await page.reload(navigation);
-    await page.waitForFunction(()=>document.getElementById('p-title').value==='Saved proposal');
+    await portalReady('alice');
+    assert.equal(await page.$eval('#p-title',n=>n.value),'Saved proposal');
     await page.evaluate(()=>sessionStorage.setItem('fixture-account','bob'));
     await page.reload(navigation);
-    await page.waitForFunction(()=>currentUser?.login==='bob' && document.getElementById('propose-draft-status').textContent);
+    await portalReady('bob');
     assert.equal(await page.$eval('#p-title',n=>n.value),'');
+    // Type the moment a form accepts text, while its drafts or the sign-in check are still slow.
+    await page.evaluate(()=>sessionStorage.setItem('fixture-account','alice'));
+    await page.reload(navigation);
+    await portalReady('alice');
+    const forms=[
+      {field:'#p-title',query:id=>'tab=propose&draft='+id},
+      {field:'#s-content',query:id=>'tab=submit&mode=new&slug='+id},
+    ];
+    for (const slow of ['store','auth']) for (const {field,query} of forms) {
+      stage = `portal text typed during a slow ${slow} load in ${field}`;
+      const url=origin+'/Studies/submit.html?'+query(slow+'-load'), text='Typed at once';
+      await page.evaluate(name=>sessionStorage.setItem('fixture-'+name+'-delay','700'),slow);
+      await page.goto(url,{waitUntil:'domcontentloaded'});
+      await page.waitForSelector(field+':not([disabled])');
+      await page.type(field,text);
+      await portalReady('alice');
+      assert.equal(await page.$eval(field,n=>n.value),text);
+      await page.evaluate(()=>contributor.flush());
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.waitForSelector(field+':not([disabled])');
+      await portalReady('alice');
+      assert.equal(await page.$eval(field,n=>n.value),text);
+      await page.evaluate(name=>sessionStorage.removeItem('fixture-'+name+'-delay'),slow);
+    }
+    stage = 'portal account change during a slow draft load';
+    const switchTo=login=>page.evaluate(login=>{
+      const select=document.getElementById('fixture-account');
+      select.value=login; select.dispatchEvent(new Event('change'));
+    },login);
+    await page.evaluate(()=>sessionStorage.setItem('fixture-store-delay','700'));
+    await page.goto(origin+'/Studies/submit.html?tab=propose&draft='+draft,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>currentUser?.login==='alice' && document.getElementById('propose-draft-status').textContent.startsWith('Loading'));
+    assert.equal(await page.$eval('#p-title',n=>n.disabled),true);
+    await switchTo('bob'); await portalReady('bob');
+    assert.equal(await page.$eval('#p-title',n=>n.disabled),false);
+    assert.equal(await page.$eval('#p-title',n=>n.value),'');
+    await page.type('#p-title','Second account');
+    await switchTo('alice'); await portalReady('alice');
+    assert.equal(await page.$eval('#p-title',n=>n.value),'Saved proposal');
+    await switchTo('bob'); await portalReady('bob');
+    assert.equal(await page.$eval('#p-title',n=>n.value),'Second account');
+    await page.evaluate(()=>sessionStorage.removeItem('fixture-store-delay'));
+    stage = 'portal forms without browser storage';
+    await page.goto(origin+'/Studies/submit.html?tab=propose&storage=blocked',navigation);
+    await portalReady('bob');
+    assert.ok(await page.$eval('#propose-draft-status',n=>n.textContent.includes('storage unavailable')));
+    for (const field of ['#p-title','#s-content']) assert.equal(await page.$eval(field,n=>n.disabled),false);
     assert.deepEqual(errors,[]);
-    console.log(`${useWebKit ? 'WebKit' : 'Chromium'} ${await browser.version()} (${mobileWebKit ? 'mobile/touch emulation' : 'desktop/narrow viewport'}): discussion confirmation, draft recovery, reply preferences, private reports, moderator resolution, unsubscribe, expiry, keyboard focus, and GitHub proposal recovery passed.`);
+    console.log(`${useWebKit ? 'WebKit' : 'Chromium'} ${await browser.version()} (${mobileWebKit ? 'mobile/touch emulation' : 'desktop/narrow viewport'}): discussion confirmation, draft recovery, reply preferences, private reports, moderator resolution, unsubscribe, expiry, keyboard focus, GitHub proposal recovery, and portal text kept during slow draft and sign-in loads passed.`);
   } catch (error) {
     console.error('Sign-in browser failure:',stage,page?.url());
     if(page) console.error(await page.evaluate(()=>document.body.innerText.slice(-1600)));
