@@ -85,7 +85,7 @@ def test_unresolved_publication_rights_remain_git_served() -> None:
         if (row.get("rights") or {}).get("status") == "review-required"
         and row.get("kind") == "reference-pdf"
     ]
-    assert unresolved
+    # None is left since December 2026; a new one must not be published undecided.
     assert all(row["target"]["storage"] == "git-retained-rights-review" for row in unresolved)
 
 

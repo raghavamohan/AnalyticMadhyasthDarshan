@@ -2,9 +2,9 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 7:49 AM IST
+**Edited on:** December 30, 2026, 9:08 AM IST
 
-This is the short version of [The Ontology of Coexistence](The-Ontology-of-Coexistence.html), condensed from the edition of December 29, 2026. The full study gives the sources, the detailed classifications, and the comparison with other philosophies. The section numbers below open it at the matching place.
+This is the short version of [The Ontology of Coexistence](The-Ontology-of-Coexistence.html), condensed from the edition of December 30, 2026. The full study gives the sources, the detailed classifications, and the comparison with other philosophies. The section numbers below open it at the matching place.
 
 ## The question
 

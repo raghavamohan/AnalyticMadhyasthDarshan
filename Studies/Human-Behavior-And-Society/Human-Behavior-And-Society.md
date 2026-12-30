@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 29, 2026, 5:24 AM IST
+**Edited on:** December 30, 2026, 9:14 AM IST
 **Status:** Draft
 
 **The question:** How should humans behave and organise themselves? Can science alone, or religion alone, define correct ethical behaviour and the right form of society?
@@ -36,7 +36,7 @@ The behavioural argument rests on a chain of premises, from coexistence to pract
 | 4 | **Every human seeks satisfaction, happiness, and restfulness.** Even deluded behaviour is an attempt to solve suffering. | Ethics is not external punishment; it is the correct route to fulfilment. |
 | 5 | **The root human problem is delusion.** Humans mistake partial satisfactions for complete fulfilment and confuse body-needs with *jeevan*-needs. | Social disorder is a symptom of wrong understanding. |
 | 6 | **Humane conduct is studyable and livable.** It is not merely a sermon or private mystical state. | Behaviour can be taught, learned, verified, and embodied. |
-| 7 | **Relationships contain values.** Sociality means fulfilling values inherent in relationships and contacts. | Society is not just a contract or herd; it is value-fulfilment in mutuality. |
+| 7 | **Relationships contain values.** Sociality means fulfilling values inherent in relationships and associations. | Society is not just a contract or herd; it is value-fulfilment in mutuality. |
 | 8 | **Resolution and prosperity are both required.** Thought must be resolved; material life must be adequately provided for. | Ethics cannot be only spiritual renunciation or only material production. |
 | 9 | **Organisation requires shared cause, goal, and programme.** | Families, communities, and society need a common purpose to remain coherent. |
 | 10 | **Coercive power and religious command have failed to produce universal ethical conduct.** | Neither state-force nor religious law is sufficient without understanding. |
@@ -112,7 +112,7 @@ This moves behaviour from mere justice toward active benevolence: helping others
 
 MVD defines sociality as value-fulfilment:
 
-> **"Fulfilling the values inherent in relationships and contacts itself is sociality."**  
+> **"Fulfilling the values inherent in relationships and associations itself is sociality."**  
 > - MVD, Ch. 4
 
 SB similarly says complementarity is realised through relationships:

@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 22, 2026, 3:58 AM IST
+**Edited on:** December 30, 2026, 9:02 AM IST
 **Status:** Released
 **The question:** What is the nature of time (*kaal*)? How does Madhyasth Darshan relate timeless Omnipresence (*satta*) to the duration of unit-activity, numerical reckoning, and the past–present–future structure — and how does that compare with Advaita Vedanta, philosophy of time, and modern physics (spacetime, cosmology, entropy)?
 
@@ -290,4 +290,4 @@ Verse and section numbers follow standard numbering and apply to any faithful ed
 - **Rovelli 2018** — Rovelli, C. [*The Order of Time*](https://www.penguinrandomhouse.com/books/563895/the-order-of-time-by-carlo-rovelli/). Riverhead Books. Cited: relational time (§3.3).
 - **Whitehead 1929** — Whitehead, A. N. [*Process and Reality*](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf). Macmillan, 1929. Cited: actual entities and objective immortality (§3.3).
 - **Carroll 2010** — Carroll, S. ["Energy Is Not Conserved."](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) *Preposterous Universe* (blog), 2010. Cited: energy conservation and time-symmetry in General Relativity (§3.4).
-- **Ashtekar and Singh 2011** — Ashtekar, A., and Singh, P. ["Loop Quantum Cosmology: A Status Report."](../References/Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf) arXiv:1108.0893. Cited: beginningless-substrate research programs (§3.4).
+- **Ashtekar and Singh 2011** — Ashtekar, A., and Singh, P. ["Loop Quantum Cosmology: A Status Report."](https://arxiv.org/abs/1108.0893) arXiv:1108.0893. Cited: beginningless-substrate research programs (§3.4).

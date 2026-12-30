@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 from _common import APPLICATIONS, BASE, REFERENCES, STUDIES, configure_utf8_stdio, write_text_lf
 from _reference_artifacts import load_manifest
+from _reference_store import LINK_ONLY
 
 LINK_RE = re.compile(r"(?P<prefix>\]\()(?P<href>[^)\s]+)(?P<suffix>[^)]*\))")
 
@@ -28,7 +29,7 @@ def delivery_map() -> dict[str, str]:
             delivered_target = delivered.get("target") or {}
             storage = delivered_target.get("storage")
             url = delivered_target.get("public_url")
-        if storage not in {"r2-public", "external-only-rights-review"} or not url:
+        if storage not in {"r2-public", "external-only-rights-review", LINK_ONLY} or not url:
             continue
         result[row["repo_path"]] = str(url)
         if PurePosixPath(row["repo_path"]).suffix.lower() == ".pdf":

@@ -23,7 +23,8 @@ Audit of reference tags cited in `Studies/`. Earlier collection audit: 2026-09-0
 | [Why-Humans-Are-Not-Just-Material.pdf](../Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf) | MVD, SB, JV | present |
 | | BU, TU, MU, CU, KU, BG, BSB, VC, DDV | present |
 | | Aquinas ST, IEP Ramanuja, Samkhya Karika, SEP Aristotle Psychology, SEP Jaina Philosophy, SEP Mind in Indian Buddhism, SN 22.59 | external |
-| | Chalmers 1995, Strawson 2006, Cogitate Consortium 2025 (same archive as Melloni et al. 2025) | present |
+| | Cogitate Consortium 2025 (same archive as Melloni et al. 2025) | present |
+| | Chalmers 1995, Strawson 2006 | external |
 | | Churchland 1986, Dennett 1991, Goff 2019, IEP Enactivism, Kandel et al. 2021, Kant 1785, Kim 2005, SEP Dualism, SEP Emergent Properties, SEP Existentialism, Tomasello 2014 | external |
 | | Bodien et al. 2024, Bridges et al. 2024, Friston et al. 2015, Geraci et al. 2025, Lockwood et al. 2024, Lucca et al. 2025, Lyu et al. 2023, Pinto et al. 2017, Pinto et al. 2023, Ross et al. 2025, Wong et al. 2025 | external |
 | | Bayne and Chalmers 2003, Chalmers 2003, Graziano 2024, Papineau 2016, Papineau 2020, Sterelny 2025 | external |
@@ -37,21 +38,24 @@ Audit of reference tags cited in `Studies/`. Earlier collection audit: 2026-09-0
 | | YAT | external |
 | | BG, BU, BSB, CU, DDV, MU, TU, VC | present |
 | | VP | external |
-| | Chalmers 1995, Nagel 1974, Strawson 2006 | present |
-| | Frankish 2016, Hashemi 2025, Limanowski and Blankenburg 2013, Melloni et al. 2025, Tufft et al. 2024 | present |
+| | Chalmers 1995, Nagel 1974, Strawson 2006 | external |
+| | Limanowski and Blankenburg 2013, Melloni et al. 2025, Tufft et al. 2024 | present |
+| | Frankish 2016, Hashemi 2025 | external |
 | | Churchland 1986, Dennett 1991, Fricker 2007, Gettier 1963, Goldman 1979, Goff 2019, IEP Enactivism, Jarczewski and Riggs 2025 | external |
 | | Kandel et al. 2021, Kim 2005, Kuhn 2024, Massimi 2022, Parfit 1984, Piredda 2024, Popper 1959, SEP Personal Identity, SEP Phenomenology, Sosa 2007, Wiese 2024 | external |
 | [Nature-Of-Time.pdf](../Studies/Nature-Of-Time/Nature-Of-Time.pdf) | MVD, SB, JVD | present |
 | | MU, BG, VC | present |
-| | Carroll 2010, Ashtekar and Singh 2011, McTaggart 1908 | present |
+| | Carroll 2010, McTaggart 1908 | present |
+| | Ashtekar and Singh 2011 | external |
 | | Rovelli 2018 | external |
 | [The-Ontology-of-Coexistence.pdf](../Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf) | MVD, SB, JV, AVD, KD | present |
 | | MAD (Hindi native reader), PS (Hindi third edition 2012 / printing 2016), YAT | external |
 | | CU, TU, MU, BG, VC, DDV, BS (BSB) | present |
-| | Chalmers 1995, Nagel 1974, Strawson 2006 | present |
-| | Frankish 2016, Limanowski and Blankenburg 2013, COGITATE Consortium 2025 (same archive as Melloni et al. 2025) | present |
+| | Chalmers 1995, Nagel 1974, Strawson 2006 | external |
+| | Limanowski and Blankenburg 2013, COGITATE Consortium 2025 (same archive as Melloni et al. 2025) | present |
+| | Frankish 2016 | external |
 | | Whitehead 1929, Russell 1921, Mach 1914 | present |
-| | Ashtekar and Singh 2011, Friston 2010, Guth 2007 | present |
+| | Ashtekar and Singh 2011, Friston 2010, Guth 2007 | external |
 | | Chalmers 2016, Kim 2005, Dennett 1991, Churchland 1986, Parfit 1984, SEP Personal Identity, Olson 1997, Baker 2000, Schechtman 1996, van Fraassen 1980 | external |
 | | Aquinas ST, Spinoza Ethics, Leibniz Monadology, Berkeley Principles, Samkhya Karika | external |
 | | Planck Collaboration 2020, Penrose 2010, Weinberg 1995, Carroll 2010, Maturana and Varela 1980, Tong Statistical Physics, Metzinger 2003, Clark 2016, Seth 2021 | external |
@@ -85,7 +89,7 @@ Audit of reference tags cited in `Studies/`. Earlier collection audit: 2026-09-0
 
 | [Science-Technology-And-Human-Purpose.pdf](../Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf) | MVD, JV, SB | registered primary PDFs |
 | | KU, TU, BU | present |
-| | Chalmers 1995, Feynman et al. 1964, Friston 2010, Nagel 1974 | present |
+| | Chalmers 1995, Feynman et al. 1964, Friston 2010, Nagel 1974 | external |
 | | Brickman, Coates, and Janoff-Bulman 1978, Carroll 2016, Dennett 1984, Easterlin 1974, Easterlin et al. 2010, England 2015, Harris 2010, Hume 1739, Kahneman and Deaton 2010, Kasser and Ryan 1996, Killingsworth, Kahneman, and Mellers 2023, Ryan and Deci 2000, Waldinger and Schulz 2023, Weber 1917, Weinberg 1977, Wittgenstein 1922 | external |
 
 ## By tag
@@ -123,7 +127,7 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **VC** | [Advaita-Vedanta/VC-Vivekachudamani-Madhavananda.pdf](https://analyticmadhyasthdarshan.org/References/Advaita-Vedanta/VC-Vivekachudamani-Madhavananda.pdf) | Why-Humans, Ethics-And-Morals, The-Ontology-of-Coexistence, Aesthetics, Knowledge-Knower, Nature-Of-Time, Spiritual-Practice-And-Realization |
 | **DDV** | [Advaita-Vedanta/DDV-Drig-Drishya-Viveka-Nikhilananda.pdf](https://analyticmadhyasthdarshan.org/References/Advaita-Vedanta/DDV-Drig-Drishya-Viveka-Nikhilananda.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
 | **AV** | [SEP entry](https://plato.stanford.edu/entries/shankara/) | How-To-Form |
-| **SV** | [Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf](Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | How-To-Form |
+| **SV** | [Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | How-To-Form |
 | **Bhattacharya** | [Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf) | (none — not currently cited by any study) |
 | **ATR** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | How-To-Form |
 | **MD-TOPOS** | [Applied-Studies/MD_TOPOS.pdf](https://analyticmadhyasthdarshan.org/References/Applied-Studies/MD_TOPOS.pdf) | (none — review MANIFEST.md) |
@@ -131,21 +135,21 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **SEP Natural Law Ethics** | [SEP entry](https://plato.stanford.edu/entries/natural-law-ethics/) | Axiology-Value-Theory, Ethics-And-Morals |
 | **SEP Theological Voluntarism** | [SEP entry](https://plato.stanford.edu/entries/voluntarism-theological/) | Ethics-And-Morals |
 | **Matthew 22:37-40**, **Quran 16:90** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Ethics-And-Morals |
-| **Chalmers 1995** | [Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf](Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
+| **Chalmers 1995** | [Facing Up to the Problem of Consciousness](https://consc.net/papers/facing.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Crockett 2013** | [Science/Crockett-2013-Models-of-Morality.pdf](https://analyticmadhyasthdarshan.org/References/Science/Crockett-2013-Models-of-Morality.pdf) | Axiology-Value-Theory, Ethics-And-Morals |
-| **Nagel 1974** | [Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf](Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
-| **Strawson 2006** | [Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf](Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
+| **Nagel 1974** | [What Is It Like to Be a Bat?](https://doi.org/10.2307/2183914) | Knowledge-Knower, The-Ontology-of-Coexistence |
+| **Strawson 2006** | [Realistic Monism](https://doi.org/10.1075/aicr.75.06str) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Bloom 2013** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Retained external reference, no longer cited in Why-Humans |
 | **Tomasello 2014** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Why-Humans |
 | **Churchland 1986**, **Dennett 1991**, **Kim 2005** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Goff 2019**, **Kandel et al. 2021** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Why-Humans, Knowledge-Knower |
 | **Parfit 1984**, **SEP Personal Identity** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | The-Epistemology-of-Coexistence, The-Ontology-of-Coexistence |
 | **Popper 1959** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Knowledge-Knower |
-| **Frankish 2016** | [Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf](Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
+| **Frankish 2016** | [Illusionism as a Theory of Consciousness](https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Limanowski and Blankenburg 2013** | [Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Melloni et al. 2025** / **COGITATE Consortium 2025** | [Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) | Knowledge-Knower, Why-Humans, The-Ontology-of-Coexistence (COGITATE Consortium tag) |
 | **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/entries/aesthetics-of-everyday/) | Aesthetics |
-| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/entries/aesthetic-concept/) | Aesthetics |
+| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | Aesthetics |
 | **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/entries/art-definition/) | Aesthetics |
 | **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/environmental-aesthetics/) | Aesthetics |
 | **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/kant-aesthetics/) | Aesthetics |
@@ -155,20 +159,16 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **Russell 1921** | [Modern-Philosophy/Russell-1921-The-Analysis-of-Mind.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Russell-1921-The-Analysis-of-Mind.pdf) | The-Ontology-of-Coexistence |
 | **Russell Basic Writings** | [Modern-Philosophy/Russell-Basic-Writings.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Russell-Basic-Writings.pdf) | (none — review MANIFEST.md) |
 | **Mach 1914** | [Modern-Philosophy/Mach-1914-The-Analysis-of-Sensations.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Mach-1914-The-Analysis-of-Sensations.pdf) | The-Ontology-of-Coexistence |
-| **Ashtekar and Singh 2011** | [Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf](Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf) | The-Ontology-of-Coexistence, Nature-Of-Time |
+| **Ashtekar and Singh 2011** | [Loop Quantum Cosmology: A Status Report](https://arxiv.org/abs/1108.0893) | The-Ontology-of-Coexistence, Nature-Of-Time |
 | **Carroll 2010** | [Author's article](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) | The-Ontology-of-Coexistence, Nature-Of-Time |
-| **Friston 2010** | [Science/Friston-2010-Free-Energy-Principle.pdf](Science/Friston-2010-Free-Energy-Principle.pdf) | The-Ontology-of-Coexistence |
-| **Guth 2007** | [Science/Guth-2007-Eternal-Inflation.pdf](Science/Guth-2007-Eternal-Inflation.pdf) | The-Ontology-of-Coexistence |
-| **Terekhovich 2015** | [Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf](Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf) | (none — review MANIFEST.md) |
-| **Kotiuga and Lahtinen 2018** | [Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf](Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf) | (none — review MANIFEST.md) |
-| **Feynman 1964** | [Science/Feynman-1964-Principle-Least-Action-Ch19.pdf](Science/Feynman-1964-Principle-Least-Action-Ch19.pdf) | (none — review MANIFEST.md) |
-| **Arnold symplectic** | [Science/Arnold-Symplectic-Geometry-Applications.pdf](Science/Arnold-Symplectic-Geometry-Applications.pdf) | (none — review MANIFEST.md) |
-| **Baehni 2019** | [Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf](Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf) | (none — review MANIFEST.md) |
+| **Friston 2010** | [The free-energy principle](https://doi.org/10.1038/nrn2787) | The-Ontology-of-Coexistence |
+| **Guth 2007** | [Eternal inflation and its implications](https://arxiv.org/abs/hep-th/0702178) | The-Ontology-of-Coexistence |
+| **Feynman 1964** | [The Principle of Least Action](https://www.feynmanlectures.caltech.edu/II_19.html) | Science-Technology-And-Human-Purpose (as Feynman et al. 1964) |
 | **Scholarpedia PLA**, **Landau SE**, **particle future SE**, **Reddit PLA**, **Gray and Taylor astonishment**, **Apeiron biological action**, **Emergent Mind PLA**, **ResearchGate teleology**, **Gromov 1989**, **path integrals blog**, **Milewski 2015**, **Baez week292**, **Baez week296**, **Baez maximum principles**, **Baez and Fong 2015**, **Baez and Weingarten 2020**, **nLab prequantized Lagrangian**, **Weinstein Lagrangian**, **Math SE modules** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | (none — review MANIFEST.md) |
 | **Metzinger 2003**, **Penrose 2010**, **Weinberg 1995** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | The-Ontology-of-Coexistence |
 | **Ishvarakrishna** / **Samkhya Karika** | [Rutgers source collection](https://sites.rutgers.edu/edwin-bryant/wp-content/uploads/sites/169/2020/11/Samkhya-Karika-Gaudapada1.pdf); [external-reference record](NOT-DOWNLOADED.md) | The-Ontology-of-Coexistence, Why-Humans (Samkhya Karika tag) |
 | **Nagarjuna** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Retained external reference, no longer cited in The-Ontology-of-Coexistence |
-| **Hashemi 2025** | [Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf](Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf) | Knowledge-Knower |
+| **Hashemi 2025** | [How to Understand Russellian Panpsychism](https://doi.org/10.1007/s10670-024-00877-6) | Knowledge-Knower |
 | **McTaggart 1908** | [Modern-Philosophy/McTaggart-1908-The-Unreality-of-Time.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/McTaggart-1908-The-Unreality-of-Time.pdf) | Nature-Of-Time |
 | **Gettier 1963**, **Jarczewski and Riggs 2025**, **Kuhn 2024**, **Massimi 2022**, **Piredda 2024**, **Wiese 2024** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Knowledge-Knower |
 | **IEP Enactivism** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | Knowledge-Knower, Why-Humans |
@@ -245,6 +245,6 @@ External physics clarification: **MIT quantum numbers**, Donald R. Sadoway, *Int
 
 The tables above record citation coverage; [r2-artifacts.json](r2-artifacts.json) records storage and rights for reference artifacts. A citation tag is not a file count: several tags can identify one volume, and one work can have more than one citation tag.
 
-The comparative, scientific, and modern-philosophy bibliography of *Why Humans Are Not Just Material* contains 40 entries outside the Madhyasth Darshan and Advaita canons: three use existing repository reference links and 37 link externally. The Lucca correction is linked with its original article.
+The comparative, scientific, and modern-philosophy bibliography of *Why Humans Are Not Just Material* contains 40 entries outside the Madhyasth Darshan and Advaita canons: one uses an existing repository reference link and 39 link externally. The Lucca correction is linked with its original article.
 
 Works not stored locally are linked from each paper's References section. See [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) for original URLs.

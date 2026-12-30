@@ -123,6 +123,12 @@ until the newest commit is 30 minutes old, and fail after that.
 These supplement configuration readiness and do not exercise authenticated writes
 or email delivery. Run `python -S Scripts/_api_synthetics.py` locally.
 
+`linked-sources.yml` runs `Scripts/_check_linked_sources.py --links` on the second day of
+each month. It keeps one issue open while a work that we quote but do not store has
+changed, or an outside link has gone, and closes it when nothing is left. A site that
+refuses programs is listed in the run summary and does not fail the run until a recorded
+work has gone a year without being looked at.
+
 An independently scheduled local Codex follow-up checks the latest successful
 `master` monitoring run hourly and alerts after three hours without success. It
 reports query failures as unknown visibility and stays quiet on unchanged states.

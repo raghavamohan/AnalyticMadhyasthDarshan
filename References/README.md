@@ -1,8 +1,8 @@
 # References
 
 Reference catalog for sources cited across `Studies/`. Approved large payloads are
-served at their stable `/References/...` URLs from Cloudflare R2; unresolved-rights
-PDFs and the three active translation sources remain in Git. See
+served at their stable `/References/...` URLs from Cloudflare R2; the three active
+translation sources remain in Git. See
 [MANIFEST.md](MANIFEST.md) for the citation audit,
 [r2-artifacts.json](r2-artifacts.json) for the storage/checksum source of truth, and
 [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) for works linked externally only.
@@ -11,19 +11,20 @@ PDFs and the three active translation sources remain in Git. See
 
 - Small, reviewable Markdown, metadata, manifests, mappings, and translation workspaces.
 - The KD, MSM and AA Hindi source PDFs while those translations are active.
-- PDFs whose redistribution status is still under review; the R2 Worker passes their
-  existing public paths through to GitHub Pages.
 - Cleaned Markdown for the nine retained webpage snapshots. Their original HTML bytes are
   private in R2; generated PDFs are build-only unless the manifest records a public right.
 
 **What is stored outside Git**
 
-- Twenty-five approved PDFs are served from the private `amd-reference-archive` R2 bucket
+- Twenty-six approved PDFs are served from the private `amd-reference-archive` R2 bucket
   through the allowlisted `amd-generated-pdfs` Worker.
 - Nine original webpage snapshots are retained under the non-public
   `archive/original-html/` prefix.
 - SEP entries and unresolved Poorvam/Carroll derivatives link to their canonical
   publisher pages rather than being electronically redistributed.
+- Nine modern papers that we may not pass on are linked only. For the seven of them whose
+  full text is free to read online, `r2-artifacts.json` records the address and SHA-256 of
+  the copy that our quotes and page numbers follow.
 
 **What we do not mirror**
 
@@ -31,7 +32,10 @@ Commercial science books, **ATR**, and other restricted material are **not** cop
 
 Run `python Scripts/_hydrate_references.py --all-public` to populate the ignored,
 hash-verified cache without Cloudflare credentials. Run `Scripts/_quote_tool.py verify`
-to check blockquotes; external-only works are skipped.
+to check blockquotes; it fetches a linked work's recorded copy into the same cache and
+lists every quote that it could not check. `Scripts/_check_linked_sources.py`, which also
+runs monthly, reports linked works that have changed or gone. The rules are in
+[AGENTS.md](../AGENTS.md) §6, "Quoting a work that we only link to".
 
 ## Directory layout
 
@@ -43,9 +47,9 @@ References/
 ├── r2-artifacts.json           Storage, provenance, rights, size, and SHA-256 manifest
 ├── Madhyasth-Darshan/          Markdown/mappings, active translation sources, workspaces
 ├── Advaita-Vedanta/            R2 links for approved source PDFs
-├── Comparative-Philosophy/     Cleaned Markdown plus rights-review PDFs
-├── Science/                    R2 links and rights-review PDFs
-├── Modern-Philosophy/          Cleaned Markdown, R2 links, and rights-review PDFs
+├── Comparative-Philosophy/     Cleaned Markdown and R2 links
+├── Science/                    R2 links
+├── Modern-Philosophy/          Cleaned Markdown and R2 links
 └── Applied-Studies/            R2 links for openly licensed formal studies
 ```
 
@@ -67,10 +71,10 @@ Audit Studies bibliographies first: `python Scripts/_audit_references.py`. Agent
 | [Ethics-And-Morals-In-Human-Beings.pdf](../Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf) | MVD, SB, JV; traditional religious ethics (SEP Theological Voluntarism, SEP Natural Law Ethics external; Matthew 22, Quran 16 external); Advaita (BG, VC); modern moral science/philosophy (Crockett 2013 R2, SEP Moral Psychology external; Curry et al. 2019, Graham et al. 2013, Greene et al. 2001, Haidt 2001, Tomasello and Vaish 2013 external) |
 | [How-To-Form-Self-Sustaining-Organizations.pdf](../Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.pdf) | MVD, SB, JV; AV, SV; ATR (external) |
 | [Human-Behavior-And-Society.pdf](../Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.pdf) | MVD, SB, JV |
-| [The-Epistemology-of-Coexistence.pdf](../Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf) | MVD, SB, JV, KD; YAT (external); Advaita (BG, BU, BSB, CU, DDV, MU, TU, VC in R2; VP external); modern science/philosophy (27 works, 8 local / 19 external) |
+| [The-Epistemology-of-Coexistence.pdf](../Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf) | MVD, SB, JV, KD; YAT (external); Advaita (BG, BU, BSB, CU, DDV, MU, TU, VC in R2; VP external); modern science/philosophy (27 works, 3 local / 24 external) |
 | [Nature-Of-Time.pdf](../Studies/Nature-Of-Time/Nature-Of-Time.pdf) | MVD, SB, JVD; Advaita (MU, BG, VC); Carroll 2010, Ashtekar-Singh 2011, McTaggart 1908; external (Rovelli 2018) |
 | [The-Ontology-of-Coexistence.pdf](../Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf) | MVD, SB, JV, AVD, KD; MAD, PS, YAT (external); Advaita (CU, TU, MU, BG, VC, DDV, BSB/BS); primary comparisons (Aquinas, Spinoza, Leibniz, Whitehead, Russell, Mach, Berkeley, Samkhya Karika); modern philosophy and science, including personal identity, cosmology, conservation, entropy, and consciousness research. The complete tag list is in [MANIFEST.md](MANIFEST.md); added external works and corrected primary-text locations are in [the ontology comparison inventory](NOT-DOWNLOADED.md#ontology-comparison--external-only). |
-| [Why-Humans-Are-Not-Just-Material.pdf](../Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf) | MVD, SB, JV; Advaita (BU, TU, MU, CU, KU, BG, BSB, VC, DDV); classical, religious, scientific, and modern philosophy comparisons (40 entries: 3 existing reference archives, 37 external; hylomorphism, dualism, Indian pluralisms, Buddhist non-self, enactivism, emergence, normative agency, neural intervention, covert consciousness, sleep, infant and animal research, and shared-resource governance; [external sources](NOT-DOWNLOADED.md#human-sentience-and-consciousness--external-only)) |
+| [Why-Humans-Are-Not-Just-Material.pdf](../Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.pdf) | MVD, SB, JV; Advaita (BU, TU, MU, CU, KU, BG, BSB, VC, DDV); classical, religious, scientific, and modern philosophy comparisons (40 entries: 1 existing reference archive, 39 external; hylomorphism, dualism, Indian pluralisms, Buddhist non-self, enactivism, emergence, normative agency, neural intervention, covert consciousness, sleep, infant and animal research, and shared-resource governance; [external sources](NOT-DOWNLOADED.md#human-sentience-and-consciousness--external-only)) |
 | [How-Undivided-Society-Is-Established.pdf](../Studies/How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.pdf) | MVD, SB, JV, JVD, AVD |
 | [Axiology-Value-Theory.pdf](../Studies/Axiology-Value-Theory/Axiology-Value-Theory.pdf) | MVD, SB, JV, AVD, KD; MAD and PS (external); Advaita (BU, TU, BG, BSB, VC); Western value theory and scientific valuation research, including Killingsworth 2021 and Killingsworth, Kahneman, and Mellers 2023 (external) |
 | [Family-Relationships-And-Values.pdf](../Studies/Family-Relationships-And-Values/Family-Relationships-And-Values.pdf) | MVD, JV, SB, KD |
@@ -121,19 +125,15 @@ For **MVD**, **SB**, and **JV**, Studies bibliographies and quote verification m
 
 | Tag | File | Notes |
 |-----|------|-------|
-| **Chalmers 1995** | [Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf](Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf) | Author-hosted PDF |
+| **Chalmers 1995** | [Facing Up to the Problem of Consciousness](https://consc.net/papers/facing.pdf) | Link only. Copyright work; the author's own site offers it for reading and records no licence to copy it. Quotes are checked against the free online copy. |
 | **Crockett 2013** | [Crockett-2013-Models-of-Morality.pdf](https://analyticmadhyasthdarshan.org/References/Science/Crockett-2013-Models-of-Morality.pdf) | Open access, CC BY |
-| **Nagel 1974** | [Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf](Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf) | University-hosted PDF |
-| **Strawson 2006** | [Strawson-2006-Realistic-Monism-Panpsychism.pdf](Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf) | Author-hosted PDF |
-| **Ashtekar and Singh 2011** | [Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf](Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf) | arXiv open access (gr-qc/1108.0893) |
+| **Nagel 1974** | [What Is It Like to Be a Bat?](https://doi.org/10.2307/2183914) | Link only. Copyright work; no open licence is recorded for it. Quotes are checked against the free online copy. |
+| **Strawson 2006** | [Realistic Monism](https://doi.org/10.1075/aicr.75.06str) | Link only. Copyright work; no open licence is recorded for it. Quotes are checked against the free online copy. |
+| **Ashtekar and Singh 2011** | [Loop Quantum Cosmology: A Status Report](https://arxiv.org/abs/1108.0893) | Link only. arXiv non-exclusive licence, which lets arXiv distribute it and nobody else. |
 | **Carroll 2010** | [Author's article](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) | External canonical page; cleaned Markdown retained for verification |
-| **Friston 2010** | [Friston-2010-Free-Energy-Principle.pdf](Science/Friston-2010-Free-Energy-Principle.pdf) | Author-hosted / open-access PDF |
-| **Guth 2007** | [Guth-2007-Eternal-Inflation.pdf](Science/Guth-2007-Eternal-Inflation.pdf) | IOP open access |
-| **Terekhovich 2015** | [Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf](Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf) | arXiv open access (physics.hist-ph) |
-| **Kotiuga and Lahtinen 2018** | [Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf](Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf) | arXiv open access (math-ph) |
-| **Feynman 1964** | [Feynman-1964-Principle-Least-Action-Ch19.pdf](Science/Feynman-1964-Principle-Least-Action-Ch19.pdf) | *Feynman Lectures on Physics*, Vol. II, Ch. 19 (Illinois course mirror) |
-| **Arnold symplectic** | [Arnold-Symplectic-Geometry-Applications.pdf](Science/Arnold-Symplectic-Geometry-Applications.pdf) | Author-hosted scan |
-| **Baehni 2019** | [Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf](Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf) | ETH Zurich semester paper |
+| **Friston 2010** | [The free-energy principle](https://doi.org/10.1038/nrn2787) | Link only. Copyright Macmillan, all rights reserved (statement in the PDF). |
+| **Guth 2007** | [Eternal inflation and its implications](https://arxiv.org/abs/hep-th/0702178) | Link only. The arXiv record shows no licence. |
+| **Feynman 1964** | [The Principle of Least Action](https://www.feynmanlectures.caltech.edu/II_19.html) | Link only. Copyright California Institute of Technology, Gottlieb and Pfeiffer. |
 
 ## Physics teaching resources (external)
 
@@ -151,18 +151,18 @@ The [technical note on the 122 activities](../Studies/Artificial-Intelligence-An
 
 | Tag | File | Notes |
 |-----|------|-------|
-| **Frankish 2016** | [Frankish-2016-Illusionism-Theory-Consciousness.pdf](Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf) | Author eprint |
+| **Frankish 2016** | [Illusionism as a Theory of Consciousness](https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf) | Link only. Copyright Imprint Academic; the author's own site offers the accepted version for reading. |
 | **Limanowski and Blankenburg 2013** | [Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) | Open access |
 | **Melloni et al. 2025** | [Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) | CC BY 4.0; Europe PMC mirror |
 | **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/entries/aesthetics-of-everyday/) | External canonical page; electronic redistribution is not permitted |
-| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/entries/aesthetic-concept/) | External canonical page; electronic redistribution is not permitted |
+| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/entries/art-definition/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/environmental-aesthetics/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/kant-aesthetics/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Moral Psychology** | [SEP entry](https://plato.stanford.edu/entries/moral-psych-emp/) | External canonical page; electronic redistribution is not permitted |
 | **Tufft et al. 2024** | [Tufft-et-al-2024-Flow-Active-Inference.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Tufft-et-al-2024-Flow-Active-Inference.pdf) | Open access |
 | **McTaggart 1908** | [McTaggart-1908-The-Unreality-of-Time.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/McTaggart-1908-The-Unreality-of-Time.pdf) | R2 PDF generated from the public-domain Wikisource transcription; original HTML retained privately |
-| **Hashemi 2025** | [Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf](Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf) | Author preprint (PhilSci-Archive) |
+| **Hashemi 2025** | [How to Understand Russellian Panpsychism](https://doi.org/10.1007/s10670-024-00877-6) | Link only. No open licence is recorded for the published article. |
 | **Whitehead 1929** | [Whitehead-1929-Process-and-Reality.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf) | 1929 Macmillan edition (public domain) |
 | **Russell 1921** | [Russell-1921-The-Analysis-of-Mind.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Russell-1921-The-Analysis-of-Mind.pdf) | Public domain |
 | **Russell Basic Writings** | [Russell-Basic-Writings.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Russell-Basic-Writings.pdf) | NDL Ethiopia mirror; public-domain anthology |
@@ -182,5 +182,5 @@ The [technical note on the 122 activities](../Studies/Artificial-Intelligence-An
 | **Poorvam Rasa** | [Publisher article](https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa) | External canonical page pending redistribution permission |
 | **SEP Natural Law Ethics** | [SEP entry](https://plato.stanford.edu/entries/natural-law-ethics/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Theological Voluntarism** | [SEP entry](https://plato.stanford.edu/entries/voluntarism-theological/) | External canonical page; electronic redistribution is not permitted |
-| **SV** | [SV-Vivekananda-Practical-Vedanta.pdf](Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | *Practical Vedanta* lectures (Complete Works material) |
+| **SV** | [SV-Vivekananda-Practical-Vedanta.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | *Practical Vedanta* and nine other lectures, *Complete Works*, Volume 2; public domain. Set from the [Wikisource transcription](Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.md) |
 | **Bhattacharya** | [Bhattacharya-Jeevan-And-Brain-Relationship.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf) | *The Relationship of Jeevan and Brain*; author-supplied copy published with permission; secondary exposition of Nagraj's works |

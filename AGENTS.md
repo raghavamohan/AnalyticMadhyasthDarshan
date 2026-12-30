@@ -997,7 +997,8 @@ Supporting scripts: `_audit_references.py` (bibliography-only), `_download_refer
 (mirrors), `_sync_reference_translation.py` (Google Doc export, `.md`/`.pptx` citation
 inventory, 5-word shingle page mapping, and side-by-side text diff when an ongoing
 translation such as `JVD`, `AVD`, `SB`, `AA`, or `KD` is updated), `_quote_tool.py verify`
-(blockquotes against local PDFs).
+(blockquotes against the stored or recorded copy), `_check_linked_sources.py` (whether the
+works we only link to are still there and unchanged).
 
 These checks establish reference integrity and quotation matches, not whether a
 paraphrase, translation, or synthesis is conceptually supported. Use the review
@@ -1011,7 +1012,11 @@ translation updates: [update-reference-translation](.agents/skills/update-refere
 
 ### When adding a new local mirror
 
-1. Confirm redistribution rights; add entry to `Scripts/_reference_downloads.py`
+1. Confirm that the licence lets us pass on copies: public domain, a Creative Commons
+   licence, or the holder's written permission. A PDF that is free to read on an
+   author's or university's page, or on arXiv under its own licence, does **not** give
+   that right; link to it instead (next section). Then add an entry to
+   `Scripts/_reference_downloads.py`
 2. `python Scripts/_download_references.py --tag "<Tag>"`
 3. Point the study entry at `../References/...`; update `References/README.md`,
    `MANIFEST.md`, and `NOT-DOWNLOADED.md` as appropriate
@@ -1025,9 +1030,48 @@ Link the external DOI or publisher URL in the study; add or keep a row in
 `References/NOT-DOWNLOADED.md`. **Do not** commit empty files or HTML-as-PDF placeholders
 under `References/`.
 
+### Quoting a work that we only link to
+
+A quote from a linked work must stay as checkable as one from a stored work:
+
+1. Quote from a copy that anyone can open, and name the page of **that** copy. If the
+   main link leads somewhere else (a DOI, a reprint), link the copy as well and say
+   that the page numbers refer to it.
+2. For a PDF, record that copy in `References/r2-artifacts.json`: `storage:
+   external-link-only`, its address in `source.urls`, its size and SHA-256, and the
+   date in `linked.checked_on`. The file itself is never committed or published;
+   `_quote_tool.py verify` fetches it into the ignored cache and refuses any other
+   version.
+3. For a web page that keeps old editions (the Stanford Encyclopedia of Philosophy
+   does), link the dated edition we quote.
+4. Work we cannot read in full is cited for what we did read, and never quoted.
+
+`_quote_tool.py verify` ends with a list of the quotes it could not check and fails
+when a recorded source does not open. An empty list is the aim; a quote on it is not
+a verified quote.
+
+### When a source has changed
+
+`Scripts/_check_linked_sources.py` looks at the recorded copies and at the pages we
+quote; `--links` adds every other outside link in the studies. The "Linked source
+check" workflow runs it monthly and keeps one issue open while there is something to do.
+
+- **Changed:** open the new version and compare each passage we quote or cite by page.
+  If it still says the same, correct the page numbers, then run
+  `python Scripts/_check_linked_sources.py --accept "<Tag>"`. If the wording has changed,
+  quote the new wording or link the older edition; if the author has withdrawn the
+  point, revise the study.
+- **Gone:** find the work's new address or a lasting one (DOI, archived edition). A
+  quote whose source can no longer be opened anywhere is removed or paraphrased from a
+  source that can.
+- **Not looked at for more than a year:** the site refuses programs. Open it in a
+  browser, compare, and add `--by-hand` to the command above.
+
 ### Completion check
 
 - [ ] `python Scripts/_check_references.py` exits 0
+- [ ] `python Scripts/_quote_tool.py verify --study <Slug>` lists no unchecked quote
+- [ ] `python Scripts/_check_linked_sources.py` exits 0 when a linked work was added or changed
 - [ ] No `file://` reference links in regenerated study PDFs
 - [ ] `References/README.md`, `MANIFEST.md`, and `NOT-DOWNLOADED.md` agree on local vs external
 - [ ] Study PDFs regenerated when bibliography links changed
