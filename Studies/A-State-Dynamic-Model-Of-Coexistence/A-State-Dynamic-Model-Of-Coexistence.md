@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 8:57 PM IST
+**Edited on:** December 30, 2026, 9:03 PM IST
 **Status:** Released
 **The question:** How does continuous unit activity in coexistence scale through the conscious self (*jeevan*) to values, evaluation, family living, and universal human orderliness — and how can that connected process be stated both in plain philosophical language and as an explicit state-dynamic model?
 
@@ -636,15 +636,15 @@ The garden becomes part of this wider order when its learning and production ser
 
 ### 11.4 Five functions of human orderliness
 
-Human orderliness is maintained through education–sanskar, justice–security, health–restraint, production–work, and exchange–storage. Participation in these five functions connects living in a family with universal orderliness. Each function serves the four human goals and depends on the others (JV, pp. 109–110, 140).
+Human orderliness is maintained through education–sanskar, justice–security, health–restraint, production, and exchange–reserve. Participation in these five functions connects living in a family with universal orderliness. Each function serves the four human goals and depends on the others (JV, pp. 109–110, 140).
 
 | Function | Responsibility it fulfils | Expression in the garden example |
 |---|---|---|
 | Education–sanskar | Making understanding and the ability for humane participation available to each person | Explaining cultivation and its purpose, inviting questions, practising together, and preparing the learner to guide others |
 | Justice–security | Recognising responsibilities, evaluating fulfilment, correcting injustice, and protecting the conditions of participation | Agreeing duties, hearing affected people, attending to unmet needs, and correcting exclusion or damage |
 | Health–restraint | Sustaining bodily capability and the disciplined use of the body and available means | Suitable tasks, rest, nourishment, accessible tools, and assistance where needed |
-| Production–work | Providing useful things through knowledge, skill, labour, and participation with nature | Growing food, maintaining tools, conserving water, and renewing the soil |
-| Exchange–storage | Maintaining the availability of needed things across persons and times | Sharing produce, obtaining inputs through exchange, keeping seed, and storing food for later use |
+| Production | Providing useful things through knowledge, skill, labour, and participation with nature | Growing food, maintaining tools, conserving water, and renewing the soil |
+| Exchange–reserve | Maintaining the availability of needed things across persons and times | Sharing produce, obtaining inputs through exchange, keeping seed, and storing food for later use |
 
 A sound plan needs water, tools, time, knowledge, and bodily capability. When one of these is unavailable, participants can revise the work, obtain assistance, or change the arrangement. When a learner performs a task but cannot explain its purpose, teaching must continue. When production increases while soil fertility declines or a household remains unprovided for, the result directs attention to regeneration and distribution. These are connected responsibilities within one activity.
 

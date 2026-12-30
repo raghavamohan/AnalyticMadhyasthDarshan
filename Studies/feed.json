@@ -6,6 +6,69 @@
   "description": "Draft and released studies, newest Edited-on timestamp first. In-progress (ongoing) rows are omitted.",
   "items": [
     {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html",
+      "title": "Prosperity Economics and Right Use",
+      "content_text": "Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-30T21:03:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html",
+      "title": "From Unit Activity to Human Orderliness: A State-Dynamic Reconstruction of Coexistence",
+      "content_text": "A synthesis of coexistence as unit activity, connecting ontology with Jeevan's concentric faculties, evaluation, values, justice, and continuous realised fulfilment. It explains how humane living extends through five social functions, universal participation, and awakened tradition, with the formal model developed in appendices.",
+      "tags": [
+        "formal",
+        "released"
+      ],
+      "date_modified": "2026-12-30T21:03:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.html",
+      "title": "Axiology: Value Theory",
+      "content_text": "Value as essentiality in active units: Madhyasth Darshan's forms of value, their recognition and fulfilment, what endures or changes, and the distinct senses in which values are compared",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-30T21:03:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.html",
       "title": "The Ontology of Coexistence",
@@ -43,27 +106,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html",
-      "title": "Prosperity Economics and Right Use",
-      "content_text": "Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-12-30T20:57:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf",
           "mime_type": "application/pdf"
         }
       ]
@@ -132,27 +174,6 @@
       ]
     },
     {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html",
-      "title": "From Unit Activity to Human Orderliness: A State-Dynamic Reconstruction of Coexistence",
-      "content_text": "A synthesis of coexistence as unit activity, connecting ontology with Jeevan's concentric faculties, evaluation, values, justice, and continuous realised fulfilment. It explains how humane living extends through five social functions, universal participation, and awakened tradition, with the formal model developed in appendices.",
-      "tags": [
-        "formal",
-        "released"
-      ],
-      "date_modified": "2026-12-30T20:57:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/Family-Relationships-And-Values/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/Family-Relationships-And-Values/Family-Relationships-And-Values.html",
       "title": "Family Relationships and Values",
@@ -190,27 +211,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.html",
-      "title": "Axiology: Value Theory",
-      "content_text": "Value as essentiality in active units: Madhyasth Darshan's forms of value, their recognition and fulfilment, what endures or changes, and the distinct senses in which values are compared",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-12-30T20:57:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.pdf",
           "mime_type": "application/pdf"
         }
       ]

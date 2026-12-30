@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 8:57 PM IST
+**Edited on:** December 30, 2026, 9:03 PM IST
 **Status:** Released
 **The question:** How does value belong to a unit as activity in coexistence, and how is it understood, established, and fulfilled in human living? What forms does value take, what endures or changes with time, and in what senses can values be compared? How does the Co-existentialism of Shri A. Nagraj compare with Advaita Vedanta, modern Western value theory, and the natural and social sciences?
 
@@ -170,7 +170,7 @@ Education develops the reception and assimilation of value-conduct, *aapyayan*, 
 
 Evidence (*praman*) connects realisation, behaviour, and application. Knowledge of coexistence becomes evident through just relationships, resolved thought, and the right-use of means. The account of knowledge, law, regulation, balance, justice, *dharma*, and truth joins understanding with these responsibilities: effective production, fulfilled relationships, and continuity of resolution each contribute to the assessment of living (MVD, pp. 12, 80, 137, 156, 174; AVD, p. 265).
 
-Continuity across generations requires education and institutions that support these responsibilities. Education–sanskar, justice–security, production–work, exchange–storage, and health–restraint form the five systems of human orderliness (MVD, p. 260; AVD, p. 265; [The Ontology of Coexistence](../The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf), §1.15). Value education develops knowing, believing, recognising, and fulfilling through study, practice, and self-evaluation. An awakened tradition makes understanding available to each generation through such participation (KD, pp. 18–19; MVD, p. 87; [Ethics and Morals in Human Beings](../Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf), §§3.1, 3.5–3.6).
+Continuity across generations requires education and institutions that support these responsibilities. Education–sanskar, justice–security, production, exchange–reserve, and health–restraint form the five systems of human orderliness (MVD, p. 260; AVD, p. 265; [The Ontology of Coexistence](../The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf), §1.15). Value education develops knowing, believing, recognising, and fulfilling through study, practice, and self-evaluation. An awakened tradition makes understanding available to each generation through such participation (KD, pp. 18–19; MVD, p. 87; [Ethics and Morals in Human Beings](../Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf), §§3.1, 3.5–3.6).
 
 Understood meaning, actual fulfilment, and public evidence remain distinguishable. Appendix A formalises their structural relations; §7.8 examines how educational learning matures into settled establishment and living continuity.
 

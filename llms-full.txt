@@ -47,7 +47,7 @@ What knowledge is, who the knower is, and what can be known: coexistence, jeevan
 Value as essentiality in active units: Madhyasth Darshan's forms of value, their recognition and fulfilment, what endures or changes, and the distinct senses in which values are compared
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 8:57 PM IST
+- Edited on: Dec 30, 2026, 9:03 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.pdf
@@ -107,7 +107,7 @@ Examines Madhyasth Darshan's claim that organisations grounded in fear or accumu
 Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 8:57 PM IST
+- Edited on: Dec 30, 2026, 9:03 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf
@@ -157,7 +157,7 @@ Where artificial intelligence belongs in coexistence: whether a machine can know
 A synthesis of coexistence as unit activity, connecting ontology with Jeevan's concentric faculties, evaluation, values, justice, and continuous realised fulfilment. It explains how humane living extends through five social functions, universal participation, and awakened tradition, with the formal model developed in appendices.
 
 - Collection: formal · Status: released
-- Edited on: Dec 30, 2026, 8:57 PM IST
+- Edited on: Dec 30, 2026, 9:03 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.pdf
