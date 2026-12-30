@@ -15,7 +15,7 @@ structure is unclear are marked and listed in
 [source-image review ledger](AA-Source-Image-Review-Ledger.md); terminology follows
 the approved decisions in [`AA-Glossary-Additions.md`](AA-Glossary-Additions.md).
 
-**Edited on:** December 30, 2026, 1:20 PM IST
+**Edited on:** December 30, 2026, 1:28 PM IST
 
 ---
 
@@ -1093,7 +1093,7 @@ The work of reckoning activity has been seen to be done in, from and for the hum
 
 **Usefulness** — the utilisation of body, mind and wealth in the nourishment and protection of the body and in social participation.
 
-**Right-use** — utilisation and purpose in the motion of undivided society, that is, in the motion of culture and civilisation. The utilisation of resources in the form of body, mind and wealth carried out in orderliness and in participation in the overall orderliness.
+**Right-use** — utilisation and purpose in participation in undivided society, that is, in the motion of culture and civilisation. The utilisation of resources in the form of body, mind and wealth carried out in orderliness and in participation in the overall orderliness.
 
 In the art of living while letting live as a family human, the accurate use of objects comes into understanding. The use of any object is not possible without body and mind. **Therefore, in use, right-use and the purposeful method, the indivisibility of body, mind and wealth is necessary.**
 

@@ -123,4 +123,6 @@ and Right Use*:
   `MD-Mapping.xlsx`.
 - The AA text follows both from 30 December 2026. The AA page lists in rows 650 and
   2311 were corrected then (p. 72 has no समाज गति; p. 75 and p. 14 were missing).
+- **अखण्ड समाज गति = participation in undivided society** (author decision, 30 December
+  2026; AA p. 94, formerly "the motion of undivided society"). Row 2312 appended.
 
