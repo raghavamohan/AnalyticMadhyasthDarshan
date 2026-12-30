@@ -15,6 +15,8 @@
     "comment": "Chrome build every PDF regeneration must use, asserted at launch by _chrome.js. PDF pagination depends on Chrome hyphenation, so this is pinned rather than assumed. PDFs committed before this pin was introduced were rendered by an older Chrome and will repaginate on their next regeneration, with no change to their text. Change this value only together with regenerated PDFs."
   },
   "overrides": {
-    "extract-zip": "$extract-zip"
+    "basic-ftp": "^6.2.4",
+    "extract-zip": "$extract-zip",
+    "zod": "^4.6.6"
   }
 }

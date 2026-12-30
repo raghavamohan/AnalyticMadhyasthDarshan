@@ -19,9 +19,14 @@
 # To bump: edit a version, then let `pdf-pipeline-smoke.yml` run (it triggers on
 # this file) and regenerate any study whose PDF changes, in the same pull
 # request. Never bump a version and committed PDFs in separate commits.
+#
+# pypdf, Pillow and soupsieve were raised on 2026-12-29 to clear security alerts,
+# each to the first release with every available fix. The study, deck and KD
+# bilingual PDFs compared before and after were byte-identical; the AA bilingual
+# PDF differed in bytes but not in any rendered page.
 
 markdown==3.10.3
-pypdf==6.16.2
+pypdf==7.2.0
 pymupdf==1.28.2
 pdfplumber==0.11.10
 openpyxl==3.1.5
@@ -45,7 +50,7 @@ tzdata==2026.2
 # pypdfium2 do pdfplumber's text extraction, lxml backs python-docx and
 # python-pptx, Pillow handles images. Refresh with `pip freeze` after a bump of
 # anything above, keeping the two groups separate.
-Pillow==12.3.0
+Pillow==13.0.0
 XlsxWriter==3.2.9
 cffi==2.1.1
 charset-normalizer==3.5.1
@@ -55,5 +60,5 @@ lxml==6.1.2
 pdfminer.six==20260107
 pycparser==3.0
 pypdfium2==5.13.0
-soupsieve==2.5
+soupsieve==4.0
 typing_extensions==4.16.0

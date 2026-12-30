@@ -2723,7 +2723,7 @@ function renderMarkdownPreview() {
   setTimeout(() => {
     if (previewRequest === id && status.textContent === 'Rendering preview…') status.textContent = 'Preview did not finish loading. Check your connection and reopen Preview; your source remains in the editor.';
   }, 12000);
-  if (!frame.getAttribute('src')) { frame.onload = send; frame.src = 'portal/preview.html?v=c51fa0d004f7c3cb'; }
+  if (!frame.getAttribute('src')) { frame.onload = send; frame.src = 'portal/preview.html?v=953ab4a9f5dd8cc8'; }
   else send();
 }
 addEventListener('message', event => {
