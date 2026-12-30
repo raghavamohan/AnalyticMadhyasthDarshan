@@ -191,15 +191,10 @@ def _normalized_pdf_target(html_row: dict, pdf_repo_path: str) -> dict:
             "r2_key": pdf_repo_path,
             "public_url": f"{site_root}/{pdf_repo_path}",
         }
-    urls = list((html_row.get("source") or {}).get("urls") or [])
-    if not urls:
-        raise ValueError(f"rights-blocked normalized reference has no canonical URL: {pdf_repo_path}")
-    canonical_url = next((url for url in urls if "web.archive.org" not in url), urls[0])
-    return {
-        "storage": "external-only-rights-review",
-        "r2_key": None,
-        "public_url": canonical_url,
-    }
+    raise ValueError(
+        f"no recorded licence lets us pass on {pdf_repo_path}; "
+        "link to the work and record it as link-only instead (AGENTS.md section 6)"
+    )
 
 
 def _mime_type(path: Path) -> str:
@@ -353,7 +348,6 @@ def public_delivery_url(repo_path: str, data: dict | None = None) -> str | None:
         "r2-public",
         "git-retained-active-translation",
         "git-retained-rights-review",
-        "external-only-rights-review",
         LINK_ONLY,
     }:
         return None
@@ -535,8 +529,6 @@ def apply_storage_policy() -> None:
             if original is None:
                 raise ValueError(f"normalized PDF has no original manifest row: {repo_path}")
             row["target"] = _normalized_pdf_target(original, repo_path)
-            if row["target"]["storage"] == "external-only-rights-review":
-                row["state"] = "generated-local"
         elif rights.get("status") == "review-required":
             row["state"] = "git-retained"
             row["target"] = {
@@ -730,7 +722,7 @@ def main() -> int:
     actions.add_argument(
         "--apply-storage-policy",
         action="store_true",
-        help="Reconcile R2, Git-retained, external-only, and generated targets.",
+        help="Reconcile R2, Git-retained, and generated targets.",
     )
     parser.add_argument(
         "--force",

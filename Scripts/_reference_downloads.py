@@ -108,33 +108,10 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
         tag="BSB",
     ),
     DownloadEntry(
-        dest="Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.html",
-        urls=("https://plato.stanford.edu/entries/shankara/",),
-        tag="AV",
-        notes="SEP snapshot; existing repo practice for quote verification.",
-    ),
-    DownloadEntry(
-        dest="Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.html",
-        urls=(
-            "https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa",
-        ),
-        tag="Poorvam Rasa",
-    ),
-    DownloadEntry(
         dest="Science/Crockett-2013-Models-of-Morality.pdf",
         urls=("https://pmc.ncbi.nlm.nih.gov/articles/PMC3768123/pdf/fnbeh-07-00106.pdf",),
         tag="Crockett 2013",
         notes="CC BY; license statement embedded in the PDF.",
-    ),
-    DownloadEntry(
-        dest="Science/Carroll-2010-Energy-Is-Not-Conserved.html",
-        urls=(
-            "https://web.archive.org/web/2020/https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-            "https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-        ),
-        tag="Carroll 2010",
-        min_bytes=10_000,
-        notes="Internet Archive snapshot; live blog returns empty to automated fetch.",
     ),
     DownloadEntry(
         dest="Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf",
@@ -157,31 +134,6 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
         urls=("https://www.frontiersin.org/articles/10.3389/fpsyg.2024.1354719/pdf",),
         tag="Tufft et al. 2024",
         notes="CC BY; license statement embedded in the PDF.",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Concept-of-the-Aesthetic.html",
-        urls=("https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/",),
-        tag="SEP Concept of the Aesthetic",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.html",
-        urls=("https://plato.stanford.edu/entries/kant-aesthetics/",),
-        tag="SEP Kant Aesthetics",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Definition-of-Art.html",
-        urls=("https://plato.stanford.edu/entries/art-definition/",),
-        tag="SEP Definition of Art",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Environmental-Aesthetics.html",
-        urls=("https://plato.stanford.edu/entries/environmental-aesthetics/",),
-        tag="SEP Environmental Aesthetics",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Aesthetics-of-Everyday.html",
-        urls=("https://plato.stanford.edu/entries/aesthetics-of-everyday/",),
-        tag="SEP Aesthetics of the Everyday",
     ),
     DownloadEntry(
         dest="Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf",

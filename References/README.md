@@ -11,8 +11,8 @@ translation sources remain in Git. See
 
 - Small, reviewable Markdown, metadata, manifests, mappings, and translation workspaces.
 - The KD, MSM and AA Hindi source PDFs while those translations are active.
-- Cleaned Markdown for the nine retained webpage snapshots. Their original HTML bytes are
-  private in R2; generated PDFs are build-only unless the manifest records a public right.
+- The Markdown source of the two public-domain works that we typeset ourselves (McTaggart and
+  Vivekananda).
 
 **What is stored outside Git**
 
@@ -20,8 +20,8 @@ translation sources remain in Git. See
   through the allowlisted `amd-generated-pdfs` Worker.
 - Nine original webpage snapshots are retained under the non-public
   `archive/original-html/` prefix.
-- SEP entries and unresolved Poorvam/Carroll derivatives link to their canonical
-  publisher pages rather than being electronically redistributed.
+- Eight web articles (six Stanford Encyclopedia entries, Poorvam, Carroll 2010) are linked
+  only. `r2-artifacts.json` records a dated edition or Web Archive copy that does not change.
 - Nine modern papers that we may not pass on are linked only. For the seven of them whose
   full text is free to read online, `r2-artifacts.json` records the address and SHA-256 of
   the copy that our quotes and page numbers follow.
@@ -130,7 +130,7 @@ For **MVD**, **SB**, and **JV**, Studies bibliographies and quote verification m
 | **Nagel 1974** | [What Is It Like to Be a Bat?](https://doi.org/10.2307/2183914) | Link only. Copyright work; no open licence is recorded for it. Quotes are checked against the free online copy. |
 | **Strawson 2006** | [Realistic Monism](https://doi.org/10.1075/aicr.75.06str) | Link only. Copyright work; no open licence is recorded for it. Quotes are checked against the free online copy. |
 | **Ashtekar and Singh 2011** | [Loop Quantum Cosmology: A Status Report](https://arxiv.org/abs/1108.0893) | Link only. arXiv non-exclusive licence, which lets arXiv distribute it and nobody else. |
-| **Carroll 2010** | [Author's article](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) | External canonical page; cleaned Markdown retained for verification |
+| **Carroll 2010** | [Author's article](https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/) | Link only. Copyright work; no open licence is recorded for it. A dated Web Archive copy is on record. |
 | **Friston 2010** | [The free-energy principle](https://doi.org/10.1038/nrn2787) | Link only. Copyright Macmillan, all rights reserved (statement in the PDF). |
 | **Guth 2007** | [Eternal inflation and its implications](https://arxiv.org/abs/hep-th/0702178) | Link only. The arXiv record shows no licence. |
 | **Feynman 1964** | [The Principle of Least Action](https://www.feynmanlectures.caltech.edu/II_19.html) | Link only. Copyright California Institute of Technology, Gottlieb and Pfeiffer. |
@@ -154,11 +154,11 @@ The [technical note on the 122 activities](../Studies/Artificial-Intelligence-An
 | **Frankish 2016** | [Illusionism as a Theory of Consciousness](https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf) | Link only. Copyright Imprint Academic; the author's own site offers the accepted version for reading. |
 | **Limanowski and Blankenburg 2013** | [Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) | Open access |
 | **Melloni et al. 2025** | [Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) | CC BY 4.0; Europe PMC mirror |
-| **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/entries/aesthetics-of-everyday/) | External canonical page; electronic redistribution is not permitted |
-| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | External canonical page; electronic redistribution is not permitted |
-| **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/entries/art-definition/) | External canonical page; electronic redistribution is not permitted |
-| **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/environmental-aesthetics/) | External canonical page; electronic redistribution is not permitted |
-| **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/kant-aesthetics/) | External canonical page; electronic redistribution is not permitted |
+| **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
+| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
+| **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/art-definition/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
+| **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
+| **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
 | **SEP Moral Psychology** | [SEP entry](https://plato.stanford.edu/entries/moral-psych-emp/) | External canonical page; electronic redistribution is not permitted |
 | **Tufft et al. 2024** | [Tufft-et-al-2024-Flow-Active-Inference.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Tufft-et-al-2024-Flow-Active-Inference.pdf) | Open access |
 | **McTaggart 1908** | [McTaggart-1908-The-Unreality-of-Time.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/McTaggart-1908-The-Unreality-of-Time.pdf) | R2 PDF generated from the public-domain Wikisource transcription; original HTML retained privately |
@@ -178,8 +178,8 @@ The [technical note on the 122 activities](../Studies/Artificial-Intelligence-An
 
 | Tag | File | Notes |
 |-----|------|-------|
-| **AV** | [SEP entry](https://plato.stanford.edu/entries/shankara/) | External canonical page; electronic redistribution is not permitted |
-| **Poorvam Rasa** | [Publisher article](https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa) | External canonical page pending redistribution permission |
+| **AV** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/shankara/) | Link only; redistribution is not permitted. Quotes are checked against this dated edition. |
+| **Poorvam Rasa** | [Publisher article](https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa) | Link only. Copyright work; no open licence is recorded for it. A dated Web Archive copy is on record. |
 | **SEP Natural Law Ethics** | [SEP entry](https://plato.stanford.edu/entries/natural-law-ethics/) | External canonical page; electronic redistribution is not permitted |
 | **SEP Theological Voluntarism** | [SEP entry](https://plato.stanford.edu/entries/voluntarism-theological/) | External canonical page; electronic redistribution is not permitted |
 | **SV** | [SV-Vivekananda-Practical-Vedanta.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | *Practical Vedanta* and nine other lectures, *Complete Works*, Volume 2; public domain. Set from the [Wikisource transcription](Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.md) |

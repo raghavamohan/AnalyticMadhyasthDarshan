@@ -29,7 +29,7 @@ def delivery_map() -> dict[str, str]:
             delivered_target = delivered.get("target") or {}
             storage = delivered_target.get("storage")
             url = delivered_target.get("public_url")
-        if storage not in {"r2-public", "external-only-rights-review", LINK_ONLY} or not url:
+        if storage not in {"r2-public", LINK_ONLY} or not url:
             continue
         result[row["repo_path"]] = str(url)
         if PurePosixPath(row["repo_path"]).suffix.lower() == ".pdf":

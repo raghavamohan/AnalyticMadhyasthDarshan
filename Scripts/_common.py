@@ -574,7 +574,6 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
     readme_path = readme_path or (REFERENCES / "README.md")
     text = readme_path.read_text(encoding="utf-8", errors="replace")
     registry: dict[str, Path] = {}
-    web_tags: dict[str, str] = {}
 
     for match in re.finditer(
         r"\|\s*\*\*([^*|]+)\*\*\s*\|\s*\[([^\]]+)\]\(([^)]+)\)",
@@ -585,7 +584,6 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
         if tag == "MD":
             continue
         if link.startswith("http"):
-            web_tags[tag] = link
             continue
         if "same as" in match.group(2).lower() or "same as" in link.lower():
             continue
@@ -604,12 +602,6 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
             logical_path = store.local_path(artifact)
             for tag in artifact.tags:
                 registry.setdefault(tag, logical_path)
-        # A linked web page that we also keep as cleaned Markdown for checking.
-        for tag, link in web_tags.items():
-            artifact = store.find(link)
-            markdown = BASE / Path(artifact.repo_path).with_suffix(".md") if artifact else None
-            if markdown and markdown.is_file():
-                registry.setdefault(tag, markdown.resolve())
     except (OSError, ValueError):
         pass
 

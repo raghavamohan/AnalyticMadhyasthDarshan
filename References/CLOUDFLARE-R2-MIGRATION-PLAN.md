@@ -17,18 +17,16 @@ in Git by design. Git history has not been rewritten.
 | R2 bucket | Private `amd-reference-archive` |
 | Delivery Worker | Existing `amd-generated-pdfs`, with a second R2 binding |
 | Public route | `analyticmadhyasthdarshan.org/References/*` |
-| Public R2 PDFs | 25 objects, 272.91 MiB |
+| Public R2 PDFs | 26 objects, 273.05 MiB |
 | Private original HTML | 9 objects, 1.42 MiB |
-| Removed from current Git tree | 36 uploaded payloads plus 1 generated HTML |
-| Approved, still to be moved from Git | 1 PDF (Vivekananda), 0.79 MiB |
-| Linked only, checked by SHA-256 | 7 works, not stored |
+| Removed from current Git tree | 37 uploaded payloads plus 1 generated HTML |
+| Linked only, checked by SHA-256 | 15 works, not stored |
 | Retained active translation PDFs | KD, MSM and AA sources plus 2 generated KD review PDFs, 107.94 MiB |
-| External-only generated derivatives | 8 PDFs, 3.88 MiB |
 | Generated on demand | 1 transcript HTML, 0.15 MiB |
 | Manifest | `References/r2-artifacts.json`, 57 artifact records |
-| Public verification | All 25 objects passed S3 checks and the full public delivery audit |
-| Fresh-clone proof | All 25 hydrated and checksum-verified without credentials |
-| Next action | After its first publication, mark the Vivekananda PDF `r2-published` and drop the Git copy; defer Git history cleanup until separately approved |
+| Public verification | All 26 objects passed S3 checks and the full public delivery audit |
+| Fresh-clone proof | All 26 hydrated and checksum-verified without credentials |
+| Next action | None for the files; Git history cleanup is deferred until separately approved |
 
 No secret values are recorded in this repository. The current S3 credential was
 sufficient for create/probe/upload/verify work. The current Cloudflare API token
@@ -45,7 +43,8 @@ was sufficient to bind the bucket, deploy the Worker, and attach the route.
 - The Worker serves only exact manifest-listed public objects. All other
   `/References/*` requests pass through to GitHub Pages, which keeps retained files
   and repository control documents available.
-- Original third-party HTML snapshots are private. Cleaned Markdown remains in Git.
+- Original third-party HTML snapshots are private. Cleaned Markdown is kept in Git only for
+  a work whose licence lets us pass on copies.
   A derivative PDF is public only when the manifest records a redistribution basis.
 - Generated study/application HTML links to other studies' `.html` readers. Source
   citations link to R2 PDFs, retained Git PDFs, or the canonical publisher page as
@@ -117,8 +116,9 @@ Their exact URLs, object keys, hashes, sizes, licenses, and publication state ar
 
 Nine Stanford Encyclopedia of Philosophy entries link to SEP because its terms
 allow linking but not electronic redistribution. Poorvam and Carroll also link to
-their canonical pages pending a clear redistribution grant. Their cleaned Markdown
-is retained for review/build reproducibility; their generated PDFs are not served.
+their canonical pages, because no open licence is recorded for them. The cleaned
+Markdown of eight of these articles was public in Git until December 2026. It is
+removed, and `r2-artifacts.json` records a dated copy of each to check quotes against.
 
 Nine modern papers are linked only since the rights review of December 2026; the list is
 in [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md).
@@ -151,7 +151,7 @@ deterministically renderable PDFs. Their original HTML is stored only under the 
 archive prefix. The three cited SEP entries for natural-law ethics, theological
 voluntarism, and empirical moral psychology are canonical-link-only and have no local
 snapshot or derivative. Only the public-domain McTaggart derivative is in the public R2
-allowlist; the other eight retained derivatives link to their canonical publishers.
+allowlist. The other eight were removed in December 2026 and are linked only.
 
 For normalized derivatives, the cleaned Markdown and embedded fonts determine the
 content, while Chromium's PDF container encoding still varies by host operating system.

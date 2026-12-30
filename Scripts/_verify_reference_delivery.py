@@ -78,14 +78,14 @@ def main(argv: list[str] | None = None) -> int:
             retained = next(
                 row
                 for row in load_manifest()["artifacts"]
-                if (row.get("target") or {}).get("storage") == "git-retained-rights-review"
+                if (row.get("target") or {}).get("storage") == "git-retained-active-translation"
             )
             retained_url = base_url.rstrip("/") + "/" + urllib.parse.quote(
                 retained["repo_path"], safe="/"
             )
             status, headers, _ = _request(retained_url, method="HEAD")
             if status != 200 or headers.get("x-amd-pdf-origin") == "r2":
-                errors.append("rights-review reference PDF did not pass through to origin")
+                errors.append("reference PDF kept in Git did not pass through to origin")
 
         if errors:
             print("Reference delivery verification failed:\n  - " + "\n  - ".join(errors))

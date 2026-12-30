@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) - a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 9:14 AM IST
+**Edited on:** December 30, 2026, 9:24 AM IST
 **Status:** Draft
 
 **The question:** What is aesthetics? Is beauty a property of objects, a state of the subject, a social convention, a kind of taste, an experience of art, an environmental relation, or a sign of deeper harmony? How do **modern philosophies** approach aesthetics, how does **Madhyasth Darshan** understand it, and does **Advaita Vedanta** have anything direct to say on the subject?
@@ -584,7 +584,7 @@ Madhyasth Darshan does not yet give a complete aesthetics of art, but it gives a
 ### Modern aesthetics
 
 - **SEP Concept of the Aesthetic** - [*The Concept of the Aesthetic*](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/), Stanford Encyclopedia of Philosophy, Spring 2026 edition.
-- **SEP Kant Aesthetics** - [*Kant's Aesthetics and Teleology*](https://plato.stanford.edu/entries/kant-aesthetics/), Stanford Encyclopedia of Philosophy.
-- **SEP Definition of Art** - [*The Definition of Art*](https://plato.stanford.edu/entries/art-definition/), Stanford Encyclopedia of Philosophy.
-- **SEP Environmental Aesthetics** - [*Environmental Aesthetics*](https://plato.stanford.edu/entries/environmental-aesthetics/), Stanford Encyclopedia of Philosophy.
-- **SEP Aesthetics of the Everyday** - [*Aesthetics of the Everyday*](https://plato.stanford.edu/entries/aesthetics-of-everyday/), Stanford Encyclopedia of Philosophy.
+- **SEP Kant Aesthetics** - [*Kant's Aesthetics and Teleology*](https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/), Stanford Encyclopedia of Philosophy, Fall 2026 edition.
+- **SEP Definition of Art** - [*The Definition of Art*](https://plato.stanford.edu/archives/fall2026/entries/art-definition/), Stanford Encyclopedia of Philosophy, Fall 2026 edition.
+- **SEP Environmental Aesthetics** - [*Environmental Aesthetics*](https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/), Stanford Encyclopedia of Philosophy, Fall 2026 edition.
+- **SEP Aesthetics of the Everyday** - [*Aesthetics of the Everyday*](https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/), Stanford Encyclopedia of Philosophy, Fall 2026 edition.
