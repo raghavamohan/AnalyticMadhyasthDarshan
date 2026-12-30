@@ -154,6 +154,7 @@ protection), and `API-SMOKE` (authenticated write smoke).
 
 | ID | Pri | Status | Remaining need |
 | --- | --- | --- | --- |
+| CF-PDF-206 | P2 | pending | The PDF Worker answers a request for a whole file with `206 Partial Content` instead of `200` (seen live 30 December 2026). R2 reports a range even when the visitor sent none, so `infra/generated-pdf-worker/src/index.js` should send 206 only when the request has a `Range` header. Add a test. |
 | CF-PDF-CACHE | P2 | later | Generated study PDFs remain `must-revalidate` (live HEAD 18 Sep 2026). Catalog HTML with a revision is immutable for a year. Measure with `UX-06` before lengthening PDF cache or adding revisioned PDF URLs. |
 | CF-HSTS | P3 | deferred | Optional submission of `analyticmadhyasthdarshan.org` to the HSTS preload list. The header already includes `preload`. Hard to undo. |
 

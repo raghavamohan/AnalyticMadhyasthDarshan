@@ -17,18 +17,16 @@ in Git by design. Git history has not been rewritten.
 | R2 bucket | Private `amd-reference-archive` |
 | Delivery Worker | Existing `amd-generated-pdfs`, with a second R2 binding |
 | Public route | `analyticmadhyasthdarshan.org/References/*` |
-| Public R2 PDFs | 25 objects, 272.91 MiB |
+| Public R2 PDFs | 26 objects, 273.05 MiB |
 | Private original HTML | 9 objects, 1.42 MiB |
-| Removed from current Git tree | 36 uploaded payloads plus 1 generated HTML |
-| Approved, still to be moved from Git | 1 PDF (Vivekananda), 0.79 MiB |
-| Linked only, checked by SHA-256 | 7 works, not stored |
+| Removed from current Git tree | 37 uploaded payloads plus 1 generated HTML |
+| Linked only, checked by SHA-256 | 15 works, not stored |
 | Retained active translation PDFs | KD, MSM and AA sources plus 2 generated KD review PDFs, 107.94 MiB |
-| External-only generated derivatives | 8 PDFs, 3.88 MiB |
 | Generated on demand | 1 transcript HTML, 0.15 MiB |
 | Manifest | `References/r2-artifacts.json`, 57 artifact records |
-| Public verification | All 25 objects passed S3 checks and the full public delivery audit |
-| Fresh-clone proof | All 25 hydrated and checksum-verified without credentials |
-| Next action | After its first publication, mark the Vivekananda PDF `r2-published` and drop the Git copy; defer Git history cleanup until separately approved |
+| Public verification | All 26 objects passed S3 checks and the full public delivery audit |
+| Fresh-clone proof | All 26 hydrated and checksum-verified without credentials |
+| Next action | None for the files; Git history cleanup is deferred until separately approved |
 
 No secret values are recorded in this repository. The current S3 credential was
 sufficient for create/probe/upload/verify work. The current Cloudflare API token
