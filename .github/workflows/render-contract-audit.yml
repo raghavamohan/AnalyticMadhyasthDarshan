@@ -7,6 +7,8 @@ on:
       - 'Scripts/_render_environment.py'
       - 'Scripts/render-contract.json'
       - '.github/actions/setup-study-env/action.yml'
+      - '.github/actions/setup-presentation-renderer/action.yml'
+      - 'Scripts/presentation-pipeline.json'
       - '.github/workflows/render-contract-audit.yml'
 
 permissions:
@@ -25,8 +27,7 @@ jobs:
       - uses: ./.github/actions/setup-study-env
       - name: Install production renderer before observing Windows fonts
         if: runner.os == 'Windows'
-        shell: pwsh
-        run: ./Scripts/_install_presentation_renderer.ps1 -Profile libreoffice-production -CacheDirectory "$env:RUNNER_TEMP\presentation-renderers"
+        uses: ./.github/actions/setup-presentation-renderer
       - name: Record actual runtime and font inventory
         shell: bash
         run: python Scripts/_render_environment.py --record "$RUNNER_TEMP/render-environment.json"

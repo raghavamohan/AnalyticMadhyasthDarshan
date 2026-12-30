@@ -166,6 +166,7 @@ Which scripts CI actually executes:
 | [`studies-index-check.yml`](../.github/workflows/studies-index-check.yml) — **every** PR, and push to `master` | [`_verify_studies_index.py`](_verify_studies_index.py), every non-held suite discovered by [`_run_test_suites.py`](_run_test_suites.py), and [`_sync_agent_rules.py --check`](_sync_agent_rules.py) |
 | [`pdf-pipeline-smoke.yml`](../.github/workflows/pdf-pipeline-smoke.yml) — PDF pipeline paths, or on demand | [`_verify_pdf_reproducible.py`](_verify_pdf_reproducible.py) |
 | [`presentation-pipeline-smoke.yml`](../.github/workflows/presentation-pipeline-smoke.yml) — deck pipeline paths, or on demand | [`_verify_presentation_reproducible.py`](_verify_presentation_reproducible.py) |
+| [`presentation-renderer-copy.yml`](../.github/workflows/presentation-renderer-copy.yml) — every three days, or when the pinned renderer changes on `master` | [`_install_presentation_renderer.ps1`](_install_presentation_renderer.ps1), download and checksum only |
 | [`proposal-approved.yml`](../.github/workflows/proposal-approved.yml) — `proposal-approved` label | [`_bootstrap_proposal_study.py`](_bootstrap_proposal_study.py) |
 
 Test suites are discovered by **denylist**: [`_run_test_suites.py`](_run_test_suites.py)
