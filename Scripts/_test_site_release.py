@@ -272,7 +272,8 @@ class ReleaseTests(unittest.TestCase):
                 response.headers = {}
                 return response
             with patch.object(publisher, 'public_state', return_value={'revision':manifest['revision']}), \
-                 patch.object(publisher, 'urlopen', side_effect=respond):
+                 patch.object(publisher, 'urlopen', side_effect=respond), \
+                 patch.object(publisher.time, 'sleep'):
                 if origin_body == source:
                     publisher.audit('https://' + publisher.cf.SITE_HOST, self.root, manifest, origin_base='https://origin.example')
                 else:
@@ -341,6 +342,51 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 4])
         self.assertTrue(broken.closed)
         self.assertTrue(healthy.closed)
+
+    def test_audit_waits_for_late_files_on_the_origin_and_the_public_host(self):
+        path, old, new = '/References/a.pdf', b'old copy', b'new copy!'
+        manifest = {'revision': 'a'*64, 'files': {path: {'bytes': len(new), 'sha256': release.digest(new)}}}
+        def reply(body):
+            response = io.BytesIO(body)
+            response.status, response.headers = 200, {}
+            return response
+        # Each row: address, stale replies before the new file, should pass, requests made.
+        for base, late, passes, requests in [
+            ('https://' + publisher.cf.SITE_HOST, 2, True, 3),
+            ('https://amd-site.example.workers.dev', 2, True, 3),
+            ('https://' + publisher.cf.SITE_HOST, 6, False, 6),
+            ('https://amd-site.example.workers.dev', 6, False, 6),
+            ('https://elsewhere.example', 1, False, 1),
+        ]:
+            with self.subTest(base=base, late=late), \
+                 patch.object(publisher, 'public_state', return_value={'revision': manifest['revision']}), \
+                 patch.object(publisher, 'urlopen', side_effect=[reply(old) for _ in range(late)] + [reply(new)]) as fetch, \
+                 patch.object(publisher.time, 'sleep') as sleep:
+                if passes:
+                    publisher.audit(base, self.root, manifest)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'checksum/size'):
+                        publisher.audit(base, self.root, manifest)
+                self.assertEqual(fetch.call_count, requests)
+                self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 4, 8, 10, 10][:requests - 1])
+
+    def test_failed_audit_cancels_queued_files(self):
+        total = 200
+        files = {f'/References/{n:03}.pdf': {'bytes': 3, 'sha256': release.digest(b'new')} for n in range(total)}
+        manifest = {'revision': 'a'*64, 'files': files}
+        def stale(*args, **kwargs):
+            response = io.BytesIO(b'old')
+            response.status, response.headers = 200, {}
+            return response
+        real_sleep = publisher.time.sleep
+        with patch.object(publisher, 'public_state', return_value={'revision': manifest['revision']}), \
+             patch.object(publisher, 'io_workers', return_value=2), \
+             patch.object(publisher, 'urlopen', side_effect=stale) as fetch, \
+             patch.object(publisher.time, 'sleep', side_effect=lambda _: real_sleep(0.005)):
+            with self.assertRaisesRegex(ValueError, 'checksum/size'):
+                publisher.audit('https://' + publisher.cf.SITE_HOST, self.root, manifest)
+        # Without cancellation all 200 files would each be requested six times.
+        self.assertLess(fetch.call_count, total * 6 // 4)
 
     def test_audit_network_retry_is_bounded_and_does_not_retry_security_or_content_errors(self):
         from unittest.mock import Mock
