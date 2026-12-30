@@ -3,11 +3,19 @@ name: Presentation pipeline smoke
 # PowerPoint is the accepted fidelity baseline. CI exercises the separately
 # pinned LibreOffice production renderer on Windows; publication remains a
 # distinct later step and is not authorized by this smoke workflow.
+#
+# The paths below only spare other PRs this workflow; the plan job still decides
+# from the graph. _test_artifact_graph.py fails if a graph input is not covered.
 
 on:
   workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'Scripts/**'
+      - 'requirements.txt'
+      - '.github/actions/setup-presentation-renderer/action.yml'
+      - '.github/workflows/presentation-pipeline-smoke.yml'
 
 permissions:
   contents: read
@@ -55,18 +63,8 @@ jobs:
         with:
           node: 'false'
 
-      - name: Restore pinned LibreOffice installer
-        uses: actions/cache@v6
-        with:
-          path: ${{ runner.temp }}\presentation-renderers
-          key: presentation-renderer-${{ runner.os }}-${{ hashFiles('Scripts/presentation-pipeline.json') }}
-
       - name: Install exact LibreOffice production renderer
-        shell: pwsh
-        run: >-
-          ./Scripts/_install_presentation_renderer.ps1
-          -Profile libreoffice-production
-          -CacheDirectory "$env:RUNNER_TEMP\presentation-renderers"
+        uses: ./.github/actions/setup-presentation-renderer
 
       - name: Require deck fonts
         shell: pwsh

@@ -8,7 +8,7 @@ drafting waited for a working English translation of *Avartansheel Arthshastra*
 pass. It adds a section on measurement and AI in the cyclical economy at the
 author's request, and its structure departs from §4 accordingly.
 **Tracking:** `REF-AA` (Hindi sources), `REF-AA-TR` (working translation) and
-`ST-PE-01` (pre-release checks for the study) in [PENDING.md](../PENDING.md).
+`ST-PE-01` (source checks still open after the study was released) in [PENDING.md](../PENDING.md).
 This plan covers design and method. Open work is tracked only in PENDING.md.
 
 ## 1. Present state

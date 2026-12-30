@@ -24,7 +24,7 @@ def companion_name(name: str, slug: str) -> None:
     if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]*\.(md|pptx)', name)
             or name.casefold() == f'{slug}.md'.casefold()):
         raise ValueError('Choose a companion filename, never the canonical study or a path')
-    if name.endswith('.md') and not name.startswith(('Technical-Note-', 'Research-Note-', 'Presenters-Companion-')):
+    if name.endswith('.md') and not name.startswith(('Technical-Note-', 'Research-Note-', 'Presenters-Companion-', 'Five-Minute-Version-')):
         raise ValueError('Use a technical/research note or presenter-companion filename')
 
 

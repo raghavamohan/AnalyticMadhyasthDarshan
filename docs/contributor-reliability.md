@@ -14,9 +14,16 @@ is documented in [OpenAPI](../openapi/submissions.json) and the
   returns to that workspace when the signed OAuth state is valid. Expired
   sessions keep the draft and receipt; sign back in to the same account and
   check an unresolved receipt before retrying. Returning never submits work.
+- Both forms stay locked until the signed-in account's drafts have loaded, because
+  loading empties the forms first. If browser storage does not open, they unlock
+  after at most eight seconds with an error message.
 - Drafts save after a short pause, with an explicit saved/unsaved/error message.
   Each account, study, artifact filename and pull-request revision has its own
   workspace. **Start another proposal** creates an independent proposal draft.
+- Text typed while a draft is being saved, just before the form changes to another
+  draft, is saved with the draft it was typed in. When a button opens the other
+  draft, both forms are locked until it is loaded. When a field changes the study or
+  file, they are not, because a lock would take the keyboard focus away.
 - Open **Saved contributor drafts on this browser** to resume a workspace,
   restore a JSON backup, remove an individual draft or clear this account's
   drafts. Older single-key drafts require explicit assignment to the signed-in
@@ -167,7 +174,11 @@ route check and bundle check also remain green.
 For browser checks, run `python Scripts/_serve_contributor_fixture.py` and open
 `http://127.0.0.1:8766/Studies/submit.html`. Its harness isolates the draft database
 and replaces all API/Turnstile interactions. Select an account, delayed source,
-or lost-response outcome using the fixture controls. The standalone
+or lost-response outcome using the fixture controls. To slow the draft store or the
+sign-in check, set `fixture-store-delay` or `fixture-auth-delay` in session storage
+to a number of milliseconds and reload. While `fixture-hold-writes` is set there, no
+draft save finishes. Browser tests wait for `contributor.ready`
+before they use a form. The standalone
 `Studies/portal/draft-tests.html` uses a fresh temporary database and exercises
 real IndexedDB conflicts, recovery checkpoints, attachment bytes and cleanup.
 These fixtures are never linked from the contributor UI.

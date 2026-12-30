@@ -4,7 +4,8 @@ description: >-
   Add a technical or research note beside an existing study, including SVG,
   raster, Mermaid and math dependencies; generate its HTML/PDF and refresh the
   companion/publication inventory using the same scripts and checks as CI.
-  Use for new Technical-Note-* or Research-Note-* companion Markdown documents.
+  Use for new Technical-Note-* or Research-Note-* companion Markdown documents,
+  and for the Five-Minute-Version-* of a study.
 ---
 
 # Add a technical or research note
@@ -57,7 +58,8 @@ description: >-
    before finalization.
 5. Complete [manage-studies: shared finish](../manage-studies/SKILL.md#shared-finish-before-review)
    without `--study` for a note-only change. Confirm the new note appears in the
-   My Submissions registry, generated-PDF keys and search/offline data. Ordinary
+   My Submissions registry, generated-PDF keys, search/offline data and the
+   "Companion notes" list at the end of its study's page. Ordinary
    technical notes do not go in `companion-pipeline.json`; that manifest is for
    presenter MD/DOCX/JSON/PPTX ownership.
 6. Commit the note, figures/resources, sibling HTML and finalization outputs in
@@ -65,6 +67,28 @@ description: >-
    publication workflow builds/uploads the changed note and reuses unchanged
    study/deck PDFs. A figure shared with another Markdown document requires
    rendering that other consumer too.
+
+## Five-minute version of a study
+
+A study may have one short version for a first reading, beside it as
+`Studies/<Slug>/Five-Minute-Version-<Slug>.md`. It follows the steps above, with
+these differences:
+
+- Its opening says which study it condenses and *condensed from the edition of
+  <Month D, YYYY>*, the date in the study's `**Edited on:**`. The finalizer prints
+  a reminder when the study has a later date. Check the short version against the
+  study, correct it if needed, then move the edition date forward.
+- It takes five minutes at most: about 1,150 words of prose. A test enforces this.
+- It adds nothing of its own. Keep the study's balance of claims, objections and
+  open questions, and its conclusion at the same strength. Read the whole study
+  first, including Editorial Notes.
+- Write in plain words, and explain each source term where it first appears. Link
+  each part to the sections it condenses as `(<Slug>.html#section-id)`; the
+  published-link check fails when a section id changes.
+- It carries no bibliography. Sources stay in the study.
+
+The home page cards, Start here and the line under the study's title link to it
+automatically.
 
 For later edits use [regenerate-study-pdf](../regenerate-study-pdf/SKILL.md).
 For slide delivery scripts use

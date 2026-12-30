@@ -1,8 +1,8 @@
 # Research Note: The Sixty-One Activity Pairs of *Jeevan*
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 19, 2026, 9:46 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled as the source inventory behind §6 of [*Jeevan Architecture*](Research-Note-Jeevan-Architecture.md).
 

@@ -18,6 +18,9 @@ REFERENCES = BASE / "References"
 MANIFEST_PATH = REFERENCES / "r2-artifacts.json"
 DEFAULT_CACHE = SCRIPTS / "_reference_cache"
 USER_AGENT = "AnalyticMadhyasthDarshan-reference-hydrator/1"
+# A work we may link to and quote, but not store or serve. Its row records the
+# free copy that we quote from; that copy is fetched only into the ignored cache.
+LINK_ONLY = "external-link-only"
 
 
 def _safe_relative_path(raw: str) -> str:
@@ -55,6 +58,7 @@ class Artifact:
     r2_key: str | None
     public_url: str | None
     build_path: str | None
+    source_urls: tuple[str, ...] = ()
 
 
 class ReferenceStore:
@@ -108,6 +112,7 @@ class ReferenceStore:
                 if (row.get("generation") or {}).get("build_path")
                 else None
             ),
+            source_urls=tuple(str(url) for url in source.get("urls") or []),
         )
 
     @staticmethod
@@ -197,7 +202,19 @@ class ReferenceStore:
             self.verify_file(cache, artifact)
             return cache
 
-        url = self._download_url(artifact)
+        if artifact.storage != LINK_ONLY:
+            return self._fetch(self._download_url(artifact), artifact, cache)
+        if not artifact.source_urls:
+            raise ValueError(f"{artifact.repo_path} is link-only and records no copy to check quotes against")
+        for index, url in enumerate(artifact.source_urls):
+            try:
+                return self._fetch(url, artifact, cache)
+            except (OSError, ValueError):
+                if index == len(artifact.source_urls) - 1:
+                    raise
+        raise AssertionError("unreachable")
+
+    def _fetch(self, url: str, artifact: Artifact, cache: Path) -> Path:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         cache.parent.mkdir(parents=True, exist_ok=True)
         temp_name = ""

@@ -133,6 +133,10 @@ For local/maintainer runs before opening the PR:
 python Scripts/_rename_study.py --from Old-Slug --to New-Slug --title "New display title" --skip-issue
 ```
 
+The script also records the old slug in `Scripts/former-study-addresses.json`, and the
+finalizer rebuilds `404.html` from it, so that a reader with an old link is shown the
+study under its new name. Commit both files with the rename.
+
 Keep slugs at or under **60 characters**. The portal rejects longer slugs at proposal time.
 
 ## Why this matters

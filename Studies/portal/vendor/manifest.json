@@ -2,8 +2,8 @@
   {
     "file": "markdown-it.min.js",
     "package": "markdown-it",
-    "version": "14.3.0",
-    "sha256": "70fe17bd06c7fa819f03a1ed10957904318103624198845dc893b309bf495e28"
+    "version": "14.3.3",
+    "sha256": "494ba53db1aac9f676317dda7062bd9545b5f0bbe3f12b0ab1ab4f813825cfb0"
   },
   {
     "file": "katex.min.js",
@@ -20,7 +20,7 @@
   {
     "file": "purify.min.js",
     "package": "dompurify",
-    "version": "3.4.14",
-    "sha256": "c2f26ea4fc0d88141c9aa430eb515ac86fce59418ceebd85fa475b87a8d6c3e6"
+    "version": "3.5.0",
+    "sha256": "f69a46022ab1f53e969c8ebbca98172c8995785a9b3be72ea4a12d25b1a1bf67"
   }
 ]

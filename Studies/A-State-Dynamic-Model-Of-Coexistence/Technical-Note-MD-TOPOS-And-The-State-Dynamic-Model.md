@@ -1,8 +1,8 @@
 # Technical Note: MD-TOPOS and the State-Dynamic Model of Coexistence
 
-**Author:** Raghava Mohan Madhwapathi ([AnalyticMadhyasthDarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 14, 2026, 7:13 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal technical note; not a catalog entry. Prepared as a semantic extension note for *[From Unit Activity to Human Orderliness](A-State-Dynamic-Model-Of-Coexistence.pdf)*.
 

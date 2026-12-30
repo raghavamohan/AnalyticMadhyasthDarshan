@@ -1,8 +1,8 @@
 # Research Note: A Proposed External Organisation from the Activity Architecture of *Jeevan*
 
-**Author:** Raghava Mohan Madhwapathi ([analyticmadhyasthdarshan.org](https://analyticmadhyasthdarshan.org))
+**Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** September 19, 2026, 9:30 PM IST
+**Edited on:** December 29, 2026, 5:11 AM IST
 
 **Status:** Internal research note (not a catalog entry). Synthesis of the five-pass activity-to-sphere analysis.
 
@@ -580,4 +580,4 @@ The method supplies a reason for this structure and a disciplined account of its
 - [*From the Activity Architecture of Jeevan to Universal Human Order*](Research-Note-Jeevan-To-Universal-Human-Order.md) - the earlier social thesis now consolidated in this proposal.
 - [*Jeevan Architecture*](Research-Note-Jeevan-Architecture.md) - the account of faculties, activities, embodiment, receptivity, complete functioning, and restfulness.
 - [*A Functional Model of Jeevan*](Research-Note-Jeevan-Functional-Model.md) - the model of orientation, expression, consequence, evaluation, correction, and lasting change.
-- [*Jeevan Activity-to-Sphere Dossier Template*](Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable provenance, lifecycle, clustering, institution-comparison, and validation schema.
+- [*Jeevan Activity-to-Sphere Dossier Template*](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md) - the reusable provenance, lifecycle, clustering, institution-comparison, and validation schema.

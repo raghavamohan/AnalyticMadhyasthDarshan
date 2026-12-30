@@ -21,6 +21,7 @@ from pypdf import PdfReader
 
 from _common import BASE, REFERENCES, configure_utf8_stdio, site_base_url, write_text_lf
 from _reference_downloads import DOWNLOADS
+from _reference_store import LINK_ONLY
 
 MANIFEST_PATH = REFERENCES / "r2-artifacts.json"
 SCHEMA_VERSION = 1
@@ -190,15 +191,10 @@ def _normalized_pdf_target(html_row: dict, pdf_repo_path: str) -> dict:
             "r2_key": pdf_repo_path,
             "public_url": f"{site_root}/{pdf_repo_path}",
         }
-    urls = list((html_row.get("source") or {}).get("urls") or [])
-    if not urls:
-        raise ValueError(f"rights-blocked normalized reference has no canonical URL: {pdf_repo_path}")
-    canonical_url = next((url for url in urls if "web.archive.org" not in url), urls[0])
-    return {
-        "storage": "external-only-rights-review",
-        "r2_key": None,
-        "public_url": canonical_url,
-    }
+    raise ValueError(
+        f"no recorded licence lets us pass on {pdf_repo_path}; "
+        "link to the work and record it as link-only instead (AGENTS.md section 6)"
+    )
 
 
 def _mime_type(path: Path) -> str:
@@ -352,7 +348,7 @@ def public_delivery_url(repo_path: str, data: dict | None = None) -> str | None:
         "r2-public",
         "git-retained-active-translation",
         "git-retained-rights-review",
-        "external-only-rights-review",
+        LINK_ONLY,
     }:
         return None
     return target.get("public_url")
@@ -511,7 +507,7 @@ def apply_storage_policy() -> None:
         row["rights"] = rights
         storage = (row.get("target") or {}).get("storage")
 
-        if storage == "git-retained-active-translation":
+        if storage in {"git-retained-active-translation", LINK_ONLY}:
             continue
         if row.get("kind") == "third-party-html-snapshot":
             row["state"] = "r2-published" if row.get("state") == "r2-published" else "git-source"
@@ -533,8 +529,6 @@ def apply_storage_policy() -> None:
             if original is None:
                 raise ValueError(f"normalized PDF has no original manifest row: {repo_path}")
             row["target"] = _normalized_pdf_target(original, repo_path)
-            if row["target"]["storage"] == "external-only-rights-review":
-                row["state"] = "generated-local"
         elif rights.get("status") == "review-required":
             row["state"] = "git-retained"
             row["target"] = {
@@ -560,6 +554,23 @@ def apply_storage_policy() -> None:
         raise ValueError("storage policy produced an invalid manifest:\n  - " + "\n  - ".join(errors))
     write_text_lf(MANIFEST_PATH, _canonical_json(data))
     print(f"Applied reference storage policy to {changed} artifact(s).")
+
+
+def _link_only_errors(entry: dict, local: Path) -> list[str]:
+    """A linked work needs a public address, the copy we quote from and a check date."""
+    problems = []
+    url = str((entry.get("target") or {}).get("public_url") or "")
+    if not url.startswith(("http://", "https://")) or url.startswith(site_base_url()):
+        problems.append("a link-only work needs its publisher's or author's address")
+    if (entry.get("target") or {}).get("r2_key"):
+        problems.append("a link-only work must not have an R2 key")
+    if not (entry.get("source") or {}).get("urls"):
+        problems.append("record the address of the copy that quotes are checked against")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str((entry.get("linked") or {}).get("checked_on", ""))):
+        problems.append("linked.checked_on must be a date (YYYY-MM-DD)")
+    if local.is_file():
+        problems.append("a link-only work must not be stored in the repository")
+    return problems
 
 
 def manifest_errors(data: dict, *, require_local_sources: bool = False) -> list[str]:
@@ -640,6 +651,9 @@ def manifest_errors(data: dict, *, require_local_sources: bool = False) -> list[
             "git-source",
             "git-retained",
         }
+        if target.get("storage") == LINK_ONLY:
+            errors.extend(f"{normalized}: {problem}" for problem in _link_only_errors(entry, local))
+            continue
         if must_exist and not local.is_file():
             errors.append(f"missing required local source: {normalized}")
             continue
@@ -708,7 +722,7 @@ def main() -> int:
     actions.add_argument(
         "--apply-storage-policy",
         action="store_true",
-        help="Reconcile R2, Git-retained, external-only, and generated targets.",
+        help="Reconcile R2, Git-retained, and generated targets.",
     )
     parser.add_argument(
         "--force",

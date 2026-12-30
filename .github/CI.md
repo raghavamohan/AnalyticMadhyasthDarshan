@@ -66,7 +66,7 @@ flowchart TD
 
 Ignored PDFs are never input hashes. Their absence from a checkout is expected. A missing or mismatched **published R2 object** selects repair. Deck pairs remain atomic in repair and review reuse.
 
-Reproducibility smoke jobs use the graph's rendering-tool inputs. Ordinary PPTX changes run only their selected deck pair in review; they do not start the all-decks repeat-render smoke job. Renderer, toolchain and smoke-harness changes retain repeat-render verification. Planning helpers are excluded from renderer import traversal so they cannot pull unrelated web/Markdown builders into every deck's inputs.
+Reproducibility smoke jobs use the graph's rendering-tool inputs. Their workflows start only when a PR touches `Scripts/`, `requirements.txt` or their own file, and for PDFs also `Assets/KaTeX/` or `CNAME`; the plan job then decides from the graph. `_test_artifact_graph.py` fails if a graph input falls outside those paths. Neither workflow is a required check. Ordinary PPTX changes run only their selected deck pair in review; they do not start the all-decks repeat-render smoke job. Renderer, toolchain and smoke-harness changes retain repeat-render verification. Planning helpers are excluded from renderer import traversal so they cannot pull unrelated web/Markdown builders into every deck's inputs.
 
 ## Preparation and required verification
 
@@ -78,7 +78,7 @@ Portal submissions start as GitHub draft PRs. The context job reports Preparing 
 
 Review artifacts carry input graphs and byte checksums. `_review_artifacts.py` accepts only successful allowlisted runs from a merged same-repository PR or its verified preparation parent. Other heads, forks, changed inputs, expired artifacts, unsafe ZIP paths and bad checksums cannot establish reuse. Structural PDF checks run again in the consuming checkout without rendering. Missing proofs cause builds; partial deck proofs are discarded. Combined job outputs preserve all deck provenance and reject conflicting files. The collector accepts both download layouts: `download-artifact@v7` extracts one matching bundle directly into the destination, while multiple matches have one directory per artifact. Repository-relative output paths and the inventory allowlist apply to both layouts; missing collection prefixes are never inferred.
 
-`_ci_study_pr.py` batches global search/offline finalization and generates changed social cards. Required gates check lifecycle/catalogs, readers/search/offline, social seals, declared companion ownership, references and agent mirrors. `_run_test_suites.py` discovers every `_test_*.py` except its explicit documented hold list. Verification never pushes repairs or changes timestamps. Labels organize review; they do not disable validation.
+`_ci_study_pr.py` batches global search/offline finalization and generates changed social cards. Required gates check lifecycle/catalogs, readers/search/offline, social seals, declared companion ownership, references and agent mirrors. `_run_test_suites.py` discovers every `_test_*.py` except its explicit documented hold list and runs four at a time, so a suite must keep its files in a temporary directory and must not claim a fixed port. Verification never pushes repairs or changes timestamps. Labels organize review; they do not disable validation.
 
 ## Protected publication and storage
 
@@ -118,8 +118,16 @@ the release's integrity and promotion gates.
 `api-synthetics.yml` runs 13 standard-library-only production checks, including MCP
 search tool execution and database-backed discussion statistics reads. Empty
 discussion tables are healthy; missing response fields and MCP tool errors fail.
+Discovery documents that differ from `master` are reported as a release in progress
+until the newest commit is 30 minutes old, and fail after that.
 These supplement configuration readiness and do not exercise authenticated writes
 or email delivery. Run `python -S Scripts/_api_synthetics.py` locally.
+
+`linked-sources.yml` runs `Scripts/_check_linked_sources.py --links` on the second day of
+each month. It keeps one issue open while a work that we quote but do not store has
+changed, or an outside link has gone, and closes it when nothing is left. A site that
+refuses programs is listed in the run summary and does not fail the run until a recorded
+work has gone a year without being looked at.
 
 An independently scheduled local Codex follow-up checks the latest successful
 `master` monitoring run hourly and alerts after three hours without success. It
@@ -146,8 +154,9 @@ The first publication after migration has no prior build receipt. Generated PDFs
 `agent-publications.yml` audits all four exact candidates before its first live
 deployment. `_canary_publications.py` deploys unique, temporary same-zone routes,
 exercises discovery, MCP catalog/Markdown/glossary/reading-path reads and Studies
-API reads, then removes only its owned routes and scripts. Failed checks or cleanup
-prevent a passing receipt. The protected uploader requires a receipt no older than
+API reads, then removes only its owned routes and scripts. Cloudflare can answer 404
+on a new route for a while, so each read is retried for about two minutes. Failed
+checks or cleanup prevent a passing receipt. The protected uploader requires a receipt no older than
 one hour with the same account, executable and bindings. PR jobs have no deployment
 credentials. Post-deployment live audits remain required.
 
@@ -166,6 +175,17 @@ object traversal remove metadata and object-order variation. Every normalization
 compares page geometry, text and raster pixels and preserves tagged structure,
 bookmarks and annotations. Presentation smoke requires byte-identical slides
 **and** notes, with the exact LibreOffice renderer.
+
+The renderer's version, checksum and two download addresses are in
+`Scripts/presentation-pipeline.json`. The first address serves only the current
+release; the archive keeps every release. All deck jobs install it through
+`.github/actions/setup-presentation-renderer`, which uses a saved copy when there is
+one. `presentation-renderer-copy.yml` keeps that copy on `master`, where every pull
+request can read it, so an outage of the LibreOffice servers does not stop deck
+builds. To change the version, use a release that is still supported, compare every
+page of all decks with the published PDFs, and merge it apart from other changes.
+LibreOffice installs its own fonts into Windows, so a new version usually needs a new
+font hash too: take it from the audit's recorded inventory.
 
 Historical reviewed-artifact recovery is bounded to the latest 100 closed PRs.
 Only same-repository PRs merged into master and ancestral to the intended source

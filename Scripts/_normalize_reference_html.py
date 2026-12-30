@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Normalize archived reference webpages into reviewable, script-free Markdown."""
+"""Normalize an archived webpage that we may pass on into reviewable, script-free Markdown.
+
+A page without an open licence is linked, never kept as text (AGENTS.md section 6).
+"""
 from __future__ import annotations
 
 import argparse
@@ -186,44 +189,6 @@ def _finish_markdown(header: list[str], blocks: list[str]) -> str:
     return text
 
 
-def _sep_markdown(source: Path, row: dict) -> str:
-    soup = BeautifulSoup(source.read_bytes(), "html.parser")
-    article = soup.select_one("#aueditable")
-    if article is None:
-        raise ValueError("SEP profile requires #aueditable")
-    title = _collapse((article.find("h1") or soup.title).get_text(" ", strip=True))
-    creator = soup.find("meta", attrs={"name": "DC.creator"})
-    author = _collapse(creator.get("content", "")) if creator else ""
-    base_url = _source_url(row, "https://plato.stanford.edu/")
-    pubinfo = article.select_one("#pubinfo")
-    copyright_node = soup.select_one("#article-copyright")
-
-    selected: list[Tag] = []
-    for selector in ("#preamble", "#main-text", "#bibliography"):
-        node = article.select_one(selector)
-        if node is not None:
-            selected.append(node)
-    if len(selected) != 3:
-        raise ValueError("SEP profile requires preamble, main text, and bibliography")
-
-    header = _archival_header(
-        title=title,
-        author=author,
-        publication="Stanford Encyclopedia of Philosophy",
-        source_url=base_url,
-        row=row,
-        note=_collapse(pubinfo.get_text(" ", strip=True)) if pubinfo else "",
-    )
-
-    blocks: list[str] = []
-    for node in selected:
-        blocks.extend(_blocks(node, base_url))
-    if copyright_node:
-        blocks.extend(["## Copyright", _collapse(copyright_node.get_text(" ", strip=True))])
-
-    return _finish_markdown(header, blocks)
-
-
 def _wikisource_markdown(source: Path, row: dict, soup: BeautifulSoup) -> str:
     content = soup.select_one(".mw-parser-output")
     if content is None:
@@ -248,67 +213,14 @@ def _wikisource_markdown(source: Path, row: dict, soup: BeautifulSoup) -> str:
     return _finish_markdown(header, _blocks(content, base_url))
 
 
-def _carroll_markdown(source: Path, row: dict, soup: BeautifulSoup) -> str:
-    content = soup.select_one("article.post .entry-content")
-    title_node = soup.select_one("article.post .entry-title")
-    if content is None or title_node is None:
-        raise ValueError("Sean Carroll profile requires article.post content and title")
-    published = soup.find("meta", property="article:published_time")
-    note = "Archived blog snapshot"
-    if published and published.get("content"):
-        note += f"; published {published['content'].split('T', 1)[0]}"
-    base_url = _source_url(row, "https://www.preposterousuniverse.com/")
-    header = _archival_header(
-        title=_collapse(title_node.get_text(" ", strip=True)),
-        author="Sean Carroll",
-        publication="Preposterous Universe",
-        source_url=base_url,
-        row=row,
-        note=note,
-    )
-    return _finish_markdown(header, _blocks(content, base_url))
-
-
-def _poorvam_markdown(source: Path, row: dict, soup: BeautifulSoup) -> str:
-    content = soup.select_one("#articleBodyText")
-    title_node = soup.select_one("h1.article-title")
-    if content is None or title_node is None:
-        raise ValueError("Poorvam profile requires #articleBodyText and h1.article-title")
-    for node in content.select(".reading-time-bar, meta"):
-        node.decompose()
-    authors = [
-        _collapse(node.get("content", ""))
-        for node in soup.find_all("meta", attrs={"name": "citation_author"})
-        if node.get("content")
-    ]
-    published = soup.find("meta", property="article:published_time")
-    note = f"Published {published['content'].split('T', 1)[0]}" if published and published.get("content") else ""
-    base_url = _source_url(row, "https://poorvam.com/")
-    header = _archival_header(
-        title=_collapse(title_node.get_text(" ", strip=True)),
-        author="; ".join(authors),
-        publication="Poorvam International Journal of Creative Arts and Cultural Expressions",
-        source_url=base_url,
-        row=row,
-        note=note,
-    )
-    return _finish_markdown(header, _blocks(content, base_url))
-
-
 def normalize(source: Path) -> str:
     source = source.resolve()
     if not source.is_relative_to(REFERENCES) or source.suffix.lower() != ".html":
         raise ValueError("source must be an HTML file under References/")
     row = _manifest_row(source)
     soup = BeautifulSoup(source.read_bytes(), "html.parser")
-    if soup.select_one("#aueditable") is not None:
-        return _sep_markdown(source, row)
     if soup.select_one(".mw-parser-output") is not None:
         return _wikisource_markdown(source, row, soup)
-    if soup.select_one("article.post .entry-content") is not None:
-        return _carroll_markdown(source, row, soup)
-    if soup.select_one("#articleBodyText") is not None:
-        return _poorvam_markdown(source, row, soup)
     raise ValueError(f"no normalization profile matches {source.relative_to(BASE)}")
 
 

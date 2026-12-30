@@ -1,7 +1,29 @@
 /* This file is injected only by _serve_contributor_fixture.py. */
 (() => {
   const realFetch = window.fetch.bind(window), realIDB = window.indexedDB;
-  Object.defineProperty(window, 'indexedDB', {value:{open:(_,version) => { if(new URLSearchParams(location.search).get('storage') === 'blocked') throw new Error('Browser storage unavailable in this test. Download a backup before leaving.'); return realIDB.open('amd-contributor-fixture-v2',version); }}});
+  // Milliseconds set in session storage, so that they apply from the first script of the next page.
+  const delay = name => Number(sessionStorage.getItem('fixture-' + name + '-delay') || 0);
+  // Hold back an event of a slow draft store, then send it again.
+  const hold = (target, type, resend) => {
+    target.addEventListener(type, event => {
+      if (!event.isTrusted) return;
+      event.stopImmediatePropagation();
+      resend(() => target.dispatchEvent(new Event(type)));
+    });
+    return target;
+  };
+  const slow = request => {
+    // While fixture-hold-writes is set in session storage, no draft save finishes.
+    request.addEventListener('success', () => {
+      const db = request.result, begin = db.transaction.bind(db);
+      db.transaction = (stores, mode) => mode !== 'readwrite' ? begin(stores, mode) : hold(begin(stores, mode), 'complete', send => {
+        const wait = () => sessionStorage.getItem('fixture-hold-writes') ? setTimeout(wait, 20) : send();
+        wait();
+      });
+    }, {once:true});
+    return delay('store') ? hold(request, 'success', send => setTimeout(send, delay('store'))) : request;
+  };
+  Object.defineProperty(window, 'indexedDB', {value:{open:(_,version) => { if(new URLSearchParams(location.search).get('storage') === 'blocked') throw new Error('Browser storage unavailable in this test. Download a backup before leaving.'); return slow(realIDB.open('amd-contributor-fixture-v2',version)); }}});
   const response = (data,status=200) => Promise.resolve(new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}}));
   const study = '# Test study\n\n**Author:** Alice\n\n## Introduction\n\nA comparison of approaches.\n\n## Table\n\n| Tradition | Claim |\n| --- | --- |\n| MD | Coexistence |\n\n## Equation\n\n$E=mc^2$ and $$x=\\frac{a}{b}$$\n\n```mermaid\nflowchart LR\n  A[Question] --> B[Study]\n```\n\n## References\n\n[Source](https://example.org)\n';
   const registry = {studies:[{slug:'Test-Study',root:'Studies',title:'Test study',notes:['Research-Note-Test.md'],presentations:['Test-Deck.pptx'],presenters:['Presenters-Companion-Test.md'],presenterDecks:{'Presenters-Companion-Test.md':'Test-Deck.pptx'}},{slug:'Second-Study',root:'Applications',title:'Second study',notes:[],presentations:[],presenters:[],presenterDecks:{}}]};
@@ -17,6 +39,7 @@
     }
     if (!url.pathname.startsWith('/api/') && url.origin === location.origin) return realFetch(input,options);
     if (url.pathname === '/api/auth/me') {
+      if (delay('auth')) await new Promise(resolve => setTimeout(resolve,delay('auth')));
       if (document.referrer.endsWith('/Studies/index.html')) {
         document.documentElement.dataset.fixtureAuthPending = 'true';
         await new Promise(resolve => setTimeout(resolve,1500));

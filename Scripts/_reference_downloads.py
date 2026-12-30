@@ -19,7 +19,8 @@ class DownloadEntry:
     notes: str = ""
 
 
-# Commercial books, paywalled PDFs, and IEP articles belong in NOT-DOWNLOADED.md only.
+# Only works whose licence lets us pass on copies. A free PDF on an author's site or on
+# arXiv is not such a licence: link to it, and record it as link-only (AGENTS.md section 6).
 DOWNLOADS: tuple[DownloadEntry, ...] = (
     DownloadEntry(
         dest="Madhyasth-Darshan/AA-avartanshil-arthashastra.pdf",
@@ -107,65 +108,10 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
         tag="BSB",
     ),
     DownloadEntry(
-        dest="Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.html",
-        urls=("https://plato.stanford.edu/entries/shankara/",),
-        tag="AV",
-        notes="SEP snapshot; existing repo practice for quote verification.",
-    ),
-    DownloadEntry(
-        dest="Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
-        urls=("https://www.vivekananda.net/PDFBooks/PracticalVedanta.pdf",),
-        tag="SV",
-    ),
-    DownloadEntry(
-        dest="Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.html",
-        urls=(
-            "https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa",
-        ),
-        tag="Poorvam Rasa",
-    ),
-    DownloadEntry(
-        dest="Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf",
-        urls=("https://consc.net/papers/facing.pdf",),
-        tag="Chalmers 1995",
-    ),
-    DownloadEntry(
         dest="Science/Crockett-2013-Models-of-Morality.pdf",
         urls=("https://pmc.ncbi.nlm.nih.gov/articles/PMC3768123/pdf/fnbeh-07-00106.pdf",),
         tag="Crockett 2013",
         notes="CC BY; license statement embedded in the PDF.",
-    ),
-    DownloadEntry(
-        dest="Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf",
-        urls=("https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/nagel_bat.pdf",),
-        tag="Nagel 1974",
-    ),
-    DownloadEntry(
-        dest="Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf",
-        urls=("https://consc.net/event/reef/strawsonmonism.pdf",),
-        tag="Strawson 2006",
-    ),
-    DownloadEntry(
-        dest="Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf",
-        urls=("https://arxiv.org/pdf/1108.0893.pdf",),
-        tag="Ashtekar and Singh 2011",
-    ),
-    DownloadEntry(
-        dest="Science/Carroll-2010-Energy-Is-Not-Conserved.html",
-        urls=(
-            "https://web.archive.org/web/2020/https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-            "https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-        ),
-        tag="Carroll 2010",
-        min_bytes=10_000,
-        notes="Internet Archive snapshot; live blog returns empty to automated fetch.",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf",
-        urls=(
-            "https://raw.githubusercontent.com/k0711/kf_articles/master/Frankish_Illusionism%20as%20a%20theory%20of%20consciousness_eprint.pdf",
-        ),
-        tag="Frankish 2016",
     ),
     DownloadEntry(
         dest="Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf",
@@ -188,31 +134,6 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
         urls=("https://www.frontiersin.org/articles/10.3389/fpsyg.2024.1354719/pdf",),
         tag="Tufft et al. 2024",
         notes="CC BY; license statement embedded in the PDF.",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Concept-of-the-Aesthetic.html",
-        urls=("https://plato.stanford.edu/entries/aesthetic-concept/",),
-        tag="SEP Concept of the Aesthetic",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.html",
-        urls=("https://plato.stanford.edu/entries/kant-aesthetics/",),
-        tag="SEP Kant Aesthetics",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Definition-of-Art.html",
-        urls=("https://plato.stanford.edu/entries/art-definition/",),
-        tag="SEP Definition of Art",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Environmental-Aesthetics.html",
-        urls=("https://plato.stanford.edu/entries/environmental-aesthetics/",),
-        tag="SEP Environmental Aesthetics",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/SEP-Aesthetics-of-Everyday.html",
-        urls=("https://plato.stanford.edu/entries/aesthetics-of-everyday/",),
-        tag="SEP Aesthetics of the Everyday",
     ),
     DownloadEntry(
         dest="Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf",
@@ -241,48 +162,6 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
         urls=("https://en.wikisource.org/wiki/The_Unreality_of_Time",),
         tag="McTaggart 1908",
         notes="Public domain; Wikisource snapshot.",
-    ),
-    DownloadEntry(
-        dest="Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf",
-        urls=(
-            "https://philsci-archive.pitt.edu/23990/1/How%20to%20Understand%20Russellian%20Panpsychism.%209.30.24.pdf",
-        ),
-        tag="Hashemi 2025",
-        notes="Author preprint; published in Erkenntnis.",
-    ),
-    DownloadEntry(
-        dest="Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf",
-        urls=("https://arxiv.org/pdf/1511.03429.pdf",),
-        tag="Terekhovich 2015",
-        notes="arXiv open access (physics.hist-ph).",
-    ),
-    DownloadEntry(
-        dest="Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf",
-        urls=("https://arxiv.org/pdf/1809.01002.pdf",),
-        tag="Kotiuga and Lahtinen 2018",
-        notes="arXiv open access (math-ph).",
-    ),
-    DownloadEntry(
-        dest="Science/Feynman-1964-Principle-Least-Action-Ch19.pdf",
-        urls=(
-            "https://liberzon.csl.illinois.edu/teaching/FeynmanLecturesOnPhysicsChapter2-19.pdf",
-        ),
-        tag="Feynman 1964",
-        notes="Feynman Lectures on Physics, Vol. II, Ch. 19 (Illinois course mirror).",
-    ),
-    DownloadEntry(
-        dest="Science/Arnold-Symplectic-Geometry-Applications.pdf",
-        urls=("https://webhomes.maths.ed.ac.uk/~v1ranick/papers/arnold6.pdf",),
-        tag="Arnold symplectic",
-        notes="Author-hosted scan; symplectic geometry survey.",
-    ),
-    DownloadEntry(
-        dest="Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf",
-        urls=(
-            "https://people.math.ethz.ch/~acannas/Student_Papers/Semester_Papers/2019_yannis_baehni_sp_mathematical_aspects_of_classical_mechanics.pdf",
-        ),
-        tag="Baehni 2019",
-        notes="ETH Zurich semester paper (open access).",
     ),
     DownloadEntry(
         dest="Modern-Philosophy/Russell-Basic-Writings.pdf",

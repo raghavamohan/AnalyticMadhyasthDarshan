@@ -7,11 +7,14 @@ import json
 import tempfile
 from pathlib import Path
 
+from _common import BASE, REFERENCES
 from _reference_artifacts import (
     ACTIVE_TRANSLATION_OUTPUT_PDFS,
     ACTIVE_TRANSLATION_RETAINED_PDFS,
     ACTIVE_TRANSLATION_SOURCE_PDFS,
     SITE_OWNER_APPROVED_PATHS,
+    THIRD_PARTY_HTML_PREFIXES,
+    _normalized_pdf_target,
     build_initial_manifest,
     load_manifest,
     manifest_errors,
@@ -56,25 +59,35 @@ def test_normalized_pdf_registration_contract() -> None:
     normalized = [row for row in artifacts if row.get("kind") == "normalized-reference-pdf"]
     for row in normalized:
         assert row["state"] in {"generated-local", "r2-published"}
-        assert row["target"]["storage"] in {
-            "r2-public",
-            "external-only-rights-review",
-        }
-        if row["target"]["storage"] == "r2-public":
-            assert row["target"]["public_url"].endswith(row["repo_path"])
-        else:
-            assert row["target"]["public_url"].startswith(("http://", "https://"))
+        assert row["target"]["storage"] == "r2-public"
+        assert row["target"]["public_url"].endswith(row["repo_path"])
         assert row["generation"]["source_markdown"].endswith(".md")
         assert row["generation"]["original_html"].endswith(".html")
-        if row["target"]["storage"] == "r2-public":
-            assert row["generation"]["pages"] > 0
-            assert len(row["generation"]["text_sha256"]) == 64
+        assert row["generation"]["pages"] > 0
+        assert len(row["generation"]["text_sha256"]) == 64
         original = next(
             item for item in artifacts if item["repo_path"] == row["generation"]["original_html"]
         )
         assert original["target"]["storage"] == "r2-private-original"
         assert original["tags"] == []
         assert original["delivery"]["artifact_repo_path"] == row["repo_path"]
+
+
+def test_no_article_is_kept_as_text_without_the_right_to_pass_it_on() -> None:
+    public = {
+        row["repo_path"] for row in load_manifest()["artifacts"]
+        if row["target"]["storage"] == "r2-public" or row["state"] == "git-retained"
+    }
+    for folder in THIRD_PARTY_HTML_PREFIXES:
+        for path in (REFERENCES / folder).rglob("*.md"):
+            pdf = path.with_suffix(".pdf").relative_to(BASE).as_posix()
+            assert pdf in public, f"{path.name}: link to the work instead (AGENTS.md section 6)"
+    try:
+        _normalized_pdf_target({"rights": {"status": "review-required"}}, "References/Science/New.pdf")
+    except ValueError as exc:
+        assert "link-only" in str(exc)
+    else:
+        raise AssertionError("an article without a licence must not become a stored text")
 
 
 def test_unresolved_publication_rights_remain_git_served() -> None:
@@ -85,7 +98,7 @@ def test_unresolved_publication_rights_remain_git_served() -> None:
         if (row.get("rights") or {}).get("status") == "review-required"
         and row.get("kind") == "reference-pdf"
     ]
-    assert unresolved
+    # None is left since December 2026; a new one must not be published undecided.
     assert all(row["target"]["storage"] == "git-retained-rights-review" for row in unresolved)
 
 
@@ -143,6 +156,7 @@ def main() -> int:
         test_checked_in_manifest_matches_pre_migration_tree,
         test_scope_and_translation_exceptions,
         test_normalized_pdf_registration_contract,
+        test_no_article_is_kept_as_text_without_the_right_to_pass_it_on,
         test_unresolved_publication_rights_remain_git_served,
         test_approved_advaita_pdfs_are_r2_public,
         test_manifest_rejects_duplicate_and_unsafe_keys,

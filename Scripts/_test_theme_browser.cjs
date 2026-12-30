@@ -16,7 +16,11 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
       response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       response.end(fs.readFileSync(file));
-    } catch { response.writeHead(404).end(); }
+    } catch {
+      // As the site Worker does for a browser at a missing address.
+      if ((request.headers.accept || '').includes('text/html')) response.writeHead(404, {'Content-Type':'text/html'}).end(fs.readFileSync(path.join(root,'404.html')));
+      else response.writeHead(404).end();
+    }
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -116,7 +120,7 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       assert.ok(entrance.top >= 0 && entrance.bottom <= entrance.height, `First reading below initial screen at ${width}px`);
       if (width <= 820) assert.ok(entrance.top >= entrance.navBottom, `First reading obscured by mobile navigation at ${width}px`);
       if (width <= 600) {
-        const labels = await page.$$eval('.page-nav-tools .nav-link-label', nodes => nodes.map(node => ({text:node.textContent.trim(),visible:getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().width > 0})));
+        const labels = await page.$$eval('.page-nav-tools .nav-link-label', nodes => nodes.filter(node => !node.closest('.nav-tool--wide')).map(node => ({text:node.textContent.trim(),visible:getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().width > 0})));
         assert.deepEqual(labels, [{text:'Search',visible:true},{text:'My Notes',visible:true}], `Mobile tools need understandable labels at ${width}px`);
       }
       if ([320,390,1280].includes(width)) {
@@ -129,12 +133,14 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
         const primary = nodes.find(node => node.role === 'link' && node.name === 'Begin with the human question');
         assert.match(primary.description || '', /Recommended first reading: Why Humans Are Not Just Material/);
       }
+      const glossaryLinks = await page.$$eval('a[href="glossary.html"]', nodes => nodes.filter(node => node.getClientRects().length).length);
+      assert.equal(glossaryLinks, width > 900 ? 3 : 2, `Glossary links at ${width}px`);
       if (width <= 820) {
         const mobileNav = await page.evaluate(() => {
           const round = value => Math.round(value);
           const nav = document.querySelector('.page-nav').getBoundingClientRect();
           const toc = [...document.querySelectorAll('.toc a')].map(node => node.getBoundingClientRect());
-          const tools = [...document.querySelectorAll('.page-nav-tools a, .page-nav-tools .theme-toggle')].map(node => node.getBoundingClientRect());
+          const tools = [...document.querySelectorAll('.page-nav-tools a, .page-nav-tools .theme-toggle')].map(node => node.getBoundingClientRect()).filter(box => box.width);
           const allTops = [...new Set([...toc, ...tools].map(box => round(box.top)))].sort((a, b) => a - b);
           const toolTop = Math.min(...tools.map(box => round(box.top)));
           const lastTocOnToolRow = toc.filter(box => Math.abs(round(box.top) - toolTop) <= 2).sort((a, b) => a.right - b.right).at(-1);
@@ -276,11 +282,56 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
       assert.equal(new URL(page.url()).hash, '#browse-studies');
       assert.ok(await page.$eval('#browse-studies', node => node.getBoundingClientRect().top >= document.querySelector('.page-nav').getBoundingClientRect().bottom - 1), 'Browse heading clears sticky navigation');
       await page.type('#q', 'Nature of Time');
-      await page.waitForFunction(() => document.querySelector('#count').textContent === '1 studies shown');
+      await page.waitForFunction(() => document.querySelector('#count').textContent === '1 study found');
       assert.match(await page.$eval('#study-Nature-Of-Time .card-title', node => node.textContent), /Nature of Time/);
       await page.focus('#study-Nature-Of-Time .card-title a');
       await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
       assert.match(new URL(page.url()).pathname, /\/Nature-Of-Time\/Nature-Of-Time\.html$/);
+    }
+    // A phone folds the long parts of the home page; wider screens show all of them.
+    {
+      const shown = selector => page.$$eval(selector, nodes => nodes.filter(node => node.getClientRects().length).length);
+      await page.setViewport({width:1280,height:900});
+      await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+      const cards = await shown('#grid-topical .card');
+      assert.ok(cards > 7, 'A wide screen lists every study');
+      assert.equal(await shown('.fold-toggle'), 0, 'A wide screen has no fold buttons');
+      const parts = await page.$$eval('.fold-rest', nodes => nodes.length);
+      assert.equal(await page.$$eval('.fold-rest', nodes => nodes.filter(node => getComputedStyle(node).display !== 'none').length), parts);
+      await page.setViewport({width:390,height:844});
+      await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 8500, 'The phone home page stays under about ten screens');
+      assert.equal(await shown('.fold-rest'), 0);
+      for (const button of await page.$$('.fold-toggle[aria-expanded]')) {
+        const state = () => button.evaluate(node => ({open:node.getAttribute('aria-expanded'), tall:node.getBoundingClientRect().height,
+          parts:node.getAttribute('aria-controls').split(' ').map(id => getComputedStyle(document.getElementById(id)).display !== 'none')}));
+        const closed = await state();
+        assert.ok(closed.open === 'false' && closed.tall >= 44 && closed.parts.every(part => !part), JSON.stringify(closed));
+        await button.focus();
+        await page.keyboard.press('Enter');
+        const opened = await state();
+        assert.ok(opened.open === 'true' && opened.parts.every(Boolean), JSON.stringify(opened));
+        await page.keyboard.press('Enter');
+        assert.deepEqual(await state(), closed);
+      }
+      assert.equal(await shown('#grid-topical .card'), 5);
+      const more = '#topical-studies .fold-toggle';
+      assert.equal(await page.$eval(more, node => node.textContent), `Show ${cards - 5} more studies`);
+      await page.type('#q', 'coexistence');
+      await page.waitForFunction(() => /found$/.test(document.querySelector('#count').textContent) && document.querySelector('#topical-studies').matches('.is-whole'));
+      assert.equal(await shown(more), 0, 'A search lists every result');
+      await page.click('#search-clear');
+      await page.focus(more);
+      await page.keyboard.press('Enter');
+      assert.equal(await shown('#grid-topical .card'), cards);
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('#grid-topical .card')].indexOf(document.activeElement.closest('.card'))), 5, 'The first added study takes the focus');
+      const last = await page.$$eval('#grid-topical .card', nodes => nodes.at(-1).id);
+      await page.reload({waitUntil:'networkidle0'});
+      assert.equal(await shown('#grid-topical .card'), cards, 'What was opened stays open in this tab');
+      await page.evaluate(() => sessionStorage.clear());
+      await page.goto(`${base}/Studies/?fresh=1#${last}`, {waitUntil:'networkidle0'});
+      assert.equal(await shown(`#${last}`), 1, 'A link to a folded study opens the list');
+      await page.evaluate(() => sessionStorage.clear());
     }
     for (const name of ['search','notebook','submit']) {
       await page.goto(`${base}/Studies/${name}.html`, {waitUntil:'networkidle0'});
@@ -293,6 +344,112 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     assert.ok(await page.$('#theme-toggle .theme-icon-sun use[href$="#sun"]'), 'portal theme toggle missing sun icon');
     assert.ok(await page.$eval('#amd-portal-wait', node => !!node.content.querySelector('.amd-wait')), 'portal missing branded waiter');
     assert.ok(await page.$('#propose-download-draft use[href$="#download"]'), 'portal download action missing icon');
+    // A missing address gets a page that suggests what the reader may have wanted.
+    for (const [address, expected] of [
+      ['/Studies/The-Ontology-of-Coexistence', ['The Ontology of Coexistence']],
+      ['/Studies/What-Is-Existence/What-Is-Existence.html', ['The Ontology of Coexistence']],
+      ['/studies/nature-of-time/Nature-Of-Time.html)', ['Nature of Time']],
+      ['/Studies/Epistomology-Of-Coexistance.html', ['The Epistemology of Coexistence']],
+      ['/old/studies/', ['Browse all studies']],
+      ['/glossary.html', ['Glossary']],
+      ['/wp-login.php', []],
+    ]) {
+      await page.goto(base + address, {waitUntil:'networkidle0'});
+      assert.equal(await page.$eval('h1', node => node.textContent), 'There is no page at this address');
+      assert.deepEqual(await page.$$eval('.missing-suggestions li a', links => links.map(link => link.textContent)), expected, address);
+      assert.equal(await page.$eval('.missing-suggestions', node => node.getClientRects().length > 0), expected.length > 0, address);
+    }
+    for (const width of [320,390,1280]) {
+      await page.setViewport({width,height:844});
+      await page.goto(base + '/Studies/What-Is-Existence/', {waitUntil:'networkidle0'});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `The not-found page scrolls sideways at ${width}px`);
+    }
+    await page.type('#missing-query', 'coexistence');
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
+    assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, '/Studies/search.html?q=coexistence');
+    await page.waitForFunction(() => document.querySelectorAll('.search-results a').length > 0);
+    // Home page: reading times, title search in either spelling, and the place left last.
+    // Wide, because a phone's toolbar shrinks on scrolling and reopens two lines higher.
+    const narrow = page.viewport();
+    await page.setViewport({width:1280,height:900});
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(base + '/Studies/?q=behaviour', {waitUntil:'networkidle0'});
+    assert.deepEqual(await page.$$eval('.card-title', nodes => nodes.map(node => node.textContent)), ['Human Behavior and Society']);
+    assert.match(await page.$eval('.card-reading', node => node.textContent), /^~\d+ min read$/);
+    assert.equal(await page.$eval('#hero-resume', node => node.hidden), true, 'A first visit has nothing to continue');
+    const time = '/Studies/Nature-Of-Time/Nature-Of-Time.html';
+    await page.goto(base + time, {waitUntil:'networkidle0'});
+    const homeMinutes = await page.evaluate(async () => {
+      const home = new DOMParser().parseFromString(await (await fetch('/Studies/index.html')).text(), 'text/html');
+      return JSON.parse(home.getElementById('study-reads').textContent)['Nature-Of-Time'].minutes;
+    });
+    assert.ok((await page.$eval('.reader-byline', node => node.textContent)).includes(`~${homeMinutes} min read`), 'Both pages give one reading time');
+    await page.evaluate(() => scrollTo({top:document.documentElement.scrollHeight * .5,behavior:'instant'}));
+    await page.waitForFunction(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.at, {}, time);
+    const left = await page.evaluate(() => scrollY);
+    await page.evaluate(() => {
+      const place = (label, at) => JSON.stringify({version:1,position:{anchor:'x',heading:'',quote:'',label,fraction:0,at},bookmarks:[]});
+      const key = slug => `amd-reader-v1:/Studies/${slug}/${slug}.html`;
+      localStorage.setItem(key('Aesthetics'), place('2. Beauty', 1));
+      localStorage.setItem(key('Axiology-Value-Theory'), place('References', Date.now() + 9e6));
+      localStorage.setItem(key('No-Such-Study'), place('1. Gone', Date.now() + 9e6));
+      localStorage.setItem(key('The-Ontology-of-Coexistence'), '{damaged');
+    });
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    assert.match(await page.$eval('#hero-resume', node => node.textContent), /^Continue reading: Nature of Time, at “.+”$/);
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('#hero-resume a')]);
+    await page.waitForFunction(() => scrollY > 0);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - left) <= 2, 'Continue reading opens the place that was left');
+    assert.equal(await page.$eval('#reader-resume', node => node.hidden), true, 'It does not ask a second time');
+    // Five-minute version: offered beside the reading time and under the study's title, and it opens the study at a section.
+    const core = 'Why-Humans-Are-Not-Just-Material', shortPath = `/Studies/${core}/Five-Minute-Version-${core}.html`;
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    for (const place of [`#study-${core} .card-reading a`, `.path-core[data-study-slug="${core}"] .path-reading a`]) {
+      assert.equal(await page.$eval(place, node => node.pathname), shortPath, place);
+    }
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click(`.path-core[data-study-slug="${core}"] .path-reading a`)]);
+    assert.match(await page.$eval('.reader-byline', node => node.textContent), /~[1-5] min read/);
+    assert.match(await page.$eval('.reader-path-badge', node => node.textContent), /Five-minute version/);
+    // Published pages link to studies by their full address, which this test does not reach: open the same page here.
+    const section = await page.$eval('main a[href*="#132-"]', node => node.pathname + node.hash);
+    assert.ok(section.startsWith(`/Studies/${core}/${core}.html#`), section);
+    await page.goto(base + section, {waitUntil:'networkidle0'});
+    assert.ok(await page.evaluate(() => Math.abs(document.getElementById(location.hash.slice(1)).getBoundingClientRect().top) < 300), 'The link opens the study at its section');
+    assert.equal(await page.$eval('.reader-byline a', node => `${node.textContent} ${node.pathname}`), `5-minute version ${shortPath}`);
+    // Glossary: a word is found in Hindi or English, either spelling, and opens the passages that use it.
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.page-nav-tools a[href="glossary.html"]')]);
+    const firstTerm = async query => {
+      await page.$eval('#glossary-filter', (node, value) => { node.value = value; node.dispatchEvent(new Event('input')); }, query);
+      return page.$eval('.glossary-terms', node => node.querySelector('dfn')?.textContent || '');
+    };
+    for (const [query, term] of [['resolution','samadhan'],['Samādhān','samadhan'],['realization','anubhav'],['right use','sadupayog'],['zzz','']]) {
+      assert.equal(await firstTerm(query), term, query);
+    }
+    assert.equal(await page.$eval('#glossary-none', node => node.hidden), false);
+    await firstTerm('samadhan');
+    await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.click('.glossary-find a')]);
+    await page.waitForFunction(() => /^\d+ matching passages/.test(document.querySelector('.search-status-text').textContent));
+    await page.goto(base + '/Studies/glossary.html#samadhan', {waitUntil:'networkidle0'});
+    assert.ok(await page.evaluate(() => document.querySelector(':target dt').getBoundingClientRect().top >= document.querySelector('.glossary-tools').getBoundingClientRect().bottom), 'The filter does not cover the term');
+    // Companion notes: looking at the list keeps the reader's place; reading to the end finishes the study.
+    const noted = '/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html';
+    const savedHeading = () => page.evaluate(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading, noted);
+    await page.goto(base + noted, {waitUntil:'networkidle0'});
+    await page.evaluate(() => localStorage.clear()); // Here, because the page left last saves its place on leaving.
+    const listed = await page.$$eval('#study-companions li:not([data-short-version]) a', links => links.map(link => link.href));
+    assert.equal(await page.$eval('.reader-byline a[href$="#study-companions"]', node => node.textContent), `${listed.length} companion notes`);
+    assert.ok((await Promise.all(listed.map(url => fetch(url)))).every(response => response.ok), 'Every listed note opens');
+    await page.click('.reader-byline a[href$="#study-companions"]');
+    await page.waitForFunction(() => Math.abs(document.querySelector('#study-companions').getBoundingClientRect().top) < 200);
+    await new Promise(resolve => setTimeout(resolve,1000));
+    assert.notEqual(await savedHeading(), 'references');
+    await page.mouse.wheel({deltaY:10});
+    await page.waitForFunction(path => JSON.parse(localStorage.getItem('amd-reader-v1:' + path) || '{}').position?.heading === 'references', {}, noted);
+    await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
+    assert.equal(await page.$eval('#hero-resume', node => node.hidden), true, 'A study read to its references is finished');
+    await page.evaluate(() => localStorage.clear());
+    await page.setViewport(narrow);
     await page.goto(base + '/Studies/', {waitUntil:'networkidle0'});
     await page.focus('#search-passage-hint a');
     await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
@@ -303,6 +460,28 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
     assert.equal(await page.$eval('#search-wait', node => getComputedStyle(node).display), 'none');
     assert.match(await page.$eval('.search-status', node => node.textContent), /matching passages/);
     await page.waitForSelector('.search-results a');
+    // The most relevant study leads, and no study hides the next one behind its own passages.
+    const search = async query => {
+      await page.$eval('#collection-query', (node, value) => { node.value = value; }, query);
+      await page.click('button[type=submit]');
+      await page.waitForFunction(() => !document.querySelector('#collection-search').hasAttribute('aria-busy'));
+      return page.$$eval('.search-results > li', rows => rows.map(row => row.className || 'result'));
+    };
+    for (const [query, study] of [['prosperity','Prosperity'],['time','Nature of Time'],['family','Family'],['organizations','How to Form']]) {
+      const rows = await search(query);
+      assert.match(await page.$eval('.search-group', node => node.textContent), new RegExp('^' + study), `${query} should lead with ${study}`);
+      assert.deepEqual(rows.slice(0,6), ['search-group','result','result','result','search-group-more','search-group']);
+      assert.equal(rows.filter(row => row === 'search-group').length, 5);
+    }
+    assert.ok(await page.$$eval('.search-results mark', marks => marks.some(mark => mark.textContent === 'organisations')),
+      'An American spelling finds and marks the British one');
+    await page.focus('.search-group-more button');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll('.search-results a')].indexOf(document.activeElement)), 3,
+      'Showing more passages moves focus to the first new one');
+    await page.click('.search-more');
+    assert.ok(await page.$$eval('.search-group', rows => rows.length > 5), 'Show more studies adds studies');
+    await search('coexistence');
     await page.focus('.search-results a');
     await Promise.all([page.waitForNavigation({waitUntil:'networkidle0'}),page.keyboard.press('Enter')]);
     const passageDestination = new URL(page.url());

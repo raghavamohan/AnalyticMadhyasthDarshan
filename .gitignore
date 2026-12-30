@@ -28,6 +28,8 @@ Scripts/_reference_cache/
 *.html
 !Studies/search.html
 !Studies/notebook.html
+!Studies/glossary.html
+!/404.html
 !Scripts/_test_study_notes_browser.html
 !References/**/*.html
 !Studies/index.html
@@ -47,6 +49,9 @@ Scripts/_reference_cache/
 
 # Standalone Primer PDFs are rebuilt from Markdown, assets and local renderers.
 /Primer/*.pdf
+
+# The formalization book is printed from Markdown by Formalization/make-pdf.py.
+/Formalization/*.pdf
 
 infra/worker/.wrangler/
 infra/worker/.turnstile-secret.tmp

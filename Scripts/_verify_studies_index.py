@@ -15,12 +15,15 @@ from _build_studies_index import (  # noqa: E402
     verify_index_shell_sync,
     verify_presentation_links_sync,
     verify_start_here_sync,
+    verify_study_reads_sync,
 )
 from _theme_icons import verify_study_visuals_sync  # noqa: E402
 from _build_discussion_pages import verify_discussion_pages  # noqa: E402
 from _build_sitemap import verify_sitemap_sync  # noqa: E402
 from _study_search import verify_search  # noqa: E402
 from _build_reader_offline import verify_offline  # noqa: E402
+from _build_glossary_page import verify_glossary_page  # noqa: E402
+from _build_not_found_page import verify_not_found_page  # noqa: E402
 from _publication_inventory import verify_publication_inventory  # noqa: E402
 from _study_catalog import (  # noqa: E402
     verify_all_catalog_sync,
@@ -49,12 +52,15 @@ def collect_index_errors(*, shell: bool = True, catalog: bool = True) -> list[st
         errors.extend(verify_catalog_bootstrap_sync())
         errors.extend(verify_presentation_links_sync())
         errors.extend(verify_start_here_sync())
+        errors.extend(verify_study_reads_sync())
         errors.extend(verify_study_visuals_sync())
         errors.extend(verify_discussion_pages())
         errors.extend(verify_sitemap_sync())
         errors.extend(verify_derived_catalogs_sync())
         errors.extend(verify_search())
         errors.extend(verify_offline())
+        errors.extend(verify_glossary_page())
+        errors.extend(verify_not_found_page())
     return errors
 
 

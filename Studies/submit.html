@@ -433,7 +433,7 @@ html[data-theme="dark"] .action-btn.danger{color:#f28b82;border-color:#712b26;ba
       <div id="propose-alert" class="alert"></div>
 
       <div class="draft-tools">
-  <p id="propose-draft-status" role="status" aria-live="polite">Sign in to recover your browser drafts.</p>
+  <p id="propose-draft-status" role="status" aria-live="polite">Your browser drafts load once you are signed in.</p>
   <div class="draft-buttons">
     <button type="button" class="auth-btn" id="propose-save-now">Save now</button>
     <button type="button" class="auth-btn amd-action" id="propose-download-draft"><!-- theme-ui-download --><svg class="amd-icon" aria-hidden="true" focusable="false"><use href="/Assets/Theme/icons/sprite.svg#download"></use></svg><!-- /theme-ui-download -->Download draft backup</button>
@@ -544,7 +544,7 @@ html[data-theme="dark"] .action-btn.danger{color:#f28b82;border-color:#712b26;ba
       <div id="proposal-status" class="proposal-status" role="status" aria-live="polite"></div>
 
       <div class="draft-tools">
-  <p id="submit-draft-status" role="status" aria-live="polite">Sign in to recover your browser drafts.</p>
+  <p id="submit-draft-status" role="status" aria-live="polite">Your browser drafts load once you are signed in.</p>
   <div class="draft-buttons">
     <button type="button" class="auth-btn" id="submit-save-now">Save now</button>
     <button type="button" class="auth-btn amd-action" id="submit-download-draft"><!-- theme-ui-download --><svg class="amd-icon" aria-hidden="true" focusable="false"><use href="/Assets/Theme/icons/sprite.svg#download"></use></svg><!-- /theme-ui-download -->Download draft backup</button>
@@ -674,6 +674,12 @@ html[data-theme="dark"] .action-btn.danger{color:#f28b82;border-color:#712b26;ba
 
 </div>
 
+<script>
+// Text typed before the drafts load would be erased. updateFormLock unlocks the forms.
+for (const id of ['propose-form', 'submit-form']) {
+  for (const control of document.getElementById(id).elements) control.disabled = true;
+}
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 const API_BASE = 'https://api.analyticmadhyasthdarshan.org';
@@ -845,7 +851,7 @@ function refreshMappedArtifactControls() {
       const option = document.createElement('option'); option.value = name; option.textContent = name; decks.appendChild(option);
     });
     decks.value = selected;
-    decks.disabled = Boolean(study?.presenterDecks?.[target.value]);
+    decks.disabled = formsLocked() || Boolean(study?.presenterDecks?.[target.value]);
     document.getElementById('s-target-label').textContent = 'Presenter’s Companion to update *';
     const add = Array.from(target.options).find(option => option.value === '__new__');
     if (add) add.textContent = 'Add a Presenter’s Companion…';
@@ -988,16 +994,23 @@ function escapeHtml(text) {
   return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Loading an account's browser drafts first empties both forms, so the forms accept no text
+// until the drafts are in. A script right after the forms locks them from the start.
+function formsLocked() {
+  return contributionBusy || !currentUser || typeof contributor === 'undefined' || !contributor.ready;
+}
+function updateFormLock() {
+  const locked = formsLocked();
+  for (const id of ['propose-form', 'submit-form']) {
+    for (const control of document.getElementById(id).elements) control.disabled = locked;
+  }
+  updateSubmitAvailability();
+}
+
 function updateAuthUi(loggedIn) {
   document.documentElement.setAttribute('data-github-auth', loggedIn ? 'signed-in' : 'signed-out');
   document.documentElement.setAttribute('data-github-auth-ready', '');
-  ['propose-form', 'submit-form'].forEach((id) => {
-    const form = document.getElementById(id);
-    if (!form) return;
-    form.querySelectorAll('input, select, textarea, button').forEach((el) => {
-      el.disabled = !loggedIn;
-    });
-  });
+  updateFormLock();
   document.getElementById('propose-login-gate').classList.toggle('visible', !loggedIn);
   document.getElementById('submit-login-gate').classList.toggle('visible', !loggedIn);
   document.getElementById('dashboard-content').hidden = !loggedIn;
@@ -1019,7 +1032,6 @@ function updateAuthUi(loggedIn) {
     refreshStatus.hidden = true;
     refreshStatus.textContent = '';
   }
-  updateSubmitAvailability();
 }
 
 function cacheAuthState(data) {
@@ -1993,9 +2005,9 @@ function updateSubmitAvailability() {
   if (!btn) return;
   const mode = document.getElementById('s-mode').value;
   const revisionReady = mode !== 'revise' || revisionLoadedForPr === document.getElementById('s-pr').value;
-  btn.disabled = contributionBusy || !currentUser || (mode === 'new' && !proposalWorkspaceReady) || !revisionReady;
+  btn.disabled = formsLocked() || (mode === 'new' && !proposalWorkspaceReady) || !revisionReady;
   const owner = mappedStudy(document.getElementById('s-slug').value.trim())?.presenterDecks?.[document.getElementById('s-target').value];
-  document.getElementById('s-presenter-deck').disabled = contributionBusy || !currentUser || Boolean(owner);
+  document.getElementById('s-presenter-deck').disabled = formsLocked() || Boolean(owner);
 }
 
 function selectedArtifactType() {
@@ -2723,7 +2735,7 @@ function renderMarkdownPreview() {
   setTimeout(() => {
     if (previewRequest === id && status.textContent === 'Rendering preview…') status.textContent = 'Preview did not finish loading. Check your connection and reopen Preview; your source remains in the editor.';
   }, 12000);
-  if (!frame.getAttribute('src')) { frame.onload = send; frame.src = 'portal/preview.html?v=c51fa0d004f7c3cb'; }
+  if (!frame.getAttribute('src')) { frame.onload = send; frame.src = 'portal/preview.html?v=953ab4a9f5dd8cc8'; }
   else send();
 }
 addEventListener('message', event => {
@@ -2896,9 +2908,9 @@ document.addEventListener('visibilitychange', () => {
 
 function setContributionBusy(value) {
   contributionBusy = value;
-  for (const control of document.querySelectorAll('#submit-form input, #submit-form select, #submit-form textarea, #submit-form button, #propose-form input, #propose-form select, #propose-form textarea, #propose-form button, #browser-drafts button, #draft-import, #p-new-draft')) control.disabled = value || !currentUser;
+  for (const control of document.querySelectorAll('#browser-drafts button, #draft-import, #p-new-draft')) control.disabled = value || !currentUser;
   document.getElementById('auth-action-btn').disabled = value;
-  updateSubmitAvailability();
+  updateFormLock();
 }
 
 document.getElementById('propose-form').addEventListener('submit', async (e) => {
@@ -3062,7 +3074,7 @@ document.getElementById('submit-form').addEventListener('submit', async (e) => {
 });
 
 </script>
-<script src="portal/contributor.js?v=5bb5b1c8a86e25e2"></script>
+<script src="portal/contributor.js?v=7fea76d5530c0e1c"></script>
 <script>
 (async () => {
   toggleProposalField();

@@ -64,6 +64,7 @@ what to run **on that branch** before opening the PR.
 | Verify KaTeX fonts in PDF | `python Scripts/_verify_pdf_math.py Studies/<Slug>/<Slug>.md Studies/<Slug>/<Slug>.pdf` |
 | Verify PDF sidebar bookmarks | `python Scripts/_verify_pdf_outline.py Studies/<Slug>/<Slug>.md Studies/<Slug>/<Slug>.pdf` |
 | Verify blockquotes | `python Scripts/_quote_tool.py verify [--study <Slug>]` |
+| Check linked works and outside links | `python Scripts/_check_linked_sources.py [--links] [--accept "<Tag>"]` |
 | Sync PDF text cache | `python Scripts/_quote_tool.py cache sync [--study <Slug>] [--tags MVD,SB] [--force]` |
 | Search a reference PDF | `python Scripts/_quote_tool.py search <tag-or-path> "<regex>"` |
 | Read one PDF page (cleaned) | `python Scripts/_quote_tool.py page <tag-or-path> <n> [--keyword kw]` |
@@ -165,17 +166,21 @@ Which scripts CI actually executes:
 | [`study-pr.yml`](../.github/workflows/study-pr.yml) — labeled study PRs only | [`_test_ci_study_pr.py`](_test_ci_study_pr.py), then [`_ci_study_pr.py`](_ci_study_pr.py) (which reaches `_add_study.py`, `_rename_study.py`, `_set_study_status.py`, `_study_catalog.regenerate_pdf` and its verifiers, `_study_links.py`, `_check_references.py`, `_verify_studies_index.py`) |
 | [`studies-index-check.yml`](../.github/workflows/studies-index-check.yml) — **every** PR, and push to `master` | [`_verify_studies_index.py`](_verify_studies_index.py), every non-held suite discovered by [`_run_test_suites.py`](_run_test_suites.py), and [`_sync_agent_rules.py --check`](_sync_agent_rules.py) |
 | [`pdf-pipeline-smoke.yml`](../.github/workflows/pdf-pipeline-smoke.yml) — PDF pipeline paths, or on demand | [`_verify_pdf_reproducible.py`](_verify_pdf_reproducible.py) |
+| [`presentation-pipeline-smoke.yml`](../.github/workflows/presentation-pipeline-smoke.yml) — deck pipeline paths, or on demand | [`_verify_presentation_reproducible.py`](_verify_presentation_reproducible.py) |
+| [`presentation-renderer-copy.yml`](../.github/workflows/presentation-renderer-copy.yml) — every three days, or when the pinned renderer changes on `master` | [`_install_presentation_renderer.ps1`](_install_presentation_renderer.ps1), download and checksum only |
 | [`proposal-approved.yml`](../.github/workflows/proposal-approved.yml) — `proposal-approved` label | [`_bootstrap_proposal_study.py`](_bootstrap_proposal_study.py) |
 
 Test suites are discovered by **denylist**: [`_run_test_suites.py`](_run_test_suites.py)
 runs every `_test_*.py` except those named in its `HELD` map, so a new suite is
 enforced as soon as it lands. Four are held — one pins the reader's CSS, three are
 chained to one study's frozen research data — and the reason for each is printed on
-every run. See [.github/CI.md](../.github/CI.md) §4.
+every run. Four suites run at a time, each in its own process, so a suite must
+keep its files in a temporary directory. See [.github/CI.md](../.github/CI.md).
 
 ```powershell
 python Scripts/_run_test_suites.py --list   # what is enforced, what is held and why
 python Scripts/_run_test_suites.py --all    # including the held suites
+python Scripts/_run_test_suites.py --jobs 1 # one at a time
 ```
 
 The site and infra suites each carry a `check_live()` behind an explicit `--live`

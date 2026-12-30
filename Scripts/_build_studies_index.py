@@ -27,6 +27,8 @@ from _theme_icons import (  # noqa: E402
     ui_icon_html,
 )
 from _presentation_pipeline import DeckSpec, load_manifest  # noqa: E402
+from _study_passages import reading_minutes  # noqa: E402
+from _study_reader import short_version  # noqa: E402
 from _study_catalog import (  # noqa: E402
     CATALOG_TABLES,
     STUDY_FEEDBACK_TEMPLATE_PATH,
@@ -50,6 +52,8 @@ CATALOG_BUILD_ID_PLACEHOLDER = "@catalog-build-id@"
 CATALOG_PRESENTATIONS_PLACEHOLDER = "@catalog-presentations@"
 DISCUSS_ASSET_VERSION_PLACEHOLDER = "@discuss-asset-version@"
 HERO_SCOPE_PLACEHOLDER = "<!-- @hero-scope@ -->"
+STUDY_READS_PLACEHOLDER = "@study-reads@"
+SEARCH_VERSION_PLACEHOLDER = "@search-version@"
 FAVICON_LINKS_PLACEHOLDER = "<!-- @favicon-links@ -->"
 FEED_LINKS_PLACEHOLDER = "<!-- @feed-links@ -->"
 START_HERE_STATUS_PLACEHOLDER = "@start-here-status@"
@@ -100,11 +104,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://api.analyticmadhyasthdarshan.org" crossorigin/>
 <link rel="dns-prefetch" href="//api.analyticmadhyasthdarshan.org"/>
 <script src="/webmcp.js" defer></script>
+<script src="../Assets/reader/search.js?v=@search-version@" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Studies of Madhyasth Darshan","description":"An open comparative study of Madhyasth Darshan, following a path from the human question through existence, knowledge, value, lived participation, and formal synthesis.","url":"https://analyticmadhyasthdarshan.org/Studies/index.html","isPartOf":{"@type":"WebSite","name":"AnalyticMadhyasthDarshan.org","url":"https://analyticmadhyasthdarshan.org/"},"image":"https://analyticmadhyasthdarshan.org/Assets/Social/og-default.png","license":"https://creativecommons.org/licenses/by/4.0/"}
 </script>
 <script>
 (function(){try{var t=localStorage.getItem("amd-theme");if(t==="sepia")t="light";if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+document.documentElement.classList.add("folds");
 </script>
 <script>
 (function(){
@@ -280,6 +286,16 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     color: var(--text-muted);
   }
 
+  .hero-resume {
+    margin: 0 0 6px;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .hero-resume a { font-weight: 600; }
+  .hero-resume span { color: var(--text-muted); }
+
   .btn-primary {
     display: inline-block;
     min-height: 44px;
@@ -348,6 +364,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   }
 
   .nav-tool { position: relative; display: flex; }
+  /* On narrower screens this link would add a row to the sticky header; the page links to it twice below. */
+  @media (max-width: 900px) { .nav-tool--wide { display: none; } }
 
   .page-nav-link {
     display: inline-flex;
@@ -759,6 +777,9 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     margin-left: auto;
     white-space: nowrap;
   }
+  .card-reading { margin: 0 0 12px; font-family: var(--sans); font-size: 12px; color: var(--text-muted); }
+  .path-reading { font-family: var(--sans); font-size: 12px; color: var(--text-muted); }
+  .card-reading a, .path-reading a { color: var(--accent); }
   .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
 
   .start-here {
@@ -1179,11 +1200,13 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     align-items: center;
     justify-content: flex-start;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 5px;
     width: 100%;
     min-width: 0;
   }
+  /* Longer slide names push these two to a second row together. */
+  .card-actions-rest { display: flex; flex: 1 0 auto; align-items: center; gap: 5px; }
   .discuss-link, .presentation-link {
     display: inline-flex;
     align-items: center;
@@ -1643,6 +1666,33 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     .page-nav-inner { gap: 6px; }
     .page-nav-link { font-size: 11px; gap: 4px; }
   }
+
+  /* A phone folds the long parts of this page behind buttons. Wider screens and
+     print show everything, and so does a browser without scripts: only a script
+     puts "folds" on the page. */
+  .fold, .fold-body { display: contents; }
+  .fold-toggle { display: none; }
+  @media screen and (max-width: 600px) {
+    .folds .fold-toggle:not([hidden]) {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; min-height: 44px; margin: 4px 0 14px; padding: 8px 14px;
+      font: 600 14px/1.35 var(--sans); text-align: left;
+      color: var(--accent); background: transparent;
+      border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+    }
+    .folds .fold-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .folds .fold-toggle::after {
+      content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin: -3px 3px 0 0;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .folds .fold-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+    .folds .toolbar .fold-toggle { width: auto; flex: 1 1 auto; margin: 0; }
+    .folds .catalog-group .fold-toggle { margin-top: 14px; }
+    .folds [data-fold]:not(.is-open) .fold-rest { display: none; }
+    .folds [data-fold="filters"]:not(.is-open) .btn-reset-filters:disabled { display: none; }
+    .folds .catalog-group:not(.is-open):not(.is-whole) .card:nth-child(n+6) { display: none; }
+    .folds .catalog-group.is-open .fold-toggle { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1655,6 +1705,41 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     <a class="btn-primary" href="Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.html?from=start-here&amp;stage=1" aria-describedby="hero-first-reading">Begin with the human question</a>
     <a class="hero-browse" href="#browse-studies">Browse all studies</a>
   </div>
+  <p class="hero-resume" id="hero-resume" hidden>Continue reading: <a href="#start-here"></a><span></span></p>
+  <script type="application/json" id="study-reads">@study-reads@</script>
+  <script>
+  // The place each study saves in this browser. Nothing is sent anywhere. Runs before
+  // first paint so the page does not move, and again when Back restores the page.
+  (() => {
+    const line = document.getElementById("hero-resume");
+    const paint = () => {
+      let latest = null;
+      try {
+        const reads = JSON.parse(document.getElementById("study-reads").textContent);
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          const study = /^amd-reader-v1:\\/(?:Studies|Applications)\\/([^/]+)\\/\\1(?:\\.html)?$/.exec(key);
+          if (!study || !Object.hasOwn(reads, study[1])) continue;
+          let place = null;
+          try { place = JSON.parse(localStorage.getItem(key)).position; } catch {}
+          if (!place || typeof place.label !== "string") continue;
+          // Read to the end. The heading is the section; a label may name one part of the list.
+          if (/^(references|bibliography)\\b/i.test(place.heading) || /^(references|bibliography)\\b/i.test(place.label)) continue;
+          const at = Number(place.at) || 0;
+          if (!latest || at > latest.at) latest = { at, label: place.label.slice(0, 200), study: reads[study[1]] };
+        }
+      } catch {}
+      line.hidden = !latest;
+      if (!latest) return;
+      const link = line.querySelector("a");
+      link.textContent = latest.study.title;
+      link.href = `${latest.study.href}${latest.study.href.includes("?") ? "&" : "?"}resume=1`;
+      line.querySelector("span").textContent = latest.label && latest.label !== "Introduction" ? `, at “${latest.label}”` : "";
+    };
+    paint();
+    window.addEventListener("pageshow", event => { if (event.persisted) paint(); });
+  })();
+  </script>
   <p class="hero-reading-note" id="hero-first-reading">Recommended first reading: <cite>Why Humans Are Not Just Material</cite>.</p>
 
   <img class="hero-book" src="../Assets/Theme/illustrations/open-book.png" width="1536" height="1024" alt="" decoding="async"/>
@@ -1688,6 +1773,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <a class="page-nav-link page-nav-search" href="search.html" aria-label="Search" aria-describedby="nav-search-tip">@amd-ui:search@<span class="nav-link-label">Search</span></a>
         <span class="nav-tooltip" role="tooltip" id="nav-search-tip">Find words and phrases inside studies and companion notes.</span>
       </div>
+      <div class="nav-tool nav-tool--wide">
+        <a class="page-nav-link" href="glossary.html" aria-label="Glossary" aria-describedby="nav-glossary-tip">@amd-ui:learning@<span class="nav-link-label">Glossary</span></a>
+        <span class="nav-tooltip" role="tooltip" id="nav-glossary-tip">Look up a Hindi or Sanskrit word used in the studies.</span>
+      </div>
       <div class="nav-tool">
         <a class="page-nav-link" href="notebook.html" aria-label="My Notes" aria-describedby="nav-notes-tip">@amd-ui:notes@<span class="nav-link-label">My Notes</span></a>
         <span class="nav-tooltip" role="tooltip" id="nav-notes-tip">Open your highlights, notes and offline studies saved in this browser.</span>
@@ -1715,7 +1804,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   <div class="start-here" id="start-here">
     <p class="start-here-kicker">A guided path through the collection</p>
     <h2>Start here: the study path we are following</h2>
-    <p class="start-here-intro">We begin with the human being, then examine existence, knowledge, value, and social life. Across these five stages, the path tests a central diagnostic claim of Madhyasth Darshan: that treating a human as only a physical body turns finite bodily needs into open-ended material accumulation, whereas understanding the conscious self (<em>jeevan</em>) and coexistence grounds lasting resolution, definite human values, and shared prosperity. Each study asks what the competing accounts explain and what remains unresolved.</p>
+    <div class="fold" data-fold="path">
+    <p class="start-here-intro">We begin with the human being, then examine existence, knowledge, value, and social life. <span class="fold-rest" id="fold-path">Across these five stages, the path tests a central diagnostic claim of Madhyasth Darshan: that treating a human as only a physical body turns finite bodily needs into open-ended material accumulation, whereas understanding the conscious self (<em>jeevan</em>) and coexistence grounds lasting resolution, definite human values, and shared prosperity. Each study asks what the competing accounts explain and what remains unresolved.</span></p>
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-path">What this path tests</button>
+    </div>
 
     <div class="study-path">
       <div class="path-rail" role="radiogroup" aria-label="Five stages in the study path">
@@ -1751,7 +1843,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <div class="path-core-layout">
           <div class="path-core" data-study-slug="Why-Humans-Are-Not-Just-Material" data-presentation-pdf="Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material-presentation.pdf">
             <img class="path-study-image" src="../Assets/Theme/illustrations/start-here-human.webp" width="480" height="480" alt="A person reflecting beside an open window." loading="lazy" decoding="async">
-            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span></div>
+            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span><span class="path-reading" data-study-reading></span></div>
             <p class="path-study-title"><a data-study-link href="Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.html" title="Read the study">Why Humans Are Not Just Material</a></p>
             <p class="path-study-blurb">This study tests whether a human is exhausted by a physicochemical body and brain, comparing a physicalist reading of the sciences with Advaita Vedanta and Madhyasth Darshan&rsquo;s body-and-jeevan account &mdash; including why finite physical goods satisfy the body while the conscious self (<em>jeevan</em>) seeks continuous understanding and relationship.</p>
             <div class="path-core-actions">
@@ -1782,7 +1874,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <div class="path-core-layout">
           <div class="path-core" data-study-slug="The-Ontology-of-Coexistence" data-presentation-pdf="The-Ontology-of-Coexistence/The-Ontology-of-Existence-Madhyasth-Darshan.pdf">
             <img class="path-study-image" src="../Assets/Theme/illustrations/start-here-existence.webp" width="480" height="480" alt="A person, deer, tree and river stones sharing a landscape." loading="lazy" decoding="async">
-            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span></div>
+            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span><span class="path-reading" data-study-reading></span></div>
             <p class="path-study-title"><a data-study-link href="The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.html" title="Read the study">The Ontology of Coexistence</a></p>
             <p class="path-study-blurb">This study asks what exists: coexistence of omnipresence and active units, the four orders of nature, and the claim that human beings belong to the knowledge order within an already self-organized reality rather than an indifferent material cosmos or an illusion.</p>
             <div class="path-core-actions">
@@ -1812,7 +1904,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <div class="path-core-layout">
           <div class="path-core" data-study-slug="The-Epistemology-of-Coexistence" data-presentation-pdf="The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence-Madhyasth-Darshan.pdf">
             <img class="path-study-image" src="../Assets/Theme/illustrations/start-here-knowledge.webp" width="480" height="480" alt="Two people observing a plant and studying together." loading="lazy" decoding="async">
-            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span></div>
+            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span><span class="path-reading" data-study-reading></span></div>
             <p class="path-study-title"><a data-study-link href="The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html" title="Read the study">The Epistemology of Coexistence</a></p>
             <p class="path-study-blurb">This study asks what knowledge is, who the knower is, and how systematic study (<em>adhyayan</em>) of coexistence progresses to direct realisation (<em>anubhav</em>) and becomes evident in conduct rather than remaining unexamined belief or unused information.</p>
             <div class="path-core-actions">
@@ -1844,7 +1936,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <div class="path-core-layout">
           <div class="path-core" data-study-slug="Axiology-Value-Theory" data-presentation-pdf="Axiology-Value-Theory/Axiology-Value-Theory-Madhyasth-Darshan.pdf">
             <img class="path-study-image" src="../Assets/Theme/illustrations/start-here-value.webp" width="480" height="480" alt="Two people offering and receiving a cup with care." loading="lazy" decoding="async">
-            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span></div>
+            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span><span class="path-reading" data-study-reading></span></div>
             <p class="path-study-title"><a data-study-link href="Axiology-Value-Theory/Axiology-Value-Theory.html" title="Read the study">Axiology: Value Theory</a></p>
             <p class="path-study-blurb">This study asks what a value is, whether it is conferred by preference or already present in participation, and how waking up to human nature shifts evaluation from sensory pleasure and acquisitive gain (<em>priya&ndash;hita&ndash;labh</em>) to justice, intrinsic relational values, and right-use.</p>
             <div class="path-core-actions">
@@ -1874,7 +1966,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <div class="path-core-layout">
           <div class="path-core" data-study-slug="How-Undivided-Society-Is-Established" data-presentation-pdf="How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established-presentation.pdf">
             <img class="path-study-image" src="../Assets/Theme/illustrations/start-here-living.webp" width="480" height="480" alt="People gardening, repairing and reading in a shared courtyard." loading="lazy" decoding="async">
-            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span></div>
+            <div class="path-core-meta"><span class="path-core-label">Core study</span><span class="path-status released" data-study-status>Released</span><span class="path-reading" data-study-reading></span></div>
             <p class="path-study-title"><a data-study-link href="How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.html" title="Read the study">How Undivided Society Is Established</a></p>
             <p class="path-study-blurb">This study asks what would make humankind an undivided society, and how understanding and prosperity (<em>samriddhi</em> &mdash; producing and having more than one&rsquo;s finite bodily needs) are established through family, education, cyclical economics, and self-sustaining institutions.</p>
             <div class="path-core-actions">
@@ -1909,7 +2001,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
-      <p class="path-invite">Follow the stages in order, question the order, or <a href="#contribute">take up a stage that is still unwritten</a>. To read outside the path, <a href="#browse-studies">browse the full collection</a>.</p>
+      <p class="path-invite">Follow the stages in order, question the order, or <a href="#contribute">take up a stage that is still unwritten</a>. To read outside the path, <a href="#browse-studies">browse the full collection</a>. The <a href="glossary.html">glossary</a> explains the Hindi words you will meet.</p>
     </div>
   </div>
 
@@ -1917,6 +2009,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     <h2>Browse all studies</h2>
   </div>
 
+  <div class="fold" data-fold="filters">
   <div class="toolbar" role="search">
     <label class="search">
       <span class="sr-only">Search studies</span>
@@ -1924,7 +2017,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       <input type="text" id="q" placeholder="Search title, topic, or category&hellip;" autocomplete="off"/>
       <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">&times;</button>
     </label>
-    <div class="seg-group">
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-collection fold-status fold-sort fold-categories"><span>Filter and sort<span id="filters-on"></span></span></button>
+    <div class="seg-group fold-rest" id="fold-collection">
       <span class="seg-label" id="coll-seg-label">Collection</span>
       <div class="seg" id="coll-seg" role="group" aria-labelledby="coll-seg-label">
         <button type="button" data-coll="all" aria-pressed="true">All</button>
@@ -1933,7 +2027,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <button type="button" data-coll="applied" aria-pressed="false">Applied</button>
       </div>
     </div>
-    <div class="seg-group">
+    <div class="seg-group fold-rest" id="fold-status">
       <span class="seg-label" id="status-seg-label">Status</span>
       <div class="seg" id="status-seg" role="group" aria-labelledby="status-seg-label">
         <button type="button" data-status="all" aria-pressed="false">All</button>
@@ -1941,7 +2035,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         <button type="button" data-status="planned" aria-pressed="false">In progress</button>
       </div>
     </div>
-    <div class="seg-group">
+    <div class="seg-group fold-rest" id="fold-sort">
       <label class="seg-label" for="sort">Sort</label>
       <select class="field" id="sort">
         <option value="recent">Recently updated</option>
@@ -1950,45 +2044,51 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     </div>
     <button type="button" class="btn-reset-filters" id="reset-filters" disabled>Reset filters</button>
   </div>
-  <p class="search-passage-hint" id="search-passage-hint">Looking for a specific phrase in the full text? <a href="search.html">Passage Search</a></p>
+  <p class="search-passage-hint" id="search-passage-hint">Looking for a specific phrase in the full text? <a href="search.html">Passage Search</a> Unsure of a word? <a href="glossary.html">Glossary</a></p>
 
-  <div class="cat-list-panel">
+  <div class="cat-list-panel fold-rest" id="fold-categories">
     <span class="cat-list-label" id="cat-list-label">Categories</span>
     <div class="cat-list" id="cat-list" role="group" aria-labelledby="cat-list-label"></div>
+  </div>
   </div>
 
   <p class="filter-notice is-hidden" id="filter-notice" aria-live="polite"></p>
 
   <p class="sr-only" id="count" aria-live="polite"></p>
 
-  <div class="catalog-group" id="topical-studies">
+  <div class="catalog-group" id="topical-studies" data-fold="topical">
   <p class="cat-group-label">Topical studies <span class="count" data-count-for="topical"></span></p>
   <ul class="grid" id="grid-topical"></ul>
+  <button type="button" class="fold-toggle">Show more studies</button>
   <p class="empty is-hidden" id="empty-topical">No topical studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 
-  <div class="catalog-group" id="formal-studies">
+  <div class="catalog-group" id="formal-studies" data-fold="formal">
   <p class="cat-group-label">Formal studies <span class="count" data-count-for="formal"></span></p>
   <ul class="grid" id="grid-formal"></ul>
+  <button type="button" class="fold-toggle" hidden>Show more studies</button>
   <p class="empty is-hidden" id="empty-formal">No formal studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 
-  <div class="catalog-group" id="applied-studies">
+  <div class="catalog-group" id="applied-studies" data-fold="applied">
   <p class="cat-group-label">Applied studies <span class="count" data-count-for="applied"></span></p>
   <ul class="grid" id="grid-applied"></ul>
+  <button type="button" class="fold-toggle" hidden>Show more studies</button>
   <p class="empty is-hidden" id="empty-applied">No applied studies match these filters. <button type="button" class="clear-all">Clear filters</button></p>
   </div>
 </section>
 
 <section class="section" id="approach">
   <h2>How we work</h2>
-  <div class="section-card">
+  <div class="section-card" data-fold="approach">
     <h3 class="section-heading"><span class="section-heading-icon" aria-hidden="true">@amd-topic:learning@</span>Our approach</h3>
   <figure class="approach-illustration">
     <img class="illustration-light" src="../Assets/Theme/illustrations/shared-study-courtyard.png" width="2172" height="724" loading="lazy" decoding="async" alt="Four people studying an open book together in a softly outlined courtyard, with a potted plant and a repaired stool nearby."/>
     <img class="illustration-dark" src="../Assets/Theme/illustrations/shared-study-courtyard-dark.png" width="2172" height="724" loading="lazy" decoding="async" alt="Four people studying an open book together in a softly outlined courtyard, with a potted plant and a repaired stool nearby."/>
   </figure>
     <p>The project reads primary <strong>Madhyasth Darshan</strong> texts closely, reconstructs their claims as clearly as possible, and compares them with the natural sciences, Advaita Vedanta, and modern philosophy. The aim is rigorous comparative understanding: to test definitions, internal consistency, explanatory scope, and compatibility with evidence &mdash; not to persuade or offer devotional endorsement.</p>
+    <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-approach">More on how we work</button>
+    <div class="fold-body fold-rest" id="fold-approach">
     <p>The founding studies draw on a scientist and technologist&rsquo;s training in graduate-level physics and mathematics. Matter-first explanations are a familiar starting point, but the success of scientific methods does not by itself settle the nature of consciousness, self, or value. Physics and mathematics are one leg of the comparison; each tradition is examined through its own concepts and arguments, with its claims open to criticism.</p>
     <p>Textual warrant, logical coherence, first-person verification, evidence in conduct, and instrument-based confirmation are kept distinct. Agreement at one level does not establish a claim at another. Clear, checkable prose comes first; formal models are used where they help and do not by themselves prove the existence of what they represent. Individual studies state their particular questions, sources, assumptions, and limits where these bear on the argument.</p>
 
@@ -2019,6 +2119,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 
     <h3 class="section-heading"><span class="section-heading-icon" aria-hidden="true">@amd-topic:coexistence@</span>From study to understanding</h3>
     <p>Reading and logical reconstruction are the beginning, not the endpoint. Madhyasth Darshan presents its claims as proposals for rational scrutiny (<em>adhyayan</em>) and direct realisation (<em>anubhav</em>), not doctrines for sectarian belief or world-negating renunciation. This path treats understanding as something to be tested in first-person observation, in the shift from open-ended material accumulation to recognised sufficiency (<em>samriddhi</em>), and in relationships, decisions, and participation in family and society. Lived practice does not replace argument or evidence; it is where claims about reality, value, and conduct encounter their real consequences.</p>
+    </div>
   </div>
 </section>
 
@@ -2026,9 +2127,11 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   <h2>How to contribute</h2>
   <div class="section-card">
     <div class="contribute-paths">
-      <div class="contribute-path contribute-path--feedback" id="comments-and-corrections">
+      <div class="contribute-path contribute-path--feedback" id="comments-and-corrections" data-fold="discuss">
         <h3 class="contribute-heading">@amd-topic:discussion@<span>Discuss or improve a study</span></h3>
         <p class="path-lead">Open <strong>Discuss</strong> to ask a question, challenge an interpretation, suggest sources, or help shape an in-progress study. Use <strong>Suggest a correction</strong> when you can identify a specific factual, textual, citation, or presentation problem.</p>
+        <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-discuss">How to discuss or correct</button>
+        <div class="fold-body fold-rest" id="fold-discuss">
         <ol>
           <li>Select <strong>Discuss</strong> on any study to join its ongoing inquiry.</li>
           <li>Select <strong>Suggest a correction</strong> for a concrete change to a published study.</li>
@@ -2036,17 +2139,21 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
         </ol>
         <p class="path-note">Corrections go directly to the maintainers for review; a separate study proposal is not required. A GitHub account is required to file a correction.</p>
         <p class="path-note">Discussions use a separate email sign-in. You can write a comment before signing in; browser drafts can be recovered when you return. Reading studies never requires sign-in.</p>
+        </div>
         <p class="path-action"><a class="contribute-action" href="?status=all&amp;sort=recent#browse-studies">@amd-topic:discussion@<span>Browse discussions</span></a> <a class="contribute-action" href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/issues/new?template=study-feedback.yml">@amd-topic:art@<span>Suggest a correction</span></a></p>
       </div>
-      <div class="contribute-path contribute-path--study" id="propose-a-new-study">
+      <div class="contribute-path contribute-path--study" id="propose-a-new-study" data-fold="propose">
         <h3 class="contribute-heading">@amd-topic:notes@<span>Write or substantially revise a study</span></h3>
         <p class="path-lead">Use the Web Submission Portal if you want to take responsibility for a new analytic paper or a substantial revision. Read the <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/README.md">study format guide</a> and the <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/CONTRIBUTING.md">contributor guide</a> before you start.</p>
+        <button type="button" class="fold-toggle" aria-expanded="false" aria-controls="fold-propose">How to propose and submit</button>
+        <div class="fold-body fold-rest" id="fold-propose">
         <p class="path-note">A free <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub account</a> is required to propose or submit &mdash; it is how we track your proposal, pull request, and review history, and how you receive updates. Creating one takes a minute; reading studies never requires an account.</p>
         <ol>
           <li>Sign in to <a href="submit.html"><strong>My Submissions</strong></a> and submit a proposal.</li>
           <li>After approval, prepare the study using the provided template and submit the draft.</li>
           <li>Track review, checks, revisions, and release status from the same page.</li>
         </ol>
+        </div>
         <p class="path-action"><a class="contribute-action" href="submit.html">@amd-topic:notes@<span>Open My Submissions</span></a></p>
       </div>
     </div>
@@ -2063,6 +2170,41 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 </section>
 
 </main>
+
+<script>
+// The folded parts of the phone page. What a reader opens stays open in this tab, so
+// that Back from a study returns to the same place.
+(() => {
+  const KEY = "amd-home-open";
+  const folds = Array.from(document.querySelectorAll("[data-fold]"));
+  const set = (fold, open) => {
+    fold.classList.toggle("is-open", open);
+    const button = fold.querySelector(".fold-toggle[aria-expanded]");
+    if (button) button.setAttribute("aria-expanded", String(open));
+  };
+  try {
+    const open = JSON.parse(sessionStorage.getItem(KEY));
+    if (Array.isArray(open)) folds.forEach(fold => { if (open.includes(fold.dataset.fold)) set(fold, true); });
+  } catch {}
+  window.openHomeFold = element => {
+    const fold = element.closest("[data-fold]");
+    if (fold) set(fold, true);
+  };
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".fold-toggle");
+    if (!button) return;
+    const fold = button.closest("[data-fold]");
+    // "Show more studies" goes away when used, so the first new study takes the focus.
+    const next = button.hasAttribute("aria-expanded") ? null
+      : Array.from(fold.querySelectorAll(".card")).find(card => !card.getClientRects().length);
+    set(fold, !fold.classList.contains("is-open"));
+    if (next) next.querySelector("a, button")?.focus({ preventScroll: true });
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(folds.filter(item => item.classList.contains("is-open")).map(item => item.dataset.fold)));
+    } catch {}
+  });
+})();
+</script>
 
 </div>
 
@@ -2102,6 +2244,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       presentations: PRESENTATIONS[entry.slug] || []
     }));
   };
+
+  const STUDY_READS = JSON.parse(document.getElementById("study-reads").textContent);
 
   let STUDIES = [];
   let discussStats = {};
@@ -2279,10 +2423,18 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     return true;
   };
 
+  // Each word is searched in its other spelling too, so "behaviour" finds "Behavior"
+  // while it is still being typed. The rules are those of passage search.
+  const haystack = s => {
+    if (s.hay) return s.hay;
+    const text = `${s.t} ${s.d} ${s.cats.join(" ")}`.toLowerCase();
+    if (!window.AMDSearch) return text;
+    return s.hay = text + "\\n" + text.replace(/[a-z]+/g, word => window.AMDSearch.spellings(word)[1] || word);
+  };
+
   const matchesSearch = s => {
     if (!state.q) return true;
-    const hay = `${s.t} ${s.d} ${s.cats.join(" ")}`.toLowerCase();
-    return hay.includes(state.q.toLowerCase());
+    return haystack(s).includes(state.q.toLowerCase());
   };
 
   const matchesColl = s => state.coll === "all" || s.coll === state.coll;
@@ -2336,6 +2488,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   const updateResetButton = () => {
     const btn = document.getElementById("reset-filters");
     if (btn) btn.disabled = !filtersActive();
+    // A phone folds these controls away, so their button says when some are in use.
+    const on = [state.coll !== "all", state.status !== DEFAULT_STATUS, state.cat !== "all", state.sort !== "recent"].filter(Boolean).length;
+    const label = document.getElementById("filters-on");
+    if (label) label.textContent = on ? ` · ${on} on` : "";
   };
 
   const resetFilters = () => {
@@ -2423,12 +2579,16 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       : "";
     const topLine = `<div class="card-topline"><span class="card-status ${badgeClass}"${draftTitle}><span class="badge-dot"></span>${badgeLabel}</span>${updated}</div>`;
     const topicIcon = THEME_ICON_HTML[STUDY_VISUALS[s.slug]] || "";
-    const foot = `<span class="card-actions">${presentationActions}${discussLinkHtml(s)}${readActions}</span>`;
+    const minutes = avail && STUDY_READS[s.slug]?.minutes;
+    const short = minutes && STUDY_READS[s.slug].short;
+    const reading = minutes ? `<p class="card-reading">~${minutes} min read${short ? ` · <a href="${escAttr(short)}">5-minute version</a>` : ""}</p>` : "";
+    const foot = `<span class="card-actions">${presentationActions}<span class="card-actions-rest">${discussLinkHtml(s)}${readActions}</span></span>`;
     return `<li class="card ${cardClass}" id="study-${escAttr(s.slug)}">
       ${topLine}
       <div class="card-title-row">${topicIcon}<h3 class="card-title">${titleInner}</h3></div>
       <div class="chips">${chips}</div>
       <p class="card-desc">${s.d}</p>
+      ${reading}
       <div class="card-foot">${foot}</div></li>`;
   };
 
@@ -2468,10 +2628,18 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       const empty = document.getElementById(`empty-${coll}`);
       if (empty) empty.classList.toggle("is-hidden", items.length > 0);
       const countEl = document.querySelector(`[data-count-for="${coll}"]`);
-      if (countEl) countEl.textContent = `${items.length} of ${total} shown`;
+      if (countEl) countEl.textContent = `${items.length} of ${total} listed`;
+      // A phone lists the first five of a long, unfiltered collection (see .is-whole).
+      const whole = items.length < 8 || !!state.q || state.coll !== "all" || state.status !== DEFAULT_STATUS || state.cat !== "all";
+      if (group) group.classList.toggle("is-whole", whole);
+      const more = group && group.querySelector(".fold-toggle");
+      if (more) {
+        more.hidden = whole;
+        more.textContent = `Show ${items.length - 5} more studies`;
+      }
     });
     const count = document.getElementById("count");
-    if (count) count.textContent = `${shown} studies shown`;
+    if (count) count.textContent = `${shown} ${shown === 1 ? "study" : "studies"} found`;
     const passageHint = document.getElementById("search-passage-hint");
     if (passageHint) passageHint.classList.toggle("is-emphasized", Boolean(state.q) && shown === 0);
     const notice = document.getElementById("filter-notice");
@@ -2499,6 +2667,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   };
 
   const qInput = document.getElementById("q");
+  // The spelling rules load after this script; a search in the address waits for them.
+  document.addEventListener("DOMContentLoaded", () => { if (state.q) renderCatalog(); });
   let searchTimer = null;
   if (qInput) qInput.addEventListener("input", e => {
     state.q = e.target.value;
@@ -2618,8 +2788,8 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
     if (!chip || chip.closest("#cat-list")) return;
     state.cat = chip.dataset.cat || "all";
     renderCatalog();
-    const studies = document.getElementById("studies");
-    if (studies) studies.scrollIntoView({ behavior: "smooth", block: "start" });
+    const list = document.getElementById("browse-studies");
+    if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   Array.from(document.querySelectorAll(".clear-all")).forEach(b => {
@@ -2770,6 +2940,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
       return;
     }
     if (!hashStudyScrolled) {
+      if (!target.getClientRects().length) window.openHomeFold(target);
       target.scrollIntoView({ behavior: "auto", block: "center" });
       hashStudyScrolled = true;
     }
@@ -2988,18 +3159,15 @@ def presentation_links_by_slug() -> dict[str, list[dict[str, str]]]:
         used_labels: set[str] = set()
         for deck in decks:
             identifying_text = f"{deck.id} {deck.source.stem}".lower()
-            if len(decks) == 1:
-                label = "Slides"
-                short_label = label
-            elif "comparison" in identifying_text:
-                label = "Comparison slides"
-                short_label = "Compare"
+            if "comparison" in identifying_text and len(decks) > 1:
+                label = short_label = "Comparison slides"
             else:
-                label = "Study slides"
-                short_label = "Main"
+                label = short_label = "Slides"
             if label in used_labels:
+                # Name a further deck by what its id adds to the first one's.
                 label = f"{deck.id.replace('-', ' ').title()} slides"
-                short_label = "Deck"
+                added = deck.id.removeprefix(f"{decks[0].id}-").replace("-", " ")
+                short_label = f"{added.capitalize()} slides"
             used_labels.add(label)
 
             repo_path = deck.slides_pdf.resolve().relative_to(BASE.resolve())
@@ -3143,7 +3311,15 @@ def _card_presentation_links_html(entry: dict, build_id: str) -> str:
     return "".join(links)
 
 
-def _render_catalog_card(row: StudyRow, entry: dict, build_id: str) -> str:
+def reading_line(read: dict) -> str:
+    """A study's reading time, and its five-minute version when it has one."""
+    if not read.get("minutes"):
+        return ""
+    short = f' · <a href="{_card_esc_attr(read["short"])}">5-minute version</a>' if read.get("short") else ""
+    return f'~{read["minutes"]} min read{short}'
+
+
+def _render_catalog_card(row: StudyRow, entry: dict, build_id: str, read: dict | None = None) -> str:
     """Reproduce the JS `cardHTML` for an available (draft/released) study so the
     server-rendered card and the client re-render have identical layout height."""
     version_query = _card_version_query(row)
@@ -3175,24 +3351,69 @@ def _render_catalog_card(row: StudyRow, entry: dict, build_id: str) -> str:
         f'<span class="badge-dot"></span>{badge_label}</span>{updated_line}</div>'
     )
     foot = (
-        f'<span class="card-actions">{presentation_actions}'
-        f"{_card_discuss_link_html(entry, version_query)}{read_actions}</span>"
+        f'<span class="card-actions">{presentation_actions}<span class="card-actions-rest">'
+        f"{_card_discuss_link_html(entry, version_query)}{read_actions}</span></span>"
     )
     topic_icon = topic_icon_html(study_icon_name(entry["slug"])) if study_icon_name(entry["slug"]) else ""
+    reading = f'<p class="card-reading">{reading_line(read)}</p>' if read and read.get("minutes") else ""
     return (
         f'<li class="card {card_class}" id="study-{_card_esc_attr(entry["slug"])}">\n'
         f"      {top_line}\n"
         f'      <div class="card-title-row">{topic_icon}<h3 class="card-title">{title_inner}</h3></div>\n'
         f'      <div class="chips">{chips}</div>\n'
         f'      <p class="card-desc">{entry["description"]}</p>\n'
+        f"      {reading}\n"
         f'      <div class="card-foot">{foot}</div></li>'
     )
+
+
+def study_reads(rows: list[StudyRow]) -> dict[str, dict]:
+    """Title, address and reading time of every study a reader can open."""
+    reads = {}
+    for row in rows:
+        if row.status not in (StudyStatus.DRAFT, StudyStatus.RELEASED):
+            continue
+        entry = row_to_catalog_entry(row)
+        href = _card_html_href(entry, _card_version_query(row))
+        reader = STUDIES / href.split("?")[0]
+        minutes = reading_minutes(reader.read_text(encoding="utf-8")) if reader.is_file() else 0
+        reads[row.slug] = {"title": entry["title"], "href": href, "minutes": minutes}
+        if short := short_version(reader.with_suffix(".md")):
+            reads[row.slug]["short"] = href.split("?")[0].rsplit("/", 1)[0] + f"/{short.stem}.html"
+    return reads
+
+
+def serialize_study_reads(reads: dict[str, dict]) -> str:
+    return json.dumps(reads, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def render_start_here_reading(html: str, reads: dict[str, dict]) -> str:
+    def rewrite(match: re.Match) -> str:
+        return f"{match[1]}{reading_line(reads.get(match[2], {}))}</span>"
+
+    return START_HERE_READING_RE.sub(rewrite, html)
+
+
+def verify_study_reads_sync() -> list[str]:
+    """Reading times follow each study's page, so a changed study needs a rebuilt index."""
+    index_path = STUDIES / "index.html"
+    if not index_path.exists():
+        return ["Studies/index.html is missing."]
+    html = index_path.read_text(encoding="utf-8")
+    reads = study_reads([row for table in StudyTable for row in parse_catalog_json_file(table)])
+    if serialize_study_reads(reads) not in html or render_start_here_reading(html, reads) != html:
+        return [
+            "Studies/index.html: reading times or study links do not match the study pages. "
+            "Run python Scripts/_build_studies_index.py after rendering a study."
+        ]
+    return []
 
 
 def render_catalog_cards(
     rows: list[StudyRow],
     presentations: dict[str, list[dict[str, str]]],
     build_id: str,
+    reads: dict[str, dict] | None = None,
 ) -> str:
     """Render the default-visible (status "available") cards for one collection,
     in catalog-file order to match the client's stable "recently updated" sort."""
@@ -3202,7 +3423,7 @@ def render_catalog_cards(
             continue
         entry = row_to_catalog_entry(row)
         entry["presentations"] = presentations.get(row.slug, [])
-        parts.append(_render_catalog_card(row, entry, build_id))
+        parts.append(_render_catalog_card(row, entry, build_id, (reads or {}).get(row.slug)))
     return "".join(parts)
 
 
@@ -3211,6 +3432,7 @@ def inject_catalog_cards(
     rows_by_coll: dict[str, list[StudyRow]],
     presentations: dict[str, list[dict[str, str]]],
     build_id: str,
+    reads: dict[str, dict] | None = None,
 ) -> str:
     """Pre-render the default catalog cards into the empty grids so the first paint
     reserves their height (eliminating the JS-fill layout shift).
@@ -3220,7 +3442,7 @@ def inject_catalog_cards(
     of silently skipping pre-rendering if INDEX_TEMPLATE markup changes.
     """
     for coll, rows in rows_by_coll.items():
-        cards = render_catalog_cards(rows, presentations, build_id)
+        cards = render_catalog_cards(rows, presentations, build_id, reads)
         pattern = re.compile(
             rf'(<ul\b[^>]*\bid="grid-{re.escape(coll)}"[^>]*>).*?(</ul>)',
             flags=re.DOTALL,
@@ -3250,6 +3472,12 @@ def strip_grid_contents(content: str) -> str:
         content,
         flags=re.DOTALL,
     )
+
+
+START_HERE_READING_RE = re.compile(
+    r'(data-study-slug="([^"]+)"(?:(?!data-study-slug=).)*?<span class="path-reading" data-study-reading>).*?</span>',
+    re.DOTALL,
+)
 
 
 def normalize_shell_text(text: str) -> str:
@@ -3293,6 +3521,14 @@ def strip_build_time_data(content: str) -> str:
         count=1,
         flags=re.DOTALL,
     )
+    result = re.sub(
+        r'(<script type="application/json" id="study-reads">).*?(</script>)',
+        rf"\1{STUDY_READS_PLACEHOLDER}\2",
+        result,
+        count=1,
+        flags=re.DOTALL,
+    )
+    result = START_HERE_READING_RE.sub(r"\1</span>", result)
     # Start-here pills are written from the catalog by render_start_here_status(),
     # so they are build-time data like the cards and the bootstrap. Blank them on
     # both sides; verify_start_here_sync() checks them against the catalog.
@@ -3549,7 +3785,10 @@ def _presentation_source_paths() -> list[Path]:
 
 
 INDEX_TEMPLATE = fill_theme_placeholders(
-    INDEX_TEMPLATE.replace(FAVICON_LINKS_PLACEHOLDER, favicon_link_tags()).replace(
+    INDEX_TEMPLATE.replace(
+        SEARCH_VERSION_PLACEHOLDER,
+        hashlib.sha256((BASE / "Assets/reader/search.js").read_bytes()).hexdigest()[:16],
+    ).replace(FAVICON_LINKS_PLACEHOLDER, favicon_link_tags()).replace(
         FEED_LINKS_PLACEHOLDER, site_feed_link_tags()
     )
 )
@@ -3580,6 +3819,7 @@ def write_index_html() -> dict[str, list[StudyRow]] | None:
 
     all_rows = topical_rows + formal_rows + applied_rows
     presentations = presentation_links_by_slug()
+    reads = study_reads(all_rows)
     build_id = catalog_build_id()
     html = INDEX_TEMPLATE.replace(HERO_SCOPE_PLACEHOLDER, build_hero_scope_html(all_rows))
     html = html.replace(CATALOG_BUILD_ID_PLACEHOLDER, build_id)
@@ -3598,7 +3838,10 @@ def write_index_html() -> dict[str, list[StudyRow]] | None:
         {"topical": topical_rows, "formal": formal_rows, "applied": applied_rows},
         presentations,
         build_id,
+        reads,
     )
+    html = html.replace(STUDY_READS_PLACEHOLDER, serialize_study_reads(reads))
+    html = render_start_here_reading(html, reads)
     html = render_start_here_status(html, all_rows)
     html = render_related_studies(html, all_rows)
     html = render_start_here_presentations(html)

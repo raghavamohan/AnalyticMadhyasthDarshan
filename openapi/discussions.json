@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Analytic Madhyasth Darshan discussions API",
-    "version": "1.5.0",
-    "description": "Per-study discussion boards on https://analyticmadhyasthdarshan.org. Readers sign in with an email magic link (no GitHub account required) to post comments. Structured corrections still use GitHub Issues. All POST requests require an exact trusted Origin and Content-Type: application/json, including logout. Local preview origins must be explicitly configured. All responses are private/no-store, include comment permissions where applicable, and carry an X-Request-ID header. Magic links are single-use and expire after 15 minutes. JSON error responses use one envelope: success=false, code, message, requestId, and optional details; the error body uses the same request ID. Opening a sign-in link is read-only; an explicit confirmation POST consumes it. Tokens bind the allowed return destination. Repeated sign-in does not change an existing display name. Legacy outstanding links must be replaced. Direct-reply email is account-scoped and opt-in, off by default. Unsubscribe links require explicit confirmation and do not authenticate. Reports require sign-in and are visible only to moderators."
+    "version": "1.6.0",
+    "description": "Per-study discussion boards on https://analyticmadhyasthdarshan.org. Readers sign in with an email magic link (no GitHub account required) to post comments. Structured corrections still use GitHub Issues. All POST requests require an exact trusted Origin and Content-Type: application/json, including logout. Local preview origins must be explicitly configured. All responses are private/no-store, include comment permissions where applicable, and carry an X-Request-ID header. Magic links are single-use and expire after 15 minutes. JSON error responses use one envelope: success=false, code, message, requestId, and optional details; the error body uses the same request ID. Opening a sign-in link is read-only; an explicit confirmation POST consumes it. Tokens bind the allowed return destination. Repeated sign-in does not change an existing display name. Legacy outstanding links must be replaced. Direct-reply email is account-scoped and opt-in, off by default. Unsubscribe links require explicit confirmation and do not authenticate. Reports require sign-in and are visible only to moderators. Notes about unclear passages need no sign-in, pass a Turnstile check, are visible only to moderators and store nothing about the sender. They are deleted after a year, or 90 days after a moderator settles them."
   },
   "servers": [
     {
@@ -19,6 +19,9 @@
     },
     {
       "name": "auth"
+    },
+    {
+      "name": "unclear"
     }
   ],
   "paths": {
@@ -1258,6 +1261,283 @@
           }
         ]
       }
+    },
+    "/api/discussions/unclear": {
+      "get": {
+        "tags": [
+          "unclear"
+        ],
+        "summary": "Moderator-only list of open notes about unclear passages, grouped by passage",
+        "operationId": "listUnclearNotes",
+        "responses": {
+          "200": {
+            "description": "Open notes, ordered by page, section and time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "notes",
+                    "meta"
+                  ],
+                  "properties": {
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "page",
+                          "headingId",
+                          "heading",
+                          "note",
+                          "createdAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "page": {
+                            "type": "string"
+                          },
+                          "headingId": {
+                            "type": "string"
+                          },
+                          "heading": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginationMeta"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            },
+            "description": "Maximum rows returned in this page."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            },
+            "description": "Zero-based offset into matching rows."
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "unclear"
+        ],
+        "summary": "Send a private note about an unclear passage, without signing in",
+        "operationId": "sendUnclearNote",
+        "requestBody": {
+          "required": true,
+          "x-maxBodyBytes": 16384,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnclearNoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The note is stored for moderators. Nothing identifies the sender.",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        }
+      }
+    },
+    "/api/discussions/unclear/{noteId}/resolve": {
+      "post": {
+        "tags": [
+          "unclear"
+        ],
+        "summary": "Moderator-only: mark a note as settled",
+        "operationId": "resolveUnclearNote",
+        "requestBody": {
+          "required": true,
+          "x-maxBodyBytes": 16384,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The note is settled and will be deleted after 90 days.",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success"
+                  ],
+                  "properties": {
+                    "success": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "parameters": [
+          {
+            "name": "noteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -1897,6 +2177,43 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 64
+          }
+        }
+      },
+      "UnclearNoteRequest": {
+        "type": "object",
+        "required": [
+          "page",
+          "note",
+          "turnstileToken"
+        ],
+        "properties": {
+          "page": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^/(?:Studies|Applications)/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._-]*\\.html$",
+            "description": "Address of the study page."
+          },
+          "headingId": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Anchor of the section, or empty for the whole page."
+          },
+          "heading": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Title of the section as the reader saw it."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "What was unclear."
+          },
+          "turnstileToken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
           }
         }
       }

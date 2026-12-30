@@ -17,17 +17,16 @@ in Git by design. Git history has not been rewritten.
 | R2 bucket | Private `amd-reference-archive` |
 | Delivery Worker | Existing `amd-generated-pdfs`, with a second R2 binding |
 | Public route | `analyticmadhyasthdarshan.org/References/*` |
-| Public R2 PDFs | 25 objects, 272.91 MiB |
+| Public R2 PDFs | 26 objects, 273.05 MiB |
 | Private original HTML | 9 objects, 1.42 MiB |
-| Removed from current Git tree | 36 uploaded payloads plus 1 generated HTML |
-| Retained for rights review | 14 PDFs, 28.78 MiB |
+| Removed from current Git tree | 37 uploaded payloads plus 1 generated HTML |
+| Linked only, checked by SHA-256 | 15 works, not stored |
 | Retained active translation PDFs | KD, MSM and AA sources plus 2 generated KD review PDFs, 107.94 MiB |
-| External-only generated derivatives | 8 PDFs, 3.88 MiB |
 | Generated on demand | 1 transcript HTML, 0.15 MiB |
-| Manifest | `References/r2-artifacts.json`, 62 artifact records |
-| Public verification | All 25 objects passed S3 checks and the full public delivery audit |
-| Fresh-clone proof | All 25 hydrated and checksum-verified without credentials |
-| Next action | Complete rights review for the 14 retained PDFs; defer Git history cleanup until separately approved |
+| Manifest | `References/r2-artifacts.json`, 57 artifact records |
+| Public verification | All 26 objects passed S3 checks and the full public delivery audit |
+| Fresh-clone proof | All 26 hydrated and checksum-verified without credentials |
+| Next action | None for the files; Git history cleanup is deferred until separately approved |
 
 No secret values are recorded in this repository. The current S3 credential was
 sufficient for create/probe/upload/verify work. The current Cloudflare API token
@@ -44,7 +43,8 @@ was sufficient to bind the bucket, deploy the Worker, and attach the route.
 - The Worker serves only exact manifest-listed public objects. All other
   `/References/*` requests pass through to GitHub Pages, which keeps retained files
   and repository control documents available.
-- Original third-party HTML snapshots are private. Cleaned Markdown remains in Git.
+- Original third-party HTML snapshots are private. Cleaned Markdown is kept in Git only for
+  a work whose licence lets us pass on copies.
   A derivative PDF is public only when the manifest records a redistribution basis.
 - Generated study/application HTML links to other studies' `.html` readers. Source
   citations link to R2 PDFs, retained Git PDFs, or the canonical publisher page as
@@ -62,17 +62,21 @@ Open items for this migration live in
 [PENDING.md](../PENDING.md#references). Keep completed-phase history and
 verification commands here. Do not add a second follow-up register.
 
-### How to complete the rights review (R2-RIGHTS)
+### Rights review (R2-RIGHTS)
 
-Fourteen PDFs remain under review. For each artifact:
+Completed on 30 December 2026 for the fourteen PDFs that were still in Git without a
+recorded right to redistribute:
 
-1. record an authoritative source URL and explicit license or permission;
-2. mark it `r2-public` only when redistribution is supported;
-3. upload and verify it before changing links or deleting the Git copy;
-4. otherwise keep it in Git or replace the citation with a canonical external link;
-5. repeat the fresh-cache integrity and public delivery suites.
+- **Replaced by a clean copy (1):** Vivekananda's *Practical Vedanta*, set from the
+  public-domain Wikisource text and approved for R2. "The Goal" is left out because its
+  first publication is not established.
+- **Linked only (9):** Ashtekar–Singh, Chalmers, Feynman, Frankish, Friston, Guth,
+  Hashemi, Nagel, and Strawson.
+- **Removed, cited by no study (4):** Arnold, Baehni, Kotiuga–Lahtinen, and Terekhovich.
 
-This does not require a new bucket.
+Rows with storage `external-link-only` record the copy that quotes are checked against.
+A new source follows [AGENTS.md](../AGENTS.md) §6 from the start: it is stored only with a
+licence or permission that covers redistribution.
 
 ### How to complete the translation-workspace exception (R2-KD)
 
@@ -112,22 +116,12 @@ Their exact URLs, object keys, hashes, sizes, licenses, and publication state ar
 
 Nine Stanford Encyclopedia of Philosophy entries link to SEP because its terms
 allow linking but not electronic redistribution. Poorvam and Carroll also link to
-their canonical pages pending a clear redistribution grant. Their cleaned Markdown
-is retained for review/build reproducibility; their generated PDFs are not served.
+their canonical pages, because no open licence is recorded for them. The cleaned
+Markdown of eight of these articles was public in Git until December 2026. It is
+removed, and `r2-artifacts.json` records a dated copy of each to check quotes against.
 
-### Retained in Git pending review
-
-The following 14 PDFs are deliberately excluded from the R2 public allowlist:
-
-- Comparative philosophy: Vivekananda's *Practical Vedanta*.
-- Modern philosophy: Frankish and Hashemi.
-- Science: Arnold, Ashtekar–Singh, Baehni, Chalmers, Feynman, Friston, Guth,
-  Kotiuga–Lahtinen, Nagel, Strawson, and Terekhovich.
-
-These files remain publicly reachable through the existing GitHub Pages origin.
-Moving bytes to private R2 would not itself grant redistribution permission, while
-removing them now would break citations. Resolve each license/source record before
-changing its manifest storage policy.
+Nine modern papers are linked only since the rights review of December 2026; the list is
+in [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md).
 
 ## Completed phases
 
@@ -157,7 +151,7 @@ deterministically renderable PDFs. Their original HTML is stored only under the 
 archive prefix. The three cited SEP entries for natural-law ethics, theological
 voluntarism, and empirical moral psychology are canonical-link-only and have no local
 snapshot or derivative. Only the public-domain McTaggart derivative is in the public R2
-allowlist; the other eight retained derivatives link to their canonical publishers.
+allowlist. The other eight were removed in December 2026 and are linked only.
 
 For normalized derivatives, the cleaned Markdown and embedded fonts determine the
 content, while Chromium's PDF container encoding still varies by host operating system.
@@ -198,7 +192,7 @@ tranche merged in PR #372. Parent commits and Git history remain rollback source
 A clean cache hydration followed by `_check_references.py` passed for all 25 public
 R2 PDFs.
 
-Open remaining items are `R2-RIGHTS`, `R2-KD`, `R2-BACKUP`, and `R2-HISTORY` in
+Open remaining items are `R2-KD`, `R2-BACKUP`, and `R2-HISTORY` in
 [PENDING.md](../PENDING.md#references). Deletion protection is described under
 Phase 4 above.
 

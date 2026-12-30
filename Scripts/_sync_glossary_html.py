@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize shared glossary tooltip markup in tracked study reader HTML."""
+"""Synchronize glossary tooltips, companion-note lists and asset links in tracked study pages."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from _common import BASE, configure_utf8_stdio, write_text_lf
 from _glossary_tooltips import load_glossary, refresh_document_tooltips
+from _study_reader import refresh_companion_notes
 
 import hashlib
 import re
@@ -56,6 +57,7 @@ def stale_reader_html(root: Path = BASE, *, write: bool = False) -> tuple[Path, 
     for path in tracked_reader_html(root):
         original = path.read_text(encoding="utf-8")
         refreshed = refresh_reader_asset_urls(refresh_document_tooltips(original, terms), root)
+        refreshed = refresh_companion_notes(refreshed, path.with_suffix(".md"), root=root)
         if refreshed == original:
             continue
         stale.append(path)
@@ -77,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         print(str(exc), file=sys.stderr)
         return 1
     if stale and args.check:
-        print("Generated study HTML has stale shared-glossary tooltips:", file=sys.stderr)
+        print("Generated study HTML has stale glossary tooltips, companion notes or asset links:", file=sys.stderr)
         for path in stale:
             print(f"  - {path.relative_to(BASE).as_posix()}", file=sys.stderr)
         print("Run: python Scripts/_sync_glossary_html.py --write", file=sys.stderr)

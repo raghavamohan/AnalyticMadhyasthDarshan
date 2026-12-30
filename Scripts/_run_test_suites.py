@@ -12,21 +12,32 @@ written down here with a reason.
 Held suites are still **printed on every run**. A skip that scrolls past silently
 is indistinguishable from coverage.
 
+Suites run side by side, each in its own process, so a suite must keep its files in
+a temporary directory and must not claim a fixed port. The output of each is held
+until it ends and printed whole, in name order.
+
 Usage (from the repository root):
 
     python Scripts/_run_test_suites.py           # what CI enforces
     python Scripts/_run_test_suites.py --all     # including the held suites
     python Scripts/_run_test_suites.py --list    # show what would run, run nothing
+    python Scripts/_run_test_suites.py --jobs 1  # one at a time
 """
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 BASE = SCRIPTS.parent
+
+# The GitHub runner has four cores; more suites at once would only compete there.
+DEFAULT_JOBS = min(4, os.cpu_count() or 1)
 
 # Suites deliberately left out of the enforced set, each with the reason it is
 # held. These are not broken — they pass. They are withheld because failing them
@@ -56,6 +67,19 @@ def discover() -> list[Path]:
     return sorted(SCRIPTS.glob("_test_*.py"))
 
 
+def run_suite(path: Path) -> tuple[int, bytes, float]:
+    """Run one suite; return its exit code, everything it printed and its seconds."""
+    started = time.monotonic()
+    result = subprocess.run(
+        [sys.executable, str(path)],
+        cwd=BASE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    return result.returncode, result.stdout, time.monotonic() - started
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -68,7 +92,15 @@ def main() -> int:
         action="store_true",
         help="print the enforced and held sets, then exit without running",
     )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=DEFAULT_JOBS,
+        help="how many suites run at the same time (default: %(default)s)",
+    )
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be at least 1")
 
     suites = discover()
     if not suites:
@@ -98,17 +130,17 @@ def main() -> int:
         return 0
 
     failures: list[str] = []
-    for path in selected:
-        print(f"== {path.name}")
-        result = subprocess.run(
-            [sys.executable, str(path)],
-            cwd=BASE,
-            check=False,
-        )
-        if result.returncode != 0:
-            failures.append(path.name)
+    started = time.monotonic()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for path, (code, output, seconds) in zip(selected, pool.map(run_suite, selected)):
+            print(f"== {path.name} ({seconds:.1f}s)", flush=True)
+            # Bytes, because a suite may print characters the console cannot encode.
+            sys.stdout.buffer.write(output)
+            sys.stdout.buffer.flush()
+            if code != 0:
+                failures.append(path.name)
 
-    print()
+    print(f"\n{len(selected)} suite(s), {args.jobs} at a time: {time.monotonic() - started:.0f}s")
     if failures:
         print(f"{len(failures)} of {len(selected)} suite(s) FAILED:")
         for name in failures:

@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 4, 2026, 8:57 AM IST
+**Edited on:** December 30, 2026, 9:02 AM IST
 **Status:** Released
 **The question:** What is knowledge, who is the knower, and what is it that one can know? How are these concepts grounded in experience, and how does the Co-existentialism of Shri A. Nagraj compare with Advaita Vedanta, modern Western philosophy, and the natural sciences?
 
@@ -232,7 +232,7 @@ This evidence operates across three inseparable levels (*tri-vidha pramana*) (MV
 
 These are three fields in which the same claimed understanding must become evident: in the knower, in human relationships, and in work with nature. The family's developing understanding, its conduct toward the child, and the practical result of preparing food can each be examined. This everyday illustration leaves full realisation unestablished. Confidence in one field cannot excuse failure in another. The wider philosophical question is how such evidence establishes the reality asserted by the account (§7.6).
 
-This framework reinterprets the classical Indian concept of proof (*pramana*). Shri A. Nagraj's founding inquiry questioned whether ultimate proof resides in the written word or its living bearer, in an authoritative scripture or the person who enunciates it (KD, *Alternative*, point 10). Madhyasth Darshan establishes that a living person carries the proof through understanding and conduct (*pramanik vyakti*), not the recorded text or formal syllogism alone.
+This framework reinterprets the classical Indian concept of proof (*pramana*). Shri A. Nagraj's founding inquiry questioned whether ultimate proof resides in the written word or its living bearer, in an authoritative scripture or the person who enunciates it (KD, *Alternative*, point 10). Madhyasth Darshan holds that a living person carries the proof through understanding and conduct (*pramanik vyakti*), not the recorded text or formal syllogism alone.
 
 In *Manav Karm Darshan* (KD, pp. 20–21), apprehension is analyzed through direct perception (*pratyaksha*), inference (*anuman*), and testimony-activity (*agama-kriya*). Direct perception is the realization of continuous proximity; inference is recognizing the possibility of such continuity; and testimony-activity concerns existence beyond what immediate proximity alone can establish. Apprehension operates across gross (*sthoola*), subtle (*sookshma*), and causal (*karan*) levels, engaging ordinary, special, and particular intellectual capacities (*samanya, vishesh, vishisht buddhi*): gross apprehension grasps form and properties (*roop* and *guna*); subtle apprehension grasps properties and essential nature (*guna* and *swabhav*); and causal apprehension grasps essential nature and *dharma* (*swabhav* and *dharma*).
 
@@ -600,7 +600,7 @@ No view escapes serious objections. Here is where each is strong and where each 
 - The asserted passage from resolved knowledge and just relationship to mutual satisfaction and the four *jeevan* values needs operational descriptions that can distinguish durable harmony from conformity, self-report, or temporary affect.
 - The method needs safeguards against circularity when awakening validates the teaching and the teaching identifies awakening, as well as a clearer boundary between structural certitude and corrigible empirical knowledge (§§7.1 and 7.5).
 
-Madhyasth Darshan is best read as an internally integrated epistemology whose decisive tests remain conduct-based and publicly contestable, not as a demonstrated ontology.
+Madhyasth Darshan is best read as an internally integrated epistemology, not as a demonstrated ontology. Conduct offers its strongest tests for claims about understanding, relationship, and humane participation, and those tests remain publicly contestable. The constitution of *jeevan* and its continuity after bodily death require public tests of their own (§7.6).
 
 The meal example makes the evidential boundary concrete. Better recognition of the child's needs and their fulfilment can support a claim of improved understanding of care. Those observations do not determine whether the knower is an indivisible *jeevan*, nor whether that unit persists after bodily death. Establishing those further claims requires evidence that distinguishes them from alternative explanations of the same humane conduct.
 
@@ -876,15 +876,15 @@ Section 1 states the darshan's own positions in continuous prose, with page-leve
 
 ### Modern Western philosophy and science
 
-- **Chalmers 1995** — Chalmers, D. ["Facing Up to the Problem of Consciousness."](../References/Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf) *Journal of Consciousness Studies*, 2(3), 200–219. Cited: hard problem of experience (§3.4).
+- **Chalmers 1995** — Chalmers, D. ["Facing Up to the Problem of Consciousness."](https://consc.net/papers/facing.pdf) *Journal of Consciousness Studies*, 2(3), 200–219. Page numbers refer to the linked copy on the author's site. Cited: hard problem of experience (§3.4).
 - **Churchland 1986** — Churchland, P. S. [*Neurophilosophy: Toward a Unified Science of the Mind-Brain*](https://mitpress.mit.edu/9780262530853/neurophilosophy/). MIT Press.
 - **Dennett 1991** — Dennett, D. [*Consciousness Explained*](https://www.penguinrandomhouse.com/books/311069/consciousness-explained-by-daniel-c-dennett/). Little, Brown.
-- **Frankish 2016** — Frankish, K. ["Illusionism as a Theory of Consciousness."](../References/Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf) *Journal of Consciousness Studies*, 23(11–12), 11–39.
+- **Frankish 2016** — Frankish, K. ["Illusionism as a Theory of Consciousness."](https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf) *Journal of Consciousness Studies*, 23(11–12), 11–39.
 - **Fricker 2007** — Fricker, M. [*Epistemic Injustice: Power and the Ethics of Knowing*](https://academic.oup.com/book/32817). Oxford University Press. Cited: testimonial and social conditions of knowing (§3.1).
 - **Gettier 1963** — Gettier, E. L. ["Is Justified True Belief Knowledge?"](https://doi.org/10.1093/analys/23.6.121) *Analysis*, 23(6), 121–123.
 - **Goldman 1979** — Goldman, A. I. ["What Is Justified Belief?"](https://doi.org/10.2307/2025679) In G. Pappas (ed.), *Justification and Knowledge*, 1–23. Cited: process reliabilism (§3.1).
 - **Goff 2019** — Goff, P. [*Galileo's Error: Foundations for a New Science of Consciousness*](https://philipgoff.com/galileos-error/). Pantheon.
-- **Hashemi 2025** — Hashemi, A. ["How to Understand Russellian Panpsychism."](../References/Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf) *Erkenntnis*, 90, 3747–3766. Author preprint; also at https://doi.org/10.1007/s10670-024-00877-6.
+- **Hashemi 2025** — Hashemi, A. ["How to Understand Russellian Panpsychism."](https://doi.org/10.1007/s10670-024-00877-6) *Erkenntnis*, 90, 3747–3766.
 - **IEP Enactivism** — ["Enactivism."](https://iep.utm.edu/enactivism/) *Internet Encyclopedia of Philosophy*.
 - **Jarczewski and Riggs 2025** — Jarczewski, D., and Riggs, W. D. ["Socializing Virtue Epistemology."](https://doi.org/10.1017/epi.2025.10) *Episteme*, First View, 1–19.
 - **Kandel et al. 2021** — Kandel, E. R., et al. [*Principles of Neural Science*](https://www.mheducation.com/highered/product/principles-neural-science-kandel/9781259642234.html), 6th ed. McGraw-Hill.
@@ -893,13 +893,13 @@ Section 1 states the darshan's own positions in continuous prose, with page-leve
 - **Limanowski and Blankenburg 2013** — Limanowski, J., and Blankenburg, F. ["Minimal self-models and the free energy principle."](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) *Frontiers in Human Neuroscience*, 7. https://doi.org/10.3389/fnhum.2013.00547
 - **Massimi 2022** — Massimi, M. [*Perspectival Realism*.](https://global.oup.com/academic/product/perspectival-realism-9780197555620) Oxford University Press. Cited: science as view from somewhere (§3.7).
 - **Melloni et al. 2025** — Melloni, L., et al. ["Adversarial testing of global neuronal workspace and integrated information theories of consciousness."](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) *Nature*. https://doi.org/10.1038/s41586-025-08888-1. Cited: IIT vs GNWT adversarial test (§4.3).
-- **Nagel 1974** — Nagel, T. ["What Is It Like to Be a Bat?"](../References/Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf) *The Philosophical Review*, 83(4), 435–450. Cited: first-person experience as datum (§3.4).
+- **Nagel 1974** — Nagel, T. ["What Is It Like to Be a Bat?"](https://doi.org/10.2307/2183914) *The Philosophical Review*, 83(4), 435–450. Page numbers refer to the [free online copy](https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/nagel_bat.pdf). Cited: first-person experience as datum (§3.4).
 - **Parfit 1984** — Parfit, D. [*Reasons and Persons*](https://global.oup.com/academic/product/reasons-and-persons-9780198249085). Oxford University Press. Cited: personal identity reductionism (§3.6).
 - **Piredda 2024** — Piredda, G. ["The Tacitly Situated Self: From Narration to Sedimentation and Projection."](https://doi.org/10.1007/s11245-024-10044-9) *Topoi*, 43, 607–615.
 - **Popper 1959** — Popper, K. [*The Logic of Scientific Discovery*](https://www.routledge.com/The-Logic-of-Scientific-Discovery/Popper/p/book/9780415278447). Hutchinson / Routledge. Cited: hypothesis-testing and public criticism (§4.1).
 - **SEP Personal Identity** — Olson, E. ["Personal Identity."](https://plato.stanford.edu/entries/identity-personal/) *Stanford Encyclopedia of Philosophy*. Cited: Locke, Parfit, and substance views (§3.6).
 - **SEP Phenomenology** — Smith, D. W. ["Phenomenology."](https://plato.stanford.edu/entries/phenomenology/) *Stanford Encyclopedia of Philosophy*. Cited: Husserl, intentionality, and embodied phenomenology (§3.7).
 - **Sosa 2007** — Sosa, E. [*A Virtue Epistemology: Apt Belief and Reflective Knowledge, Volume I*](https://academic.oup.com/book/32531). Oxford University Press. Cited: knowledge as attributable intellectual success (§3.1).
-- **Strawson 2006** — Strawson, G. ["Realistic Monism: Why Physicalism Entails Panpsychism."](../References/Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf) *Journal of Consciousness Studies*, 13(10–11), 3–31. Cited: Russellian monism and panpsychism (§3.4).
+- **Strawson 2006** — Strawson, G. ["Realistic Monism: Why Physicalism Entails Panpsychism."](https://doi.org/10.1075/aicr.75.06str) *Journal of Consciousness Studies*, 13(10–11), 3–31. The link leads to the 2009 reprint in D. Skrbina, ed., *Mind that Abides*. [Free online copy](https://consc.net/event/reef/strawsonmonism.pdf). Cited: Russellian monism and panpsychism (§3.4).
 - **Tufft et al. 2024** — Tufft, M. R. A., et al. ["Forgetting ourselves in flow: an active inference account of flow states and how we experience ourselves within them."](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Tufft-et-al-2024-Flow-Active-Inference.pdf) *Frontiers in Psychology*, 15. https://doi.org/10.3389/fpsyg.2024.1354719
 - **Wiese 2024** — Wiese, W. ["Artificial consciousness: a perspective from the free energy principle."](https://doi.org/10.1007/s11098-024-02182-y) *Philosophical Studies*, 181, 1947–1970.

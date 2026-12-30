@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** October 17, 2026, 7:26 AM IST
+**Edited on:** December 23, 2026, 9:44 AM IST
 **Status:** Released
 
 **The question:** What kind of thing is artificial intelligence in Madhyasth Darshan's coexistential ontology, and what follows for knowing, work, and right use?
@@ -11,7 +11,7 @@ Present systems converse, translate, classify, plan, and, through robots, act on
 
 The answer developed here has three connected parts. In the four-order account of existence, present AI systems are compositional artefacts of the material order: instruments, *yantra*, rather than conscious units (§§1.2–1.3). They are nevertheless instruments of an unusual kind. A planning system selects what is relevant, evaluates alternatives, imagines outcomes, and chooses means, and so it reproduces the outward pattern of evaluation that the darshan describes in body-centred human living (§§1.4–1.5). That resemblance gives AI two possible directions. Left to optimise restricted purposes, it amplifies delusion with greater speed and reach; directed by explicit humane criteria and governed by people who remain responsible, it can help a person examine the purposes behind a decision, support study, and release attention for relationship and participation (§§1.6–1.8).
 
-The argument applies the darshan's definitions of order, knower, instrument, activity, and right use to a class of artefacts the texts do not discuss; where it extends them, the extension is identified in the Editorial Notes. One application, the personal AI assistant, is developed in the companion [technical note](Technical-Note-The-Personal-AI-Assistant.pdf).
+The argument applies the darshan's definitions of order, knower, instrument, activity, and right use to a class of artefacts the texts do not discuss; where it extends them, the extension is identified in the Editorial Notes. One application, the personal AI assistant, is developed in the companion [technical note](Technical-Note-The-Personal-AI-Assistant.pdf). A second [technical note](Technical-Note-AI-And-The-122-Activities-Of-Jeevan.pdf) carries the comparison of §1.4 to the 122 detailed activities of *jeevan* and proposes a staged plan of development.
 
 ## 1. The Madhyasth Darshan Answer
 
@@ -262,6 +262,7 @@ MVD references use the page numbers of the 349-page working English translation.
 - [Human Behavior and Society](../Human-Behavior-And-Society/Human-Behavior-And-Society.pdf) — production and right use (§1.2; cited in section 1.7).
 - [Axiology: Value Theory](../Axiology-Value-Theory/Axiology-Value-Theory.pdf) — specified objectives and AI (§4.6; cited in section 3.5).
 - [The Personal AI Assistant in Coexistential Perspective](Technical-Note-The-Personal-AI-Assistant.pdf) — companion technical note on the assistant's roles, corpus fidelity, and evaluation (cited in section 1.7).
+- [Artificial Intelligence and the 122 Activities of Jeevan](Technical-Note-AI-And-The-122-Activities-Of-Jeevan.pdf) — companion technical note on AI and the deluded human being, inexhaustible strength and the supply of energy, the detailed activities, and a staged plan of development (cited in the introduction).
 
 ### Advaita Vedanta
 

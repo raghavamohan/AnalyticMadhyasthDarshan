@@ -52,11 +52,13 @@ def canonicalize(pptx: Path, pdf: Path) -> None:
         replacement.update({k: v for k, v in original.items() if k not in ('/Length', '/Filter', '/DecodeParms')})
         replacement.set_data(data)
         root[NameObject('/Metadata')] = replacement
+    # The writer copies the reader's identifier. Set it here, not on the writer:
+    # pypdf 7 renamed the writer's private field, so assigning it did nothing.
+    identifier = ByteStringObject(hashlib.sha256(pptx.read_bytes()).digest()[:16])
+    reader.trailer[NameObject('/ID')] = ArrayObject([identifier, identifier])
     writer = PdfWriter(clone_from=reader)
     date = stamp.strftime('D:%Y%m%d%H%M%SZ')
     writer.add_metadata({'/CreationDate': date, '/ModDate': date})
-    identifier = hashlib.sha256(pptx.read_bytes()).digest()[:16]
-    writer._ID = ArrayObject([ByteStringObject(identifier), ByteStringObject(identifier)])
     temporary = pdf.with_suffix('.canonical.pdf')
     try:
         writer.write(temporary)

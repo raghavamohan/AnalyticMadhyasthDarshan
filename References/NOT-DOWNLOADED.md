@@ -2,9 +2,9 @@
 
 Works cited in `Studies/` that are **not** copied into `References/`. Each paper's References section links to the original publisher or author page below.
 
-**Stored locally:** Madhyasth Darshan primary texts, Advaita Vedanta texts, Comparative-Philosophy (AV, SV), open-access science papers listed below, and selected open-access modern philosophy sources ? see [README.md](README.md).
+**Stored here instead:** the Madhyasth Darshan primary texts, the Advaita Vedanta texts, and the comparative, scientific and modern works whose licence lets us pass on copies — see [README.md](README.md).
 
-## Madhyasth Darshan ? definitions (external only)
+## Madhyasth Darshan — definitions (external only)
 
 | Tag | Full reference | Original location |
 |-----|----------------|-------------------|
@@ -14,7 +14,7 @@ Works cited in `Studies/` that are **not** copied into `References/`. Each paper
 | **Paribhasha** | Nagraj, A. *Paribhasha Samhita* (Hindi, ed. 2008). English selection of definitions. | https://www.madhyasth.org/browse-texts/browse-topics/definitions |
 | **YAT** | Nagraj, A. “Yatharthata, Vastavikta, Satyata” (यथार्थता वास्तविकता सत्यता). *Madhyasth Darshan Authentic Site*, Divya Path Sansthan. Official Hindi excerpt compilation attributed on the page to *Paribhasha Sanhita* and other writings. Cited by heading in The-Epistemology-of-Coexistence and The-Ontology-of-Coexistence; no local mirror. | [Official excerpt compilation](https://originals.madhyasth.org/avdharna/yatharth) |
 
-## Madhyasth Darshan ? recorded sessions (recordings external; transcripts stored locally)
+## Madhyasth Darshan — recorded sessions (recordings external; transcripts stored locally)
 
 Audio and video of Nagraj's talks are **not** copied into this repository. The one promoted working transcript lives under [`Madhyasth-Darshan/Nagraj-Recorded-Sessions/`](Madhyasth-Darshan/Nagraj-Recorded-Sessions/README.md); that folder's README states how far it can be relied on — machine-produced oral material, **weaker evidence than the printed texts**. Cite as a recorded session with date and timestamp, never as a printed primary text.
 
@@ -25,19 +25,40 @@ Because verification of a transcript segment means listening to the recording, t
 | **Nagraj 2010 Sakshatkar** | Nagraj, A. *Sakshatkar – Bodh – Anubhav – Praman* (Hindi). Dialogue at *Anubhav Shivir*, January 2010, Amarkantak; 45:00. Posted by Rakesh Gupta. Transcript: [`Sakshatkar-Bodh-Anubhav-Praman-2010-Amarkantak.md`](Madhyasth-Darshan/Nagraj-Recorded-Sessions/Sakshatkar-Bodh-Anubhav-Praman-2010-Amarkantak/Sakshatkar-Bodh-Anubhav-Praman-2010-Amarkantak.md). Audio `sha256:61be0537960ca72aa64c9cebe02b11acdd0878cd0dfeec3ae55bfbc9061558d6`. | https://youtu.be/gIvVme-Sa5s |
 | **Nagraj Tier-1 (Rakesh channel)** | Sixty further talks (Tier-1; 23.43 h). Working ASR / cohort drafts are **not** in this repository — private work area `E:\MD-Transcription\Nagraj-Recorded-Sessions\` (index `RAW-ASR-TIER1.md`). Not citable until promoted. Channel: | https://www.youtube.com/@RakeshGuptamadhyasth-darshan/videos |
 
-## Science ? open-access papers (stored locally)
+## Papers that we quote or cite closely, linked only
 
-Author-hosted copies kept for quote verification.
+Copyright works without a licence that lets us pass on copies. The last column is the copy
+that our quotes and page numbers follow; `r2-artifacts.json` records its SHA-256, and
+`Scripts/_check_linked_sources.py` reports when it changes.
 
-| Tag | Full reference | Original location |
-|-----|----------------|-------------------|
-| **Chalmers 1995** | Chalmers, D. "Facing Up to the Problem of Consciousness." *Journal of Consciousness Studies*, 2(3), 200?219. | https://consc.net/papers/facing.pdf |
-| **Crockett 2013** | Crockett, M. J. "Models of Morality." *Trends in Cognitive Sciences*, 17(8), 363?366. CC BY open-access article. | https://discovery.ucl.ac.uk/id/eprint/1404904/ |
-| **Nagel 1974** | Nagel, T. "What Is It Like to Be a Bat?" *The Philosophical Review*, 83(4), 435?450. | https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/nagel_bat.pdf |
-| **Strawson 2006** | Strawson, G. "Realistic Monism: Why Physicalism Entails Panpsychism." *Journal of Consciousness Studies*, 13(10?11), 3?31. | https://consc.net/event/reef/strawsonmonism.pdf |
-| **Ashtekar and Singh 2011** | Ashtekar, A., and Singh, P. "Loop Quantum Cosmology: A Status Report." arXiv:1108.0893. | https://arxiv.org/abs/1108.0893 |
-| **Friston 2010** | Friston, K. "The free-energy principle: a unified brain theory?" *Nature Reviews Neuroscience*, 11(2), 127?138. | https://doi.org/10.1038/nrn2787 |
-| **Guth 2007** | Guth, A. H. "Eternal inflation and its implications." *Journal of Physics A: Mathematical and Theoretical*, 40(25), 6811. | https://doi.org/10.1088/1751-8113/40/25/S09 |
+| Tag | Full reference | Original location | Copy used for checking |
+|-----|----------------|-------------------|------------------------|
+| **Chalmers 1995** | Chalmers, D. "Facing Up to the Problem of Consciousness." *Journal of Consciousness Studies*, 2(3), 200–219. | https://consc.net/papers/facing.pdf | The same |
+| **Nagel 1974** | Nagel, T. "What Is It Like to Be a Bat?" *The Philosophical Review*, 83(4), 435–450. | https://doi.org/10.2307/2183914 | https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/nagel_bat.pdf |
+| **Strawson 2006** | Strawson, G. "Realistic Monism: Why Physicalism Entails Panpsychism." *Journal of Consciousness Studies*, 13(10–11), 3–31; reprinted in D. Skrbina, ed., *Mind that Abides* (John Benjamins, 2009). | https://doi.org/10.1075/aicr.75.06str | https://consc.net/event/reef/strawsonmonism.pdf |
+| **Frankish 2016** | Frankish, K. "Illusionism as a Theory of Consciousness." *Journal of Consciousness Studies*, 23(11–12), 11–39. | https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf | The same, version of 16 October 2026 |
+| **Friston 2010** | Friston, K. "The free-energy principle: a unified brain theory?" *Nature Reviews Neuroscience*, 11(2), 127–138. | https://doi.org/10.1038/nrn2787 | https://www.fil.ion.ucl.ac.uk/~karl/The%20free-energy%20principle%20A%20unified%20brain%20theory.pdf |
+| **Ashtekar and Singh 2011** | Ashtekar, A., and Singh, P. "Loop Quantum Cosmology: A Status Report." arXiv:1108.0893. | https://arxiv.org/abs/1108.0893 | https://arxiv.org/pdf/1108.0893.pdf |
+| **Guth 2007** | Guth, A. H. "Eternal inflation and its implications." *Journal of Physics A: Mathematical and Theoretical*, 40(25), 6811. Published version: https://doi.org/10.1088/1751-8113/40/25/S25 | https://arxiv.org/abs/hep-th/0702178 | https://arxiv.org/pdf/hep-th/0702178.pdf |
+| **Feynman 1964** | Feynman, R. P., Leighton, R. B., and Sands, M. "The Principle of Least Action." *The Feynman Lectures on Physics*, Vol. II, Ch. 19. | https://www.feynmanlectures.caltech.edu/II_19.html | None: not quoted or cited by page |
+| **Hashemi 2025** | Hashemi, A. "How to Understand Russellian Panpsychism." *Erkenntnis*, 90, 3747–3766. | https://doi.org/10.1007/s10670-024-00877-6 | None: not quoted or cited by page |
+
+## Web articles that we quote or cite closely, linked only
+
+The Stanford Encyclopedia of Philosophy does not permit electronic redistribution, and no
+open licence is recorded for the other two. The last column is a copy that does not change;
+`r2-artifacts.json` records its SHA-256.
+
+| Tag | Full reference | Original location | Copy used for checking |
+|-----|----------------|-------------------|------------------------|
+| **SEP Concept of the Aesthetic** | Shelley, J. "The Concept of the Aesthetic." *Stanford Encyclopedia of Philosophy*, Spring 2026 edition. | https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/ | The same. Later editions reword the sentence we quote |
+| **SEP Kant Aesthetics** | Ginsborg, H. "Kant's Aesthetics and Teleology." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/ | The same |
+| **SEP Definition of Art** | Adajian, T. "The Definition of Art." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/art-definition/ | The same |
+| **SEP Environmental Aesthetics** | Parsons, G., and Carlson, A. "Environmental Aesthetics." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/ | The same |
+| **SEP Aesthetics of the Everyday** | Saito, Y. "Aesthetics of the Everyday." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/ | The same |
+| **AV**, **SEP-AV** | Dalal, N. "Śaṅkara." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/shankara/ | The same |
+| **Poorvam Rasa** | Das, R., and Nandi, P. "Sādhāraṇīkaraṇa: An Underlying Process for Experiencing Rasa." *Poorvam International Journal of Creative Arts and Cultural Expressions*, 2026. | https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa | Web Archive capture of 17 April 2026 |
+| **Carroll 2010** | Carroll, S. "Energy Is Not Conserved." *Preposterous Universe* (blog), 22 February 2010. | https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/ | Web Archive capture of 23 March 2026 |
 
 ## AI assistant research — external only
 
@@ -58,19 +79,47 @@ Author-hosted copies kept for quote verification.
 | **Bender et al. 2021** | Bender, E. M., Gebru, T., McMillan-Major, A., and Shmitchell, S. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" *FAccT* '21. | https://doi.org/10.1145/3442188.3445922 |
 | **Searle 1980** | Searle, J. R. "Minds, Brains, and Programs." *Behavioral and Brain Sciences*, 3(3), 417–424. | https://doi.org/10.1017/S0140525X00005756 |
 | **Turing 1950** | Turing, A. M. "Computing Machinery and Intelligence." *Mind*, 59(236), 433–460. | https://doi.org/10.1093/mind/LIX.236.433 |
+| **METR 2026** | METR. *Q4 2026 capability update*. 20 November 2026. | https://metr.org/blog/2026-11-20-q4-2026-capability-update/ |
+| **Schlatter et al. 2026** | Schlatter, J., Weinstein-Raun, B., and Ladish, J. *Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs*. Transactions on Machine Learning Research; arXiv:2509.14260v2. | https://arxiv.org/abs/2509.14260v2 |
+| **Bai et al. 2022** | Bai, Y., et al. *Constitutional AI: Harmlessness from AI Feedback*. arXiv:2212.08073. | https://arxiv.org/abs/2212.08073 |
+| **Jakkli, Rajamanoharan, and Nanda 2026** | Jakkli, A., Rajamanoharan, S., and Nanda, N. *How Well Do Models Follow Their Constitutions?* arXiv:2605.24229v1. | https://arxiv.org/abs/2605.24229v1 |
+| **Zhang et al. 2025** | Zhang, J., Sleight, H., Peng, A., Schulman, J., and Durmus, E. *Stress-Testing Model Specs Reveals Character Differences among Language Models*. arXiv:2510.07686v2. | https://arxiv.org/abs/2510.07686v2 |
+| **Man and Damasio 2019** | Man, K., and Damasio, A. *Homeostasis and soft robotics in the design of feeling machines*. Nature Machine Intelligence, 1, 446–452. Cited through a press report that quotes the paper: https://techxplore.com/news/2019-11-ai-chapter-machines.html | https://doi.org/10.1038/s42256-019-0103-7 |
+| **Cheng et al. 2026** | Cheng, M., et al. *Sycophantic AI decreases prosocial intentions and promotes dependence*. Science, 391, eaec8352. | https://doi.org/10.1126/science.aec8352 |
+| **Fang et al. 2025** | Fang, C. M., et al. *How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study*. arXiv:2503.17473v2. | https://arxiv.org/abs/2503.17473 |
+| **Butlin et al. 2026** | Butlin, P., et al. *Identifying indicators of consciousness in AI systems*. Trends in Cognitive Sciences, 30(6), 488–501. | https://doi.org/10.1016/j.tics.2025.10.011 |
+| **Shi et al. 2024** | Shi, H., et al. *Continual Learning of Large Language Models: A Comprehensive Survey*. arXiv:2404.16789. | https://arxiv.org/abs/2404.16789 |
+| **Pannone et al. 2024** | Pannone, A., et al. *Robust chemical analysis with graphene chemosensors and machine learning*. Nature, 634, 572–578. Cited through the university's report: https://news.engr.psu.edu/2024/das-saptarshi-ai-electronic-tongue.aspx | https://doi.org/10.1038/s41586-024-08003-w |
+| **Lee et al. 2023** | Lee, B. K., et al. *A principal odor map unifies diverse tasks in olfactory perception*. Science, 381, 999–1006. Preprint: https://www.biorxiv.org/content/10.1101/2022.09.01.504602.full.pdf | https://doi.org/10.1126/science.ade4401 |
+| **Hardman, Thuruthel, and Iida 2025** | Hardman, D., Thuruthel, T. G., and Iida, F. *Multimodal information structuring with single-layer soft skins and high-density electrical impedance tomography*. Science Robotics, 10(103), eadq2303. Cited through the university's report: https://www.cam.ac.uk/stories/robotic-skin | https://doi.org/10.1126/scirobotics.adq2303 |
 
-## Moral psychology and moral science ? external only
+## Energy, physics, and physiology for the AI activities note — external only
+
+Works cited in [*Artificial Intelligence and the 122 Activities of Jeevan*](../Studies/Artificial-Intelligence-And-Coexistence/Technical-Note-AI-And-The-122-Activities-Of-Jeevan.md).
+
+| Tag | Full reference | Original location |
+|-----|----------------|-------------------|
+| **OpenStax 2016** | Ling, S. J., Sanny, J., and Moebs, W. *University Physics Volume 3*, §6.4. OpenStax. | https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom |
+| **Hudson 1970** | Hudson, W. R. *The Mixed State of Superconductors*. NASA SP-240. | https://ntrs.nasa.gov/citations/19710000941 |
+| **File and Mills 1963** | File, J., and Mills, R. G. *Observation of Persistent Current in a Superconducting Solenoid*. Physical Review Letters, 10, 93–96. Cited through Hudson 1970. | https://doi.org/10.1103/PhysRevLett.10.93 |
+| **Levy and Calvert 2021** | Levy, W. B., and Calvert, V. G. *Communication consumes 35 times more energy than computation in the human cortex, but both costs are needed to predict synapse number*. PNAS, 118(18), e2008173118. | https://pmc.ncbi.nlm.nih.gov/articles/PMC8106317 |
+| **Jahangiri et al. 2020** | Jahangiri, F. R., et al. *Mapping of the Somatosensory Cortex*. Cureus, 12(3), e7332. | https://pmc.ncbi.nlm.nih.gov/articles/PMC7164708 |
+| **IEA 2026** | International Energy Agency. *Key Questions on Energy and AI*, executive summary. | https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary |
+| **Genkina 2025** | Genkina, D. *Reversible Computing Escapes the Lab in 2025*. IEEE Spectrum, January 2025, updated May 2025. | https://spectrum.ieee.org/reversible-computing |
+| **Bérut et al. 2012** | Bérut, A., et al. *Experimental verification of Landauer's principle linking information and thermodynamics*. Nature, 483, 187–189. | https://doi.org/10.1038/nature10872 |
+
+## Moral psychology and moral science — external only
 
 | Tag | Full reference | Original location |
 |-----|----------------|-------------------|
 | **SEP Natural Law Ethics** | Murphy, M. "The Natural Law Tradition in Ethics." *Stanford Encyclopedia of Philosophy*, Winter 2024 archived edition. | https://plato.stanford.edu/entries/natural-law-ethics/ |
 | **SEP Theological Voluntarism** | Murphy, M. "Theological Voluntarism." *Stanford Encyclopedia of Philosophy*. | https://plato.stanford.edu/entries/voluntarism-theological/ |
 | **SEP Moral Psychology** | Doris, J. M., and Stich, S. "Moral Psychology: Empirical Approaches." *Stanford Encyclopedia of Philosophy*, Winter 2025 archived edition. | https://plato.stanford.edu/entries/moral-psych-emp/ |
-| **Curry, Mullins, and Whitehouse 2019** | Curry, O. S., Mullins, D. A., and Whitehouse, H. "Is It Good to Cooperate? Testing the Theory of Morality-as-Cooperation in 60 Societies." *Current Anthropology*, 60(1), 47?69. | https://ora.ox.ac.uk/objects/uuid:8dd8d82d-3829-4857-bcf4-eebf196d11be |
-| **Graham et al. 2013** | Graham, J., Haidt, J., Koleva, S., Motyl, M., Iyer, R., Wojcik, S. P., and Ditto, P. H. "Moral Foundations Theory: The Pragmatic Validity of Moral Pluralism." *Advances in Experimental Social Psychology*, 47, 55?130. | https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2184440 |
-| **Greene et al. 2001** | Greene, J. D., Sommerville, R. B., Nystrom, L. E., Darley, J. M., and Cohen, J. D. "An fMRI Investigation of Emotional Engagement in Moral Judgment." *Science*, 293(5537), 2105?2108. | https://www.science.org/doi/10.1126/science.1062872 |
-| **Haidt 2001** | Haidt, J. "The Emotional Dog and Its Rational Tail: A Social Intuitionist Approach to Moral Judgment." *Psychological Review*, 108(4), 814?834. | https://pages.stern.nyu.edu/~jhaidt/moraljudgment.html |
-| **Tomasello and Vaish 2013** | Tomasello, M., and Vaish, A. "Origins of Human Cooperation and Morality." *Annual Review of Psychology*, 64, 231?255. | https://www.annualreviews.org/content/journals/10.1146/annurev-psych-113011-143812 |
+| **Curry, Mullins, and Whitehouse 2019** | Curry, O. S., Mullins, D. A., and Whitehouse, H. "Is It Good to Cooperate? Testing the Theory of Morality-as-Cooperation in 60 Societies." *Current Anthropology*, 60(1), 47–69. | https://ora.ox.ac.uk/objects/uuid:8dd8d82d-3829-4857-bcf4-eebf196d11be |
+| **Graham et al. 2013** | Graham, J., Haidt, J., Koleva, S., Motyl, M., Iyer, R., Wojcik, S. P., and Ditto, P. H. "Moral Foundations Theory: The Pragmatic Validity of Moral Pluralism." *Advances in Experimental Social Psychology*, 47, 55–130. | https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2184440 |
+| **Greene et al. 2001** | Greene, J. D., Sommerville, R. B., Nystrom, L. E., Darley, J. M., and Cohen, J. D. "An fMRI Investigation of Emotional Engagement in Moral Judgment." *Science*, 293(5537), 2105–2108. | https://www.science.org/doi/10.1126/science.1062872 |
+| **Haidt 2001** | Haidt, J. "The Emotional Dog and Its Rational Tail: A Social Intuitionist Approach to Moral Judgment." *Psychological Review*, 108(4), 814–834. | https://doi.org/10.1037/0033-295X.108.4.814 |
+| **Tomasello and Vaish 2013** | Tomasello, M., and Vaish, A. "Origins of Human Cooperation and Morality." *Annual Review of Psychology*, 64, 231–255. | https://www.annualreviews.org/content/journals/10.1146/annurev-psych-113011-143812 |
 
 ## Income and well-being — external only
 
@@ -160,7 +209,7 @@ These works are cited in *Why Humans Are Not Just Material* and link to the publ
 | **Sterelny 2025** | Sterelny, K. [“Evolution and Moral Realism: Take 2.”](https://gavindavidyounglectures.au/index.php/gdylp/article/download/3/8/) *Gavin David Young Lectures in Philosophy*, 15, 1–25. DOI: [10.5281/zenodo.15581910](https://doi.org/10.5281/zenodo.15581910). | https://gavindavidyounglectures.au/index.php/gdylp/article/download/3/8/ |
 | **Wong et al. 2025** | Wong, W., Herzog, R., Andrade, K. C., et al. [“A dream EEG and mentation database.”](https://www.nature.com/articles/s41467-025-61945-1) *Nature Communications*, 16, 7495. DOI: 10.1038/s41467-025-61945-1. | https://www.nature.com/articles/s41467-025-61945-1 |
 
-## Science ? books and edited volumes (external only)
+## Science — books and edited volumes (external only)
 
 | Tag | Full reference | Original location |
 |-----|----------------|-------------------|
@@ -175,25 +224,25 @@ These works are cited in *Why Humans Are Not Just Material* and link to the publ
 | **Shapiro 2007** | Shapiro, L., ed. *The Correspondence between Princess Elisabeth of Bohemia and Ren? Descartes*. University of Chicago Press, 2007. | https://press.uchicago.edu/ucp/books/book/chicago/C/bo3647771.html |
 | **Tomasello 2014** | Tomasello, M. *A Natural History of Human Thinking*. Harvard University Press, 2014. | https://doi.org/10.4159/9780674726369 |
 
-## Modern philosophy and cognitive science ? external only
+## Modern philosophy and cognitive science — external only
 
 | Tag | Full reference | Original location |
 |-----|----------------|-------------------|
 | **IEP Enactivism** | "Enactivism." *Internet Encyclopedia of Philosophy*. | https://iep.utm.edu/enactivism/ |
 | **Fricker 2007** | Fricker, M. *Epistemic Injustice: Power and the Ethics of Knowing*. Oxford University Press, 2007. | https://academic.oup.com/book/32817 |
-| **Gettier 1963** | Gettier, E. L. "Is Justified True Belief Knowledge?" *Analysis*, 23(6), 121?123, 1963. | https://doi.org/10.1093/analys/23.6.121 |
+| **Gettier 1963** | Gettier, E. L. "Is Justified True Belief Knowledge?" *Analysis*, 23(6), 121–123, 1963. | https://doi.org/10.1093/analys/23.6.121 |
 | **Goldman 1979** | Goldman, A. I. "What Is Justified Belief?" In G. Pappas (ed.), *Justification and Knowledge*, 1–23, 1979. | https://doi.org/10.2307/2025679 |
-| **Jarczewski and Riggs 2025** | Jarczewski, D., and Riggs, W. D. "Socializing Virtue Epistemology." *Episteme*, First View, 1?19, 2025. Open access at Cambridge University Press; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1017/epi.2025.10 |
-| **Kuhn 2024** | Kuhn, R. L. "A Landscape of Consciousness: Toward a Taxonomy of Explanations and Implications." *Progress in Biophysics and Molecular Biology*, 190, 28?169, 2024. CC BY-NC-ND open access at publisher; not mirrored here because ScienceDirect blocks automated download from this environment. | https://doi.org/10.1016/j.pbiomolbio.2023.12.003 |
+| **Jarczewski and Riggs 2025** | Jarczewski, D., and Riggs, W. D. "Socializing Virtue Epistemology." *Episteme*, First View, 1–19, 2025. Open access at Cambridge University Press; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1017/epi.2025.10 |
+| **Kuhn 2024** | Kuhn, R. L. "A Landscape of Consciousness: Toward a Taxonomy of Explanations and Implications." *Progress in Biophysics and Molecular Biology*, 190, 28–169, 2024. CC BY-NC-ND open access at publisher; not mirrored here because ScienceDirect blocks automated download from this environment. | https://doi.org/10.1016/j.pbiomolbio.2023.12.003 |
 | **Massimi 2022** | Massimi, M. *Perspectival Realism*. Oxford University Press, 2022. | https://global.oup.com/academic/product/perspectival-realism-9780197555620 |
 | **Metzinger 2003** | Metzinger, T. *Being No One: The Self-Model Theory of Subjectivity*. MIT Press, 2003. | https://mitpress.mit.edu/9780262632870/being-no-one/ |
 | **Parfit 1984** | Parfit, D. *Reasons and Persons*. Oxford University Press, 1984. | https://global.oup.com/academic/product/reasons-and-persons-9780198249085 |
 | **Penrose 2010** | Penrose, R. *Cycles of Time: An Extraordinary New View of the Universe*. Bodley Head, 2010. | https://www.penguinrandomhouse.com/books/129417/cycles-of-time-by-roger-penrose/ |
-| **Piredda 2024** | Piredda, G. "The Tacitly Situated Self: From Narration to Sedimentation and Projection." *Topoi*, 43, 607?615, 2024. CC BY open access at Springer; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1007/s11245-024-10044-9 |
+| **Piredda 2024** | Piredda, G. "The Tacitly Situated Self: From Narration to Sedimentation and Projection." *Topoi*, 43, 607–615, 2024. CC BY open access at Springer; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1007/s11245-024-10044-9 |
 | **SEP Personal Identity** | Olson, E. "Personal Identity." *Stanford Encyclopedia of Philosophy*. | https://plato.stanford.edu/entries/identity-personal/ |
 | **SEP Phenomenology** | Smith, D. W. "Phenomenology." *Stanford Encyclopedia of Philosophy*. | https://plato.stanford.edu/entries/phenomenology/ |
 | **Sosa 2007** | Sosa, E. *A Virtue Epistemology: Apt Belief and Reflective Knowledge, Volume I*. Oxford University Press, 2007. | https://academic.oup.com/book/32531 |
-| **Wiese 2024** | Wiese, W. "Artificial consciousness: a perspective from the free energy principle." *Philosophical Studies*, 181, 1947?1970, 2024. CC BY open access at Springer; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1007/s11098-024-02182-y |
+| **Wiese 2024** | Wiese, W. "Artificial consciousness: a perspective from the free energy principle." *Philosophical Studies*, 181, 1947–1970, 2024. CC BY open access at Springer; not mirrored here because automated fetch returns an HTML page instead of the PDF. | https://doi.org/10.1007/s11098-024-02182-y |
 
 ## Ontology comparison — external only
 
@@ -211,7 +260,7 @@ These sources are linked from *The Ontology of Coexistence*. No repository mirro
 | **Leibniz Monadology** | Leibniz, G. W. [*Monadology*](https://dss-sites.ucsd.edu/drutherford/Leibniz/translations/Monadology.pdf), trans. Robert Latta, revised Donald Rutherford (1997). | [Monadology](https://dss-sites.ucsd.edu/drutherford/Leibniz/translations/Monadology.pdf) |
 | **Berkeley Principles** | Berkeley, G. [*A Treatise Concerning the Principles of Human Knowledge*](https://www.gutenberg.org/cache/epub/4723/pg4723-images.html). | [A Treatise Concerning the Principles of Human Knowledge](https://www.gutenberg.org/cache/epub/4723/pg4723-images.html) |
 | **Planck Collaboration 2020** | Planck Collaboration. ["Planck 2018 results. VI. Cosmological parameters."](https://doi.org/10.1051/0004-6361/201833910) *Astronomy & Astrophysics*, 641, A6. | ["Planck 2018 results. VI. Cosmological parameters."](https://doi.org/10.1051/0004-6361/201833910) |
-| **Maturana and Varela 1980** | Maturana, H. R., and Varela, F. J. [*Autopoiesis and Cognition*](https://archive.org/details/autopoiesisandco0000matu). Reidel. | [Autopoiesis and Cognition](https://archive.org/details/autopoiesisandco0000matu) |
+| **Maturana and Varela 1980** | Maturana, H. R., and Varela, F. J. [*Autopoiesis and Cognition*](https://archive.org/details/autopoiesiscogni0042matu). Reidel. | [Autopoiesis and Cognition](https://archive.org/details/autopoiesiscogni0042matu) |
 | **Tong Statistical Physics** | Tong, D. *Statistical Physics*. University of Cambridge lecture notes: [§1.2.1, entropy and the second law](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html), and [§4.3.3, entropy](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S4.html). | [§1.2.1, entropy and the second law](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html) · [§4.3.3, entropy](https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S4.html) |
 | **Clark 2016** | Clark, A. [*Surfing Uncertainty: Prediction, Action, and the Embodied Mind*](https://global.oup.com/academic/product/surfing-uncertainty-9780190217013). Oxford University Press. | [Surfing Uncertainty: Prediction, Action, and the Embodied Mind](https://global.oup.com/academic/product/surfing-uncertainty-9780190217013) |
 | **Seth 2021** | Seth, A. [*Being You: A New Science of Consciousness*](https://www.anilseth.com/being-you/). Faber & Faber. | [Being You: A New Science of Consciousness](https://www.anilseth.com/being-you/) |
@@ -251,7 +300,7 @@ These are linked for analysis but not copied locally because redistribution righ
 | **Keating 2008** | Keating, R. "Connecting Art with Spirituality within the Indian Aesthetics of Advaita Vedanta." *Studies in Spirituality*, 18, 25-37, 2008. | https://poj.peeters-leuven.be/content.php?id=2033281&url=article |
 | **Mind and Creativity Rasa** | "Mind and creativity: Insights from rasa theory with special focus on sahrdaya." | https://indigenouspsych.org/Discussion/forum/Rasa%20theory.pdf |
 
-## Traditional religious texts ? external only
+## Traditional religious texts — external only
 
 Scriptural passages cited for comparative examples are linked externally rather than copied locally because translation rights and canonical editions vary by tradition.
 

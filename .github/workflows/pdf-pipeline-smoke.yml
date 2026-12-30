@@ -1,6 +1,8 @@
 name: PDF pipeline smoke
 
-# Reproducibility runs only when the shared print dependency graph changes.
+# Reproducibility runs only when the shared print dependency graph changes. The
+# paths below only spare other PRs this workflow; the plan job still decides from
+# the graph. _test_artifact_graph.py fails if a graph input is not covered here.
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +15,12 @@ on:
         required: false
         default: '2'
   pull_request:
+    paths:
+      - 'Scripts/**'
+      - 'Assets/KaTeX/**'
+      - 'requirements.txt'
+      - 'CNAME'
+      - '.github/workflows/pdf-pipeline-smoke.yml'
 
 permissions:
   contents: read

@@ -1,9 +1,9 @@
-# How to form Self-Sustaining Organizations ?
+# How to Form Self-Sustaining Organizations
 ## Based on Madhyasth Darshan — so that organisations sustain and members are not instrumentalised
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** October 17, 2026, 7:26 AM IST
+**Edited on:** December 30, 2026, 9:24 AM IST
 **Status:** Released
 **The question:** must organisations be built on fear or accumulation, or is there a basis on which they sustain *and* their members are not used as instruments?
 
@@ -351,8 +351,8 @@ The contribution of this proposal is to join two problems usually treated separa
 
 ### Advaita Vedanta comparison
 
-- **AV** — [*Śaṅkara*, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/shankara/). Shankara's classical position as summarised in the SEP entry.
-- **SV** — Swami Vivekananda. [*Practical Vedanta*](../References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) (Complete Works). Cited for the social reading of non-duality and the Ramakrishna tradition.
+- **AV** — [*Śaṅkara*, Stanford Encyclopedia of Philosophy, Fall 2026 edition](https://plato.stanford.edu/archives/fall2026/entries/shankara/). Shankara's classical position as summarised in the SEP entry.
+- **SV** — Swami Vivekananda. [*Practical Vedanta*](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf). *The Complete Works of Swami Vivekananda*, Volume 2. Cited for the social reading of non-duality and the Ramakrishna tradition.
 - **ATR** — Rambachan, A. [*A Hindu Theology of Liberation: Not-Two Is Not One*](https://sunypress.edu/Books/A/A-Hindu-theology-of-liberation2). SUNY Press, 2015.
 
 ### Related studies in this collection

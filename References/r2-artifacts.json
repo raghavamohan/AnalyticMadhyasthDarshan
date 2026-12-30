@@ -247,20 +247,45 @@
       }
     },
     {
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
+      "repo_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia-Fall-2026.html",
+      "rights": {
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
+      },
+      "source": {
+        "bytes": 111096,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "97f1ee8221507f3cc7329e08d50696233f58c60d0ed6dd10edc20cb67b309a79",
+        "urls": [
+          "https://plato.stanford.edu/archives/fall2026/entries/shankara/"
+        ]
+      },
+      "state": "linked",
+      "tags": [
+        "AV"
+      ],
+      "target": {
+        "public_url": "https://plato.stanford.edu/archives/fall2026/entries/shankara/",
+        "r2_key": null,
+        "storage": "external-link-only"
+      }
+    },
+    {
       "delivery": {
-        "artifact_repo_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.pdf",
-        "build_path": "tmp/reference-build/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.pdf",
-        "bytes": 482816,
-        "markdown_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.md",
-        "sha256": "c494adb4beffd0f0f26ef91449af0b933d7d38cb367d727f3c9227b0e24e81c3",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia-Fall-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.html",
       "rights": {
-        "notes": "SEP snapshot; existing repo practice for quote verification.",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 111120,
@@ -278,37 +303,6 @@
         "public_url": null,
         "r2_key": "archive/original-html/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.html",
         "storage": "r2-private-original"
-      }
-    },
-    {
-      "generation": {
-        "build_path": "tmp/reference-build/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.pdf",
-        "original_html": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.html",
-        "source_markdown": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.md",
-        "source_sha256": "8992a063b6e92cec0f9953d05366880a3bebbfa5032e0f1770c375bd5f824b18"
-      },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.pdf",
-      "rights": {
-        "notes": "SEP snapshot; existing repo practice for quote verification.",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 482816,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "c494adb4beffd0f0f26ef91449af0b933d7d38cb367d727f3c9227b0e24e81c3",
-        "urls": [
-          "https://plato.stanford.edu/entries/shankara/"
-        ]
-      },
-      "state": "generated-local",
-      "tags": [],
-      "target": {
-        "public_url": "https://plato.stanford.edu/entries/shankara/",
-        "r2_key": null,
-        "storage": "external-only-rights-review"
       }
     },
     {
@@ -337,20 +331,45 @@
       }
     },
     {
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
+      "repo_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa-2026-04-17.html",
+      "rights": {
+        "notes": "Copyright work; no open licence is recorded for it.",
+        "status": "link-only"
+      },
+      "source": {
+        "bytes": 245995,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "2897125c75e8b7776ca53e70cc5a67eac0c44c7a70697f049a01c438e54b9681",
+        "urls": [
+          "https://web.archive.org/web/20260417175101id_/https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa"
+        ]
+      },
+      "state": "linked",
+      "tags": [
+        "Poorvam Rasa"
+      ],
+      "target": {
+        "public_url": "https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa",
+        "r2_key": null,
+        "storage": "external-link-only"
+      }
+    },
+    {
       "delivery": {
-        "artifact_repo_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.pdf",
-        "build_path": "tmp/reference-build/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.pdf",
-        "bytes": 409989,
-        "markdown_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.md",
-        "sha256": "25434e4ee2e677cb96add3aec5ecfa4363c1fe0359ae6ff1a4ac51af45110af3",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa-2026-04-17.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 245997,
@@ -371,61 +390,30 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.pdf",
-        "original_html": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.html",
-        "source_markdown": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.md",
-        "source_sha256": "9d44f564129e650244fc50573c9beca8ba57f8bbbf893965b47cfffe07d6095b"
-      },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Comparative-Philosophy/Poorvam-Sadharanikarana-Rasa.pdf",
-      "rights": {
-        "notes": "",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 409989,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "25434e4ee2e677cb96add3aec5ecfa4363c1fe0359ae6ff1a4ac51af45110af3",
-        "urls": [
-          "https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa"
-        ]
-      },
-      "state": "generated-local",
-      "tags": [],
-      "target": {
-        "public_url": "https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa",
-        "r2_key": null,
-        "storage": "external-only-rights-review"
-      }
-    },
-    {
       "kind": "reference-pdf",
       "repo_path": "References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Public domain: the author died in 1902.",
+        "status": "public-domain-recorded"
       },
       "source": {
-        "bytes": 302743,
+        "bytes": 824272,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
-        "sha256": "94231c3c7f39d809c14a65d76a1515dc3d1191ff25b00a869d76d41592fea1b9",
+        "notes": "Built with Scripts/_build_reference_pdf.py from References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.md, which follows the Wikisource transcription.",
+        "sha256": "9c012d7253091f657aada31baf8dc110ab078c1efb8a0c0681235bfa04a9486c",
         "urls": [
-          "https://www.vivekananda.net/PDFBooks/PracticalVedanta.pdf"
+          "https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_2/Practical_Vedanta_and_other_lectures"
         ]
       },
-      "state": "git-retained",
+      "state": "r2-published",
       "tags": [
         "SV"
       ],
       "target": {
         "public_url": "https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "r2_key": "References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
+        "storage": "r2-public"
       }
     },
     {
@@ -563,11 +551,11 @@
         "status": "active-working-translation"
       },
       "source": {
-        "bytes": 1428798,
+        "bytes": 1429616,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
         "notes": "Generated from References/Madhyasth-Darshan/KD-Karm-Darshan-English/KD-Karm-Darshan-English.md for page-aligned working review.",
-        "sha256": "511ebd0d03f283df30fadaff6c9e0047651e3f2dfdc5d5cdfa8fab47bf3f5e51",
+        "sha256": "fa5c7350481528d3e7ce33c0972974e7991ca51f791b6774483d034f88fb7dba",
         "urls": []
       },
       "state": "git-retained",
@@ -588,11 +576,11 @@
         "status": "active-working-translation"
       },
       "source": {
-        "bytes": 11879671,
+        "bytes": 11880121,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
         "notes": "Generated from the retained Hindi source PDF and page-aligned English working PDF for translation review.",
-        "sha256": "e2959a22883b871f3f5ef2e54d455986959422d0228c48d209b58c5400c8eac6",
+        "sha256": "d216815af5152f84aa3cd6a0fa9f123b3ba0436d78b1e9fccfa568fb76955b3d",
         "urls": []
       },
       "state": "git-retained",
@@ -754,57 +742,33 @@
       }
     },
     {
-      "kind": "reference-pdf",
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
       "repo_path": "References/Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Copyright Imprint Academic; the author's own site offers the accepted version for reading.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 201348,
+        "bytes": 293285,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
-        "sha256": "49d8f491d76f9a83f84d0eec2f6e439d8c3c49b453f8431a01011e0739347d67",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "31f2f9ad5f122d1eb5bc21f07600916b868d5573d3018fdb7c0cf5a23d4d9c97",
         "urls": [
-          "https://raw.githubusercontent.com/k0711/kf_articles/master/Frankish_Illusionism%20as%20a%20theory%20of%20consciousness_eprint.pdf"
+          "https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Frankish 2016"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf",
+        "public_url": "https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
-      "repo_path": "References/Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf",
-      "rights": {
-        "notes": "Author preprint; published in Erkenntnis.",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 315760,
-        "media_type": "application/pdf",
-        "minimum_bytes": 1024,
-        "notes": "Author preprint; published in Erkenntnis.",
-        "sha256": "607e8d42946f7c6ed57e55147ec4ae77d4122028c72ee051abede13cee965831",
-        "urls": [
-          "https://philsci-archive.pitt.edu/23990/1/How%20to%20Understand%20Russellian%20Panpsychism.%209.30.24.pdf"
-        ]
-      },
-      "state": "git-retained",
-      "tags": [
-        "Hashemi 2025"
-      ],
-      "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
@@ -1011,20 +975,45 @@
       }
     },
     {
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
+      "repo_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday-Fall-2026.html",
+      "rights": {
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
+      },
+      "source": {
+        "bytes": 158362,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "28f577a72655aabda2afa63ff8e5097fd68638a1622f4f48245ae264b08820e9",
+        "urls": [
+          "https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/"
+        ]
+      },
+      "state": "linked",
+      "tags": [
+        "SEP Aesthetics of the Everyday"
+      ],
+      "target": {
+        "public_url": "https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/",
+        "r2_key": null,
+        "storage": "external-link-only"
+      }
+    },
+    {
       "delivery": {
-        "artifact_repo_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.pdf",
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Aesthetics-of-Everyday.pdf",
-        "bytes": 660022,
-        "markdown_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.md",
-        "sha256": "f128dd79a04df3f1659c2bc595b20694849b70384ceae0ddeffb8e6e0107bb7c",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday-Fall-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 158386,
@@ -1045,51 +1034,45 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Aesthetics-of-Everyday.pdf",
-        "original_html": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.html",
-        "source_markdown": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.md",
-        "source_sha256": "9b5ed22102854b6cfc648010f53b413826a2e59cd06589fe6b568661750ae7fe"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Modern-Philosophy/SEP-Aesthetics-of-Everyday.pdf",
+      "repo_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic-Spring-2026.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 660022,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "f128dd79a04df3f1659c2bc595b20694849b70384ceae0ddeffb8e6e0107bb7c",
+        "bytes": 125632,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "392b7f9e0ff6c57c88cad3b67d5175ef615b5ebd4681bd070a1b165ce0d3a737",
         "urls": [
-          "https://plato.stanford.edu/entries/aesthetics-of-everyday/"
+          "https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/"
         ]
       },
-      "state": "generated-local",
-      "tags": [],
+      "state": "linked",
+      "tags": [
+        "SEP Concept of the Aesthetic"
+      ],
       "target": {
-        "public_url": "https://plato.stanford.edu/entries/aesthetics-of-everyday/",
+        "public_url": "https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/",
         "r2_key": null,
-        "storage": "external-only-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
       "delivery": {
-        "artifact_repo_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.pdf",
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.pdf",
-        "bytes": 448193,
-        "markdown_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.md",
-        "sha256": "5352eb8fb24e6a92584bdbe64ded91f96124210c642e80f13c90c02f90296937",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic-Spring-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 125643,
@@ -1110,51 +1093,45 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.pdf",
-        "original_html": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.html",
-        "source_markdown": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.md",
-        "source_sha256": "07f30826ca338445d029df3fe56963030eb1d2d1311ffb3b5cc499fd2a1a0c86"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Modern-Philosophy/SEP-Concept-of-the-Aesthetic.pdf",
+      "repo_path": "References/Modern-Philosophy/SEP-Definition-of-Art-Fall-2026.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 448193,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "5352eb8fb24e6a92584bdbe64ded91f96124210c642e80f13c90c02f90296937",
+        "bytes": 101373,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "59d12b8ab1c88c5187e4ce46cd38fc6c7853b0ad2b1ac0d7703a02c38afd8d8b",
         "urls": [
-          "https://plato.stanford.edu/entries/aesthetic-concept/"
+          "https://plato.stanford.edu/archives/fall2026/entries/art-definition/"
         ]
       },
-      "state": "generated-local",
-      "tags": [],
+      "state": "linked",
+      "tags": [
+        "SEP Definition of Art"
+      ],
       "target": {
-        "public_url": "https://plato.stanford.edu/entries/aesthetic-concept/",
+        "public_url": "https://plato.stanford.edu/archives/fall2026/entries/art-definition/",
         "r2_key": null,
-        "storage": "external-only-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
       "delivery": {
-        "artifact_repo_path": "References/Modern-Philosophy/SEP-Definition-of-Art.pdf",
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Definition-of-Art.pdf",
-        "bytes": 398189,
-        "markdown_path": "References/Modern-Philosophy/SEP-Definition-of-Art.md",
-        "sha256": "d701db0c8a1ea6413dee705e3439bbf70d9ea0bcb0b4a022226cc540828279ce",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Modern-Philosophy/SEP-Definition-of-Art-Fall-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Modern-Philosophy/SEP-Definition-of-Art.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 101397,
@@ -1175,51 +1152,45 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Definition-of-Art.pdf",
-        "original_html": "References/Modern-Philosophy/SEP-Definition-of-Art.html",
-        "source_markdown": "References/Modern-Philosophy/SEP-Definition-of-Art.md",
-        "source_sha256": "9d55548aec8a840e34abcc974316f48e9307180d361b8ba59c8b6985aaa046fd"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Modern-Philosophy/SEP-Definition-of-Art.pdf",
+      "repo_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics-Fall-2026.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 398189,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "d701db0c8a1ea6413dee705e3439bbf70d9ea0bcb0b4a022226cc540828279ce",
+        "bytes": 173899,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "f43bcee8f5ef47d5e31b2b965e1deb3509f5cb70b6cdbd93bd6d6d9d34581d6c",
         "urls": [
-          "https://plato.stanford.edu/entries/art-definition/"
+          "https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/"
         ]
       },
-      "state": "generated-local",
-      "tags": [],
+      "state": "linked",
+      "tags": [
+        "SEP Environmental Aesthetics"
+      ],
       "target": {
-        "public_url": "https://plato.stanford.edu/entries/art-definition/",
+        "public_url": "https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/",
         "r2_key": null,
-        "storage": "external-only-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
       "delivery": {
-        "artifact_repo_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.pdf",
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Environmental-Aesthetics.pdf",
-        "bytes": 717884,
-        "markdown_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.md",
-        "sha256": "25bad6ea83120a1a00d0d8995a8f56c79d0e981d7e41b55d26cd99c20f7ce42d",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics-Fall-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 173857,
@@ -1240,51 +1211,45 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Environmental-Aesthetics.pdf",
-        "original_html": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.html",
-        "source_markdown": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.md",
-        "source_sha256": "0dd998c63122811bc676764b7371f9bf45566c791d9c1056000ae0a1aa0ca3cb"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Modern-Philosophy/SEP-Environmental-Aesthetics.pdf",
+      "repo_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology-Fall-2026.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "The Stanford Encyclopedia of Philosophy does not permit electronic redistribution.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 717884,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "25bad6ea83120a1a00d0d8995a8f56c79d0e981d7e41b55d26cd99c20f7ce42d",
+        "bytes": 237212,
+        "media_type": "text/html; charset=utf-8",
+        "minimum_bytes": 1024,
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "fe781c898e7571c159474d5e862a53b993be117dac48bb64190696d47f459b5b",
         "urls": [
-          "https://plato.stanford.edu/entries/environmental-aesthetics/"
+          "https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/"
         ]
       },
-      "state": "generated-local",
-      "tags": [],
+      "state": "linked",
+      "tags": [
+        "SEP Kant Aesthetics"
+      ],
       "target": {
-        "public_url": "https://plato.stanford.edu/entries/environmental-aesthetics/",
+        "public_url": "https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/",
         "r2_key": null,
-        "storage": "external-only-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
       "delivery": {
-        "artifact_repo_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.pdf",
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.pdf",
-        "bytes": 836436,
-        "markdown_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.md",
-        "sha256": "a13cbcd6bcab7b5bb0d6873fd180a5d104c659077d7a947e7789a7d0b63eb334",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology-Fall-2026.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.html",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 237236,
@@ -1302,37 +1267,6 @@
         "public_url": null,
         "r2_key": "archive/original-html/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.html",
         "storage": "r2-private-original"
-      }
-    },
-    {
-      "generation": {
-        "build_path": "tmp/reference-build/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.pdf",
-        "original_html": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.html",
-        "source_markdown": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.md",
-        "source_sha256": "2e7a0f575fa9a11a54bdcae5e70d3d71377fa06f1d6ab61688415492a5827f5d"
-      },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Modern-Philosophy/SEP-Kant-Aesthetics-Teleology.pdf",
-      "rights": {
-        "notes": "",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 836436,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "a13cbcd6bcab7b5bb0d6873fd180a5d104c659077d7a947e7789a7d0b63eb334",
-        "urls": [
-          "https://plato.stanford.edu/entries/kant-aesthetics/"
-        ]
-      },
-      "state": "generated-local",
-      "tags": [],
-      "target": {
-        "public_url": "https://plato.stanford.edu/entries/kant-aesthetics/",
-        "r2_key": null,
-        "storage": "external-only-rights-review"
       }
     },
     {
@@ -1390,101 +1324,75 @@
       }
     },
     {
-      "kind": "reference-pdf",
-      "repo_path": "References/Science/Arnold-Symplectic-Geometry-Applications.pdf",
-      "rights": {
-        "notes": "Author-hosted scan; symplectic geometry survey.",
-        "status": "review-required"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "source": {
-        "bytes": 16381955,
-        "media_type": "application/pdf",
-        "minimum_bytes": 1024,
-        "notes": "Author-hosted scan; symplectic geometry survey.",
-        "sha256": "3d0aac140050c3ac7c13d81bccddbc7e32efa73ffccccf2fa5852ac54de01460",
-        "urls": [
-          "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/arnold6.pdf"
-        ]
-      },
-      "state": "git-retained",
-      "tags": [
-        "Arnold symplectic"
-      ],
-      "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Arnold-Symplectic-Geometry-Applications.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
       "repo_path": "References/Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "arXiv non-exclusive licence, which lets arXiv distribute it and nobody else.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 3813267,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "f9a9f9baebef8d34d107f69914f249bacf8ddb51ac59f934105c107c25565614",
         "urls": [
           "https://arxiv.org/pdf/1108.0893.pdf"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Ashtekar and Singh 2011"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf",
+        "public_url": "https://arxiv.org/abs/1108.0893",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
-      "kind": "reference-pdf",
-      "repo_path": "References/Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf",
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
+      "repo_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved-2026-03-23.html",
       "rights": {
-        "notes": "ETH Zurich semester paper (open access).",
-        "status": "review-required"
+        "notes": "Copyright work; no open licence is recorded for it.",
+        "status": "link-only"
       },
       "source": {
-        "bytes": 1134915,
-        "media_type": "application/pdf",
+        "bytes": 227893,
+        "media_type": "text/html; charset=utf-8",
         "minimum_bytes": 1024,
-        "notes": "ETH Zurich semester paper (open access).",
-        "sha256": "926d2ae291b20571991a6a6684760fe572214ccf26deef80e5d6644be867b512",
+        "notes": "Not stored here. Quotes in the studies follow the copy at this address; the SHA-256 identifies it.",
+        "sha256": "c766308c46f3a11b99c3c3f21c38e54d436d8b905c466e88bce52632a5e0b339",
         "urls": [
-          "https://people.math.ethz.ch/~acannas/Student_Papers/Semester_Papers/2019_yannis_baehni_sp_mathematical_aspects_of_classical_mechanics.pdf"
+          "https://web.archive.org/web/20260323235815id_/https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
-        "Baehni 2019"
+        "Carroll 2010"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf",
+        "public_url": "https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
       "delivery": {
-        "artifact_repo_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.pdf",
-        "build_path": "tmp/reference-build/Science/Carroll-2010-Energy-Is-Not-Conserved.pdf",
-        "bytes": 113393,
-        "markdown_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.md",
-        "sha256": "d4025ee2be850b7efd233e9b9f53cb0752d50a6ebfeeff6dbfe1fe05a3aba93e",
-        "source_format": "cleaned-markdown",
-        "status": "generated-local"
+        "artifact_repo_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved-2026-03-23.html",
+        "status": "linked"
       },
       "kind": "third-party-html-snapshot",
       "repo_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.html",
       "rights": {
-        "notes": "Internet Archive snapshot; live blog returns empty to automated fetch.",
-        "status": "review-required"
+        "notes": "Private archive copy of the page as first consulted; never served.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 229561,
@@ -1506,62 +1414,33 @@
       }
     },
     {
-      "generation": {
-        "build_path": "tmp/reference-build/Science/Carroll-2010-Energy-Is-Not-Conserved.pdf",
-        "original_html": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.html",
-        "source_markdown": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.md",
-        "source_sha256": "720e7e15a437c1c3ad43c7c5ca55f0d4551e9abb8a8ff0aef4a7a04ef8bc7b5a"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "kind": "normalized-reference-pdf",
-      "repo_path": "References/Science/Carroll-2010-Energy-Is-Not-Conserved.pdf",
-      "rights": {
-        "notes": "Internet Archive snapshot; live blog returns empty to automated fetch.",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 113393,
-        "media_type": "application/pdf",
-        "minimum_bytes": 500,
-        "notes": "Generated deterministically from cleaned Markdown; original HTML retained privately.",
-        "sha256": "d4025ee2be850b7efd233e9b9f53cb0752d50a6ebfeeff6dbfe1fe05a3aba93e",
-        "urls": [
-          "https://web.archive.org/web/2020/https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-          "https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/"
-        ]
-      },
-      "state": "generated-local",
-      "tags": [],
-      "target": {
-        "public_url": "https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/",
-        "r2_key": null,
-        "storage": "external-only-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
       "repo_path": "References/Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Copyright work; the author's own site offers it for reading and records no licence to copy it.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 395399,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "bd6c2cce246011948ed2fc0baaec69c5b565dfc378de39b77c94c4ec2a644177",
         "urls": [
           "https://consc.net/papers/facing.pdf"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Chalmers 1995"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf",
+        "public_url": "https://consc.net/papers/facing.pdf",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
@@ -1592,188 +1471,123 @@
       }
     },
     {
-      "kind": "reference-pdf",
-      "repo_path": "References/Science/Feynman-1964-Principle-Least-Action-Ch19.pdf",
-      "rights": {
-        "notes": "Feynman Lectures on Physics, Vol. II, Ch. 19 (Illinois course mirror).",
-        "status": "review-required"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "source": {
-        "bytes": 3847295,
-        "media_type": "application/pdf",
-        "minimum_bytes": 1024,
-        "notes": "Feynman Lectures on Physics, Vol. II, Ch. 19 (Illinois course mirror).",
-        "sha256": "fe442d48530ade1bd4b1bebd6f8b5eef6fece9487abde908dd4374349351c326",
-        "urls": [
-          "https://liberzon.csl.illinois.edu/teaching/FeynmanLecturesOnPhysicsChapter2-19.pdf"
-        ]
-      },
-      "state": "git-retained",
-      "tags": [
-        "Feynman 1964"
-      ],
-      "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Feynman-1964-Principle-Least-Action-Ch19.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
       "repo_path": "References/Science/Friston-2010-Free-Energy-Principle.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Copyright Macmillan, all rights reserved (statement in the PDF).",
+        "status": "link-only"
       },
       "source": {
         "bytes": 709242,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "aeb47a0a36ada532bb5632108b1931c8ae4ab11c4e62b012bf0c3548ffd86e1f",
-        "urls": []
+        "urls": [
+          "https://www.fil.ion.ucl.ac.uk/~karl/The%20free-energy%20principle%20A%20unified%20brain%20theory.pdf"
+        ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Friston 2010"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Friston-2010-Free-Energy-Principle.pdf",
+        "public_url": "https://doi.org/10.1038/nrn2787",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
-      "kind": "reference-pdf",
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
       "repo_path": "References/Science/Guth-2007-Eternal-Inflation.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "The arXiv record shows no licence.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 291160,
         "media_type": "application/pdf",
         "minimum_bytes": 500,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "dd6eac5cad5d3d30bbca72b406ce338248cb1fb8a90ed1ba4992a51ade3473da",
-        "urls": []
+        "urls": [
+          "https://arxiv.org/pdf/hep-th/0702178.pdf"
+        ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Guth 2007"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Guth-2007-Eternal-Inflation.pdf",
+        "public_url": "https://arxiv.org/abs/hep-th/0702178",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
-      "kind": "reference-pdf",
-      "repo_path": "References/Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf",
-      "rights": {
-        "notes": "arXiv open access (math-ph).",
-        "status": "review-required"
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
       },
-      "source": {
-        "bytes": 788944,
-        "media_type": "application/pdf",
-        "minimum_bytes": 1024,
-        "notes": "arXiv open access (math-ph).",
-        "sha256": "c6fe4556e9cfe27af187ced44b6e8daaaa0ff7440d45ff2a03f6cb7b620a9392",
-        "urls": [
-          "https://arxiv.org/pdf/1809.01002.pdf"
-        ]
-      },
-      "state": "git-retained",
-      "tags": [
-        "Kotiuga and Lahtinen 2018"
-      ],
-      "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
       "repo_path": "References/Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Copyright work; no open licence is recorded for it.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 196172,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "822d69d241fe8c31b5342e4ab60280897051778198e40b44fbda7a8785547a07",
         "urls": [
           "https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/nagel_bat.pdf"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Nagel 1974"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf",
+        "public_url": "https://doi.org/10.2307/2183914",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     },
     {
-      "kind": "reference-pdf",
+      "kind": "linked-reference",
+      "linked": {
+        "checked_on": "2026-12-30"
+      },
       "repo_path": "References/Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf",
       "rights": {
-        "notes": "",
-        "status": "review-required"
+        "notes": "Copyright work; no open licence is recorded for it.",
+        "status": "link-only"
       },
       "source": {
         "bytes": 852531,
         "media_type": "application/pdf",
         "minimum_bytes": 1024,
-        "notes": "",
+        "notes": "Not stored here. Quotes and page numbers in the studies follow the copy at this address; the SHA-256 identifies it.",
         "sha256": "1daef813663bd6a271967d4253043741b6223d1cb701b4c0645080f47809b7b0",
         "urls": [
           "https://consc.net/event/reef/strawsonmonism.pdf"
         ]
       },
-      "state": "git-retained",
+      "state": "linked",
       "tags": [
         "Strawson 2006"
       ],
       "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf",
+        "public_url": "https://doi.org/10.1075/aicr.75.06str",
         "r2_key": null,
-        "storage": "git-retained-rights-review"
-      }
-    },
-    {
-      "kind": "reference-pdf",
-      "repo_path": "References/Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf",
-      "rights": {
-        "notes": "arXiv open access (physics.hist-ph).",
-        "status": "review-required"
-      },
-      "source": {
-        "bytes": 942470,
-        "media_type": "application/pdf",
-        "minimum_bytes": 1024,
-        "notes": "arXiv open access (physics.hist-ph).",
-        "sha256": "8fd1441e2e4d57b017596eb71ef4b0f591e3e2b7694df3d2eac15e91d7acc931",
-        "urls": [
-          "https://arxiv.org/pdf/1511.03429.pdf"
-        ]
-      },
-      "state": "git-retained",
-      "tags": [
-        "Terekhovich 2015"
-      ],
-      "target": {
-        "public_url": "https://analyticmadhyasthdarshan.org/References/Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf",
-        "r2_key": null,
-        "storage": "git-retained-rights-review"
+        "storage": "external-link-only"
       }
     }
   ],

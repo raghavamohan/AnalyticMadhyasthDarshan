@@ -548,6 +548,7 @@ def resolve_reference_path(pdf_arg: str) -> Path:
     if from_base.exists():
         return from_base
 
+    reason = ""
     # Manifest-backed references may have been removed from Git after their R2
     # object was verified. Hydrate only the requested path/tag, never the full
     # corpus implicitly.
@@ -558,13 +559,13 @@ def resolve_reference_path(pdf_arg: str) -> Path:
         artifact = store.find(pdf_arg)
         if artifact is not None:
             return store.resolve(artifact, allow_download=True)
-    except (KeyError, OSError, ValueError):
-        pass
+    except (KeyError, OSError, ValueError) as exc:
+        reason = f" ({exc})"
 
     raise FileNotFoundError(
         f"Could not resolve {pdf_arg!r} as a path or citation tag. "
         "The file is neither tracked, cached, nor publicly hydratable from the "
-        "reference artifact manifest."
+        "reference artifact manifest." + reason
     )
 
 
@@ -580,7 +581,9 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
     ):
         tag = match.group(1).strip()
         link = unquote(match.group(3).strip())
-        if link.startswith("http") or tag == "MD":
+        if tag == "MD":
+            continue
+        if link.startswith("http"):
             continue
         if "same as" in match.group(2).lower() or "same as" in link.lower():
             continue

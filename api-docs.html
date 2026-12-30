@@ -262,6 +262,8 @@ if ($rows.Count -ne $page.total) {
   Reply emails are off by default and can be enabled for direct replies to your
   comments. Each email has an explicit-confirmation unsubscribe link. Signed-in
   readers can submit private reports; only moderators can review or resolve them.
+  Study pages also accept a private note about an unclear passage without
+  sign-in. It stores nothing about the sender, and only moderators can read it.
 </p>
 <table>
   <thead>
@@ -290,8 +292,8 @@ if ($rows.Count -ne $page.total) {
   <code>Origin</code> and <code>Content-Type: application/json</code>, including
   magic-link requests and logout. The portal's
   cross-origin requests to the API subdomain include credentials. Turnstile is
-  required for proposal, submission, revision, status, deletion, and magic-link
-  requests; it is not repeated for signed-in comments, moderation, notification
+  required for proposal, submission, revision, status, deletion, magic-link, and
+  unclear-passage requests; it is not repeated for signed-in comments, moderation, notification
   preferences, or logout. The CI-only <code>POST /api/notify</code> uses
   <code>X-Notify-Secret</code> instead of a browser session.
 </p>
@@ -302,7 +304,7 @@ if ($rows.Count -ne $page.total) {
   <code>sourceUpdatedAt</code> for comment hide/delete. A stale request returns
   <code>409</code> with <code>details.currentSource</code>; reload and reconcile
   the change. Contribution receipts and unchanged payloads must be retained
-  across interrupted requests. See <a href="/docs/contributor-reliability.md">contributor recovery</a>.
+  across interrupted requests. See <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/docs/contributor-reliability.md">contributor recovery</a>.
 </p>
 <p>
   Submission and revision JSON bodies are capped at 20,000,000 UTF-8 bytes;
@@ -346,7 +348,7 @@ if ($rows.Count -ne $page.total) {
   type, endpoint, and available request ID rather than treating HTML as JSON.
   Health responses use HTTP 200 with a body status of <code>ok</code> or
   <code>degraded</code>; inspect the body. Operator guidance is in
-  <a href="/docs/api-operations.md">Public API operations</a>.
+  <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/docs/api-operations.md">Public API operations</a>.
 </p>
 
 <h2>Identity</h2>
@@ -540,7 +542,7 @@ Task: [INSERT THE QUESTION OR RESEARCH TASK HERE]</code></pre>
   Contract hardening, write resilience, and observability (Phases 1–3) are
   implemented in the repository. Versioning, generated clients, and the
   decision gates for future A2A or agent OAuth support remain tracked in the
-  <a href="/docs/public-api-improvement-plan.md">public API improvement plan</a>.
+  <a href="https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/docs/public-api-improvement-plan.md">public API improvement plan</a>.
 </p>
 <p><a href="Studies/index.html">Back to the studies catalog</a></p>
 </body>

@@ -1,0 +1,36 @@
+name: Keep a copy of the presentation renderer
+
+# Pull requests can restore a cache saved on master, but not one saved by another
+# pull request. GitHub deletes a cache that nothing has used for seven days, so
+# this run uses it every three days and downloads the installer again if it is gone.
+
+on:
+  schedule:
+    - cron: "41 4 */3 * *"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'Scripts/presentation-pipeline.json'
+      - 'Scripts/_install_presentation_renderer.ps1'
+      - '.github/actions/setup-presentation-renderer/action.yml'
+      - '.github/workflows/presentation-renderer-copy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: presentation-renderer-copy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    # The cache is separate for each operating system; the deck jobs use Windows.
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-presentation-renderer
+        with:
+          download-only: 'true'

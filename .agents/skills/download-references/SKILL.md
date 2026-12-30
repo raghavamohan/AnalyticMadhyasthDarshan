@@ -26,7 +26,7 @@ Works with **Cursor**, **OpenCode**, and **ZCode** (skills live in
 
 | Store locally | Link externally only |
 |---------------|----------------------|
-| Madhyasth Darshan, Advaita, open-access papers, author preprints, public-domain texts, existing SEP/HTML snapshots used for quote verification | Commercial books, paywalled journals, IEP articles (no reposting), unclear translation rights |
+| Madhyasth Darshan, Advaita, papers under a Creative Commons licence, public-domain texts, works whose holder has given written permission | Commercial books, paywalled journals, IEP and SEP articles (no reposting), author- or university-hosted PDFs and arXiv papers without a Creative Commons licence, unclear translation rights |
 
 **Never** upload restricted publisher PDFs. Document external-only works in
 [References/NOT-DOWNLOADED.md](../../../References/NOT-DOWNLOADED.md).
@@ -56,8 +56,14 @@ See [check-references](../check-references/SKILL.md) for the full check suite.
 
 Before mirroring an external URL:
 
-- **OK:** public domain, CC license, arXiv/author preprint, publisher open access, Wikisource
-- **Not OK:** commercial books, JSTOR/paywall without OA, IEP (link only), publisher PDF with restrictive terms
+- **OK:** public domain, a Creative Commons licence, Wikisource, written permission from the holder
+- **Not OK:** commercial books, JSTOR/paywall without OA, IEP and SEP (link only), publisher PDF with restrictive terms
+- **Free to read is not free to copy:** a PDF on an author's or university's page gives
+  no such right. On arXiv, look at the licence on the paper's own page: the usual
+  "non-exclusive license to distribute" is given to arXiv only; a CC licence is fine.
+
+To quote or cite by page a work that may only be linked, follow
+[AGENTS.md](../../../AGENTS.md) §6, "Quoting a work that we only link to".
 
 When in doubt, keep the external URL and add or keep a row in `NOT-DOWNLOADED.md`.
 
@@ -68,9 +74,9 @@ Edit [Scripts/_reference_downloads.py](../../../Scripts/_reference_downloads.py)
 ```python
 DownloadEntry(
     dest="Modern-Philosophy/Author-2024-Title.pdf",
-    urls=("https://author-hosted-or-open-access-url",),
+    urls=("https://open-access-url",),
     tag="Author 2024",
-    notes="CC BY / author preprint / public domain — one line why it is safe to mirror.",
+    notes="CC BY / public domain / permission of <holder> — one line why we may pass on copies.",
 ),
 ```
 
@@ -110,14 +116,16 @@ python Scripts/_quote_tool.py verify
 python Scripts/_quote_tool.py cache sync
 ```
 
-External-only tags are skipped during verify. HTML snapshots are not PDF-cached.
+`verify` fetches the recorded copy of a link-only work into the ignored cache, and ends
+with a list of the quotes that it could not check. HTML snapshots are not PDF-cached.
+`python Scripts/_check_linked_sources.py` reports linked works that have changed or gone.
 
 ## Example (from June 2026 review)
 
 | Tag | Action | Source |
 |-----|--------|--------|
 | McTaggart 1908 | Downloaded Wikisource HTML | Public domain |
-| Hashemi 2025 | Downloaded author preprint | PhilSci-Archive |
+| Hashemi 2025 | Linked by DOI (December 2026) | No open licence recorded; the earlier local copy was removed |
 | Kuhn 2024 | Left external | CC BY-NC-ND but ScienceDirect blocked automated fetch |
 | Gettier 1963, IEP Enactivism | Left external | Copyright / IEP repost policy |
 
@@ -130,6 +138,7 @@ External-only tags are skipped during verify. HTML snapshots are not PDF-cached.
 | `Scripts/_download_references.ps1` | PowerShell wrapper |
 | `Scripts/_check_references.py` | Full reference integrity checks |
 | `Scripts/_audit_references.py` | Studies bibliography audit |
+| `Scripts/_check_linked_sources.py` | Whether linked works are still there and unchanged |
 | `References/README.md` | Local file registry for quote tool |
 | `References/MANIFEST.md` | Citation audit by study |
 | `References/NOT-DOWNLOADED.md` | External-only works + URLs |

@@ -18,23 +18,23 @@
     {
       "name": "add-technical-note",
       "type": "skill-md",
-      "description": "Add a technical or research note beside an existing study, including SVG, raster, Mermaid and math dependencies; generate its HTML/PDF and refresh the companion/publication inventory using the same scripts and checks as CI. Use for new Technical-Note-* or Research-Note-* companion Markdown documents.",
+      "description": "Add a technical or research note beside an existing study, including SVG, raster, Mermaid and math dependencies; generate its HTML/PDF and refresh the companion/publication inventory using the same scripts and checks as CI. Use for new Technical-Note-* or Research-Note-* companion Markdown documents, and for the Five-Minute-Version-* of a study.",
       "url": "/.well-known/agent-skills/add-technical-note/SKILL.md",
-      "digest": "sha256:6de50298ae41dd37b50f57ec9cc2668933f6cd83d83f9aa8130cb2e37d77259f"
+      "digest": "sha256:8ef67c66c8835179813303e983bcab52456e56be4caa6e588dbba3b43b479166"
     },
     {
       "name": "check-references",
       "type": "skill-md",
       "description": "Run full reference integrity checks on Studies/ bibliographies, local ../References/ links, References/ mirror files, and study PDF links using Scripts/_check_references.py. Use when adding or editing study references, after downloading references, before committing bibliography changes, or when a user asks to verify reference links work. Includes direct companion-note checks outside the canonical-study suite's coverage.",
       "url": "/.well-known/agent-skills/check-references/SKILL.md",
-      "digest": "sha256:c47c8ca8a9fe797073e0c2c4fec547ceaf337f903757c2463b2802ebb4f8b166"
+      "digest": "sha256:1fab43ebfb0863593c13afb891f8dbca3ec0561d59162156b84f96205a1ded2c"
     },
     {
       "name": "download-references",
       "type": "skill-md",
       "description": "Audit Studies/ bibliographies and download redistributable references into References/ using Scripts/_audit_references.py and _download_references.py. Use when reviewing study citations, mirroring open-access papers, refreshing local reference files, or updating NOT-DOWNLOADED.md and study reference links.",
       "url": "/.well-known/agent-skills/download-references/SKILL.md",
-      "digest": "sha256:ad5ae63743106c9eb57aa33e5aa8ec0d8807d3ccb9cf957ec6821d6e628f3f05"
+      "digest": "sha256:08561abfb2c59cce8fd747aa007ce18680379d48ea14769dd35884b382e04d93"
     },
     {
       "name": "manage-studies",

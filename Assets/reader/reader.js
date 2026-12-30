@@ -26,7 +26,9 @@
         || raw.anchor.length > 400 || !Number.isFinite(raw.fraction)) return null;
     return { anchor: raw.anchor, heading: bounded(raw.heading,400), quote: bounded(raw.quote,160),
       label: bounded(raw.label,200), fraction: Math.max(0,Math.min(1,raw.fraction)),
-      ...(typeof raw.subheading === 'string' && raw.subheading ? { subheading: bounded(raw.subheading,400) } : {}) };
+      ...(typeof raw.subheading === 'string' && raw.subheading ? { subheading: bounded(raw.subheading,400) } : {}),
+      // When the place was saved, so the studies page can offer the latest one.
+      ...(Number.isFinite(raw.at) && raw.at > 0 ? { at: raw.at } : {}) };
   }
   function state(raw) {
     if (!raw || raw.version !== 1 || !Array.isArray(raw.bookmarks)) throw new Error('Unrecognized reading data');
@@ -118,15 +120,20 @@
     const meta = STAGE_META[stage];
     const isCompanion = fileStem.toLowerCase() !== slug.toLowerCase();
     const isCore = meta.core === slug && !isCompanion;
+    const companion = /^five-minute-version-/i.test(fileStem) ? 'Five-minute version' : 'Companion note';
     const label = stage > 0
-      ? `Stage ${stage} of 5 · ${meta.domain}${isCompanion ? ' · Companion note' : (isCore ? ' · Core study' : '')}`
-      : `Across all 5 stages · ${isCompanion ? 'Companion note' : 'Formal synthesis'}`;
+      ? `Stage ${stage} of 5 · ${meta.domain}${isCompanion ? ` · ${companion}` : (isCore ? ' · Core study' : '')}`
+      : `Across all 5 stages · ${isCompanion ? companion : 'Formal synthesis'}`;
     const stageHref = stage > 0 ? `../index.html?stage=${stage}#path-study-${slug}` : `../index.html#path-study-${slug}`;
     const nextHref = `../index.html?stage=${meta.nextStage}#path-stage-${meta.nextStage}`;
     return { slug, isCompanion, isCore, stage, domain: meta.domain, label, question: meta.question,
       summary: meta.summary, stageHref, nextStage: meta.nextStage, nextDomain: meta.nextDomain, nextHref };
   }
-  const Core = { preferences, passageKey, cursor, state, resolvePlace, lastBefore, readingIndex, passagePlace, readingMinutes, studyStageInfo };
+  // Pages that offer "Was anything unclear?"; the server accepts the same addresses.
+  function unclearPage(pathname) {
+    return /^\/(?:Studies|Applications)\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9][A-Za-z0-9._-]*\.html$/.test(pathname) ? pathname : '';
+  }
+  const Core = { preferences, passageKey, cursor, state, resolvePlace, lastBefore, readingIndex, passagePlace, readingMinutes, studyStageInfo, unclearPage };
   if (typeof module !== 'undefined' && module.exports) module.exports = Core;
   if (typeof document === 'undefined') return;
 
@@ -342,7 +349,7 @@
     if (!$('reader-resume').hidden) { $('reader-resume').hidden = true; scheduleMeasure(); }
   }
   function persistPosition() {
-    if (tracking) { const place = capture(); if (place) updateState(data => { data.position = place; }); }
+    if (tracking) { const place = capture(); if (place) updateState(data => { data.position = { ...place, at: Date.now() }; }); }
   }
   function go(place, options = {}) {
     const { focus = true, history: useHistory = true, announce = true, preserveBookmarkTarget = false } = options;
@@ -517,7 +524,7 @@
       else {
         tools.show();
         root.dataset.readerOverlay = ''; backdrop.hidden = false;
-        coveredContent = [main,$('reader-resume'),...document.querySelectorAll('.reader-opening,.reader-ending')].map(node => ({node,inert:node.inert}));
+        coveredContent = [main,$('reader-resume'),...document.querySelectorAll('.reader-opening,#reader-unclear,#study-companions,.reader-ending')].map(node => ({node,inert:node.inert}));
         coveredContent.forEach(({node}) => { node.inert = true; });
       }
     }
@@ -694,6 +701,19 @@
     line.textContent = [JSON.parse($('reader-document-visual').textContent).status, ...metadata.map(node => node.textContent.trim().startsWith('Author:')
       ? (node.querySelector('a')?.textContent || node.textContent.replace(/^Author:\s*/, '').split('(')[0]).trim()
       : node.textContent.replace(/^Edited on:/,'Updated')), mins ? `~${mins} min read` : ''].filter(Boolean).join(' · ');
+    const shortVersion = document.querySelector('#study-companions [data-short-version] a');
+    if (shortVersion) {
+      const link = document.createElement('a'); link.href = shortVersion.href; link.textContent = '5-minute version';
+      line.append(line.textContent ? ' · ' : '', link);
+    }
+    const notes = document.querySelectorAll('#study-companions li:not([data-short-version])').length;
+    if (notes) {
+      const link = document.createElement('a'); link.href = '#study-companions';
+      link.textContent = notes === 1 ? '1 companion note' : `${notes} companion notes`;
+      // Looking at the list is not reading to the end: keep the place until the reader scrolls.
+      link.addEventListener('click',() => { persistPosition(); clearTimeout(saveTimer); tracking = false; });
+      line.append(line.textContent ? ' · ' : '', link);
+    }
     if (line.textContent) header.append(line);
     if (stageInfo) {
       const pathBar = document.createElement('div'); pathBar.className = 'reader-path-context';
@@ -737,6 +757,9 @@
   for (const [selector,mark] of [['.study-toolbar-discuss','discussion'],['.study-toolbar-download','download'],['.study-toolbar-feedback','notes']]) icon(toolbar.querySelector(selector),mark);
   toolbar.querySelector('.study-toolbar-download').lastChild.textContent = 'Download PDF';
   toolbar.querySelector('.study-toolbar-feedback').lastChild.textContent = 'Suggest a correction';
+  const glossary = document.createElement('a'); glossary.className = 'study-toolbar-link';
+  glossary.href = '/Studies/glossary.html'; glossary.textContent = 'Glossary';
+  toolbar.querySelector('.study-toolbar-actions').append(glossary);
   const contents = $('reader-contents'), passage = $('reader-passage-tools');
   const help = document.createElement('details'); help.className = 'reader-help';
   const helpTitle = document.createElement('summary'); helpTitle.textContent = 'Passage links & sources'; help.append(helpTitle);
@@ -790,6 +813,118 @@
   }
   focus.addEventListener('click',() => setFocus(true)); exitFocus.addEventListener('click',() => setFocus(false));
   $('reader-display').prepend(focus);
+  // A private note to the site's moderators, without signing in. Nothing outside
+  // this site loads until a reader opens the form.
+  function addUnclearPrompt(page) {
+    const prompt = document.createElement('section'); prompt.id = 'reader-unclear'; prompt.className = 'reader-chrome';
+    prompt.setAttribute('aria-labelledby','reader-unclear-title');
+    prompt.innerHTML = `<h2 id="reader-unclear-title">Was anything unclear?</h2>
+      <p>Tell us which passage was hard to follow, so that we can explain it better. You do not need to sign in.</p>
+      <button type="button">Tell us what was unclear</button>`;
+    const dialog = document.createElement('dialog'); dialog.id = 'reader-unclear-dialog'; dialog.className = 'reader-chrome';
+    dialog.setAttribute('aria-labelledby','reader-unclear-heading');
+    dialog.innerHTML = `<header class="reader-panel-header"><h2 id="reader-unclear-heading">What was unclear?</h2><button type="button" class="reader-unclear-close" aria-label="Close">×</button></header>
+      <form>
+        <label for="reader-unclear-part">Which part?</label><select id="reader-unclear-part"></select>
+        <label for="reader-unclear-note">What was hard to follow?</label><textarea id="reader-unclear-note" rows="4" maxlength="1000" required aria-describedby="reader-unclear-private"></textarea>
+        <p id="reader-unclear-private">Only the site’s moderators can read this, and we delete it within a year. We do not save who sent it, so we cannot reply. Please leave out your name and contact details. For an answer, use <a class="study-toolbar-discuss">Discuss</a>.</p>
+        <div id="reader-unclear-check"></div>
+        <p id="reader-unclear-status" role="status"></p>
+        <button type="submit">Send</button>
+      </form>
+      <div id="reader-unclear-done" hidden><p tabindex="-1"></p><button type="button">Tell us about another passage</button><button type="button" class="reader-unclear-close">Close</button></div>`;
+    main.after(prompt); document.body.append(dialog);
+    const form = dialog.querySelector('form'), done = $('reader-unclear-done'), thanks = done.querySelector('p');
+    const part = $('reader-unclear-part'), note = $('reader-unclear-note'), status = $('reader-unclear-status');
+    const send = form.querySelector('[type="submit"]');
+    form.querySelector('a').href = toolbar.querySelector('.study-toolbar-discuss').href;
+    const parts = headings.filter(item => /^H[23]$/.test(item.node.tagName));
+    part.append(new Option('The page as a whole',''),
+      ...parts.map(item => new Option((item.node.tagName === 'H3' ? '\u2003' : '') + item.text,item.id)));
+    function show(place) {
+      // Unsent text keeps the part it was written about.
+      if (!note.value.trim()) {
+        const at = headings.findIndex(item => item.id === (place?.subheading || place?.heading));
+        part.value = headings.slice(0,at + 1).reverse().find(item => parts.includes(item))?.id || '';
+      }
+      form.hidden = false; done.hidden = true; status.textContent = '';
+      if (!dialog.open) dialog.showModal();
+      note.focus(); prepareCheck().catch(() => {}); // Sending tries again and reports it.
+    }
+
+    // Cloudflare's check for automated messages, the one used for email sign-in.
+    let loading = null, widget = null, token = '', settle = null;
+    function finishCheck(value) { token = value; settle?.(value); settle = null; }
+    function prepareCheck() {
+      loading ||= new Promise((resolve,reject) => {
+        if (window.turnstile) { resolve(); return; }
+        const script = document.createElement('script'); script.async = true;
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.onload = () => window.turnstile ? resolve() : reject(new Error('check'));
+        script.onerror = () => { script.remove(); reject(new Error('check')); };
+        document.head.append(script);
+      }).then(() => {
+        const box = $('reader-unclear-check');
+        widget = window.turnstile.render(box,{
+          sitekey: '0x4AAAAAADoBfrNV5lPeJQWO', action: 'turnstile-spin-v1', appearance: 'interaction-only',
+          theme: getComputedStyle(root).colorScheme.includes('dark') ? 'dark' : 'light',
+          size: box.clientWidth < 300 ? 'compact' : 'flexible', callback: finishCheck,
+          'expired-callback': () => { token = ''; }, 'error-callback': () => { finishCheck(''); return true; },
+        });
+      }).catch(error => { loading = null; throw error; });
+      return loading;
+    }
+    async function passCheck() {
+      await prepareCheck();
+      if (token) return token;
+      status.textContent = 'Checking that this is not an automated message…';
+      let timer;
+      const value = await new Promise(resolve => { settle = resolve; timer = setTimeout(() => finishCheck(''),60000); });
+      clearTimeout(timer);
+      if (!value) throw new Error('check');
+      return value;
+    }
+    form.addEventListener('submit',async event => {
+      event.preventDefault();
+      if (send.disabled) return;
+      if (!note.value.trim()) { status.textContent = 'Say in a line or two what was hard to follow.'; note.focus(); return; }
+      const about = part.value ? cleanText(part.selectedOptions[0].textContent) : '';
+      send.disabled = true; status.textContent = 'Sending…';
+      let problem = 'Your note was not sent.';
+      try {
+        let turnstileToken;
+        try { turnstileToken = await passCheck(); }
+        catch (error) { problem = 'The check for automated messages did not finish.'; throw error; }
+        status.textContent = 'Sending…';
+        const response = await fetch('/api/discussions/unclear',{ method: 'POST',credentials: 'omit',headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ page,headingId: part.value.slice(0,200),heading: about.slice(0,200),note: note.value.trim(),turnstileToken }) });
+        if (response.status === 429) problem = 'We cannot take more notes at the moment.';
+        if (!response.ok) throw new Error('refused');
+        thanks.textContent = about ? `Thank you. We have your note about “${about}”.` : 'Thank you. We have your note.';
+        note.value = ''; status.textContent = ''; form.hidden = true; done.hidden = false;
+        if (dialog.open) thanks.focus(); else message(thanks.textContent);
+      } catch (_) {
+        status.textContent = (navigator.onLine === false ? 'You are offline.' : problem) + ' Your text is still here; please try again' + (problem.startsWith('We cannot') ? ' later.' : '.');
+      } finally {
+        send.disabled = false; token = ''; // Each check serves one note.
+        if (widget !== null) window.turnstile.reset(widget);
+      }
+    });
+    for (const button of dialog.querySelectorAll('.reader-unclear-close')) button.addEventListener('click',() => dialog.close());
+    done.querySelector('button').addEventListener('click',() => show(null));
+    prompt.querySelector('button').addEventListener('click',() => show(null));
+    const here = document.createElement('button'); here.type = 'button'; here.className = 'study-toolbar-link'; here.id = 'reader-unclear-here';
+    here.textContent = 'Something unclear?';
+    here.addEventListener('click',() => {
+      const place = currentPlace();
+      more.open = false; more.querySelector('summary').focus({ preventScroll: true }); // Closing the form returns here.
+      show(place);
+    });
+    feedback.before(here);
+    return prompt;
+  }
+  const notePage = unclearPage(location.pathname);
+  const unclear = notePage ? addUnclearPrompt(notePage) : null;
   const ending = document.createElement('nav'); ending.className = 'reader-ending reader-chrome'; ending.setAttribute('aria-label','Continue after this study');
   for (const node of [back,toolbar.querySelector('.study-toolbar-discuss')]) { const link = node.cloneNode(true); link.removeAttribute('id'); ending.append(link); }
   if (origin.get('from') === 'start-here' && /^[1-4]$/.test(origin.get('stage') || '')) {
@@ -808,14 +943,16 @@
       ending.append(next);
     }
   }
-  main.after(ending);
+  ($('study-companions') || unclear || main).after(ending);
   renderBookmarks(); opener.hidden = false;
   const fallback = $('study-contents'); if (fallback) fallback.hidden = true;
   measure();
   if (wide.matches && prefs.sidebar) openPanel(false);
   let savedPosition = model.position;
   tracking = !savedPosition || Boolean(location.hash);
-  if (savedPosition && !location.hash) {
+  // "Continue reading" on the studies page has already asked, so go straight there.
+  const resume = Boolean(savedPosition) && !location.hash && origin.has('resume');
+  if (savedPosition && !location.hash && !resume) {
     $('reader-resume-label').textContent = savedPosition.label || 'Your saved passage';
     $('reader-resume').hidden = false;
   }
@@ -826,5 +963,9 @@
   for (const button of main.querySelectorAll('.reader-enlarge')) icon(button,'expand');
   window.AMDStudyTools?.({ main,passages,headings,tools,wide,capture,go,scheduleMeasure,
     currentPlace,onPlaceChange:listener => placeListeners.add(listener),closePanel,openPanel,selectTab,message,cleanText });
-  requestAnimationFrame(() => { measure(); if (location.hash) followHash(); });
+  requestAnimationFrame(() => {
+    measure();
+    if (location.hash) followHash();
+    else if (resume) { startTracking(); go(savedPosition,{ history: false }); }
+  });
 })();
