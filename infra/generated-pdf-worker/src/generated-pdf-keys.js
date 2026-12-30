@@ -81,6 +81,7 @@ export const REFERENCE_PDF_KEYS = [
   "References/Advaita-Vedanta/VC-Vivekachudamani-Madhavananda.pdf",
   "References/Applied-Studies/MD_TOPOS.pdf",
   "References/Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf",
+  "References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
   "References/Madhyasth-Darshan/AVD-Adhyatmvad.docx.pdf",
   "References/Madhyasth-Darshan/JV-Jeevan-Vidya-An-Introduction.pdf",
   "References/Madhyasth-Darshan/JVD-Janvad.pdf",
@@ -98,24 +99,10 @@ export const REFERENCE_PDF_KEYS = [
   "References/Science/Crockett-2013-Models-of-Morality.pdf"
 ];
 export const RETAINED_REFERENCE_PDF_KEYS = [
-  "References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf",
   "References/Madhyasth-Darshan/AA-Avartansheel-Arthshastra-English/AA-Avartansheel-Arthshastra-Hindi-English.pdf",
   "References/Madhyasth-Darshan/AA-avartanshil-arthashastra.pdf",
   "References/Madhyasth-Darshan/KD-Karm-Darshan-English/KD-Karm-Darshan-English.pdf",
   "References/Madhyasth-Darshan/KD-Karm-Darshan-English/KD-Karm-Darshan-Hindi-English.pdf",
   "References/Madhyasth-Darshan/KD-karm darshan v5.pdf",
-  "References/Madhyasth-Darshan/MSM-manav-sanchetnavaadi-manovigyan.pdf",
-  "References/Modern-Philosophy/Frankish-2016-Illusionism-Theory-Consciousness.pdf",
-  "References/Modern-Philosophy/Hashemi-2025-How-to-Understand-Russellian-Panpsychism.pdf",
-  "References/Science/Arnold-Symplectic-Geometry-Applications.pdf",
-  "References/Science/Ashtekar-Singh-2011-Loop-Quantum-Cosmology-Status-Report.pdf",
-  "References/Science/Baehni-2019-Mathematical-Aspects-Classical-Mechanics.pdf",
-  "References/Science/Chalmers-1995-Facing-Up-to-the-Problem-of-Consciousness.pdf",
-  "References/Science/Feynman-1964-Principle-Least-Action-Ch19.pdf",
-  "References/Science/Friston-2010-Free-Energy-Principle.pdf",
-  "References/Science/Guth-2007-Eternal-Inflation.pdf",
-  "References/Science/Kotiuga-Lahtinen-2018-Electrical-Engineering-Naturality.pdf",
-  "References/Science/Nagel-1974-What-Is-It-Like-to-Be-a-Bat.pdf",
-  "References/Science/Strawson-2006-Realistic-Monism-Panpsychism.pdf",
-  "References/Science/Terekhovich-2015-Metaphysics-Principle-Least-Action.pdf"
+  "References/Madhyasth-Darshan/MSM-manav-sanchetnavaadi-manovigyan.pdf"
 ];

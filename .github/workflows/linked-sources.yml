@@ -1,0 +1,68 @@
+name: Linked source check
+
+# Some works are quoted but may not be stored here. Once a month this run looks at
+# the copies we quote from and at every other outside link in the studies, and keeps
+# one issue open while something has changed or gone.
+
+on:
+  schedule:
+    - cron: "23 5 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: linked-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Check the linked sources
+        id: sources
+        run: |
+          code=0
+          python Scripts/_check_linked_sources.py --links --report "${RUNNER_TEMP}/linked-sources.md" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat "${RUNNER_TEMP}/linked-sources.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the issue
+        uses: actions/github-script@v9
+        env:
+          CODE: ${{ steps.sources.outputs.code }}
+        with:
+          script: |
+            const fs = require('fs');
+            const {owner, repo} = context.repo;
+            const title = '[References] A linked source has changed or gone';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({owner, repo, state: 'open', per_page: 100});
+            const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+            if (process.env.CODE === '0') {
+              if (existing) {
+                await github.rest.issues.createComment({owner, repo, issue_number: existing.number, body: `Nothing is left to do ([workflow run](${run})).`});
+                await github.rest.issues.update({owner, repo, issue_number: existing.number, state: 'closed', state_reason: 'completed'});
+              }
+              return;
+            }
+            const report = fs.readFileSync(`${process.env.RUNNER_TEMP}/linked-sources.md`, 'utf8').slice(0, 60000);
+            const body = `What to do is in AGENTS.md, section 6, "When a source has changed".\n\n${report}\n[Workflow run](${run})`;
+            if (existing) {
+              await github.rest.issues.update({owner, repo, issue_number: existing.number, body});
+            } else {
+              await github.rest.issues.create({owner, repo, title, body});
+            }

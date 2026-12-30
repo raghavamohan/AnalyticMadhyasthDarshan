@@ -20,14 +20,15 @@ in Git by design. Git history has not been rewritten.
 | Public R2 PDFs | 25 objects, 272.91 MiB |
 | Private original HTML | 9 objects, 1.42 MiB |
 | Removed from current Git tree | 36 uploaded payloads plus 1 generated HTML |
-| Retained for rights review | 14 PDFs, 28.78 MiB |
+| Approved, still to be moved from Git | 1 PDF (Vivekananda), 0.79 MiB |
+| Linked only, checked by SHA-256 | 7 works, not stored |
 | Retained active translation PDFs | KD, MSM and AA sources plus 2 generated KD review PDFs, 107.94 MiB |
 | External-only generated derivatives | 8 PDFs, 3.88 MiB |
 | Generated on demand | 1 transcript HTML, 0.15 MiB |
-| Manifest | `References/r2-artifacts.json`, 62 artifact records |
+| Manifest | `References/r2-artifacts.json`, 57 artifact records |
 | Public verification | All 25 objects passed S3 checks and the full public delivery audit |
 | Fresh-clone proof | All 25 hydrated and checksum-verified without credentials |
-| Next action | Complete rights review for the 14 retained PDFs; defer Git history cleanup until separately approved |
+| Next action | After its first publication, mark the Vivekananda PDF `r2-published` and drop the Git copy; defer Git history cleanup until separately approved |
 
 No secret values are recorded in this repository. The current S3 credential was
 sufficient for create/probe/upload/verify work. The current Cloudflare API token
@@ -62,17 +63,21 @@ Open items for this migration live in
 [PENDING.md](../PENDING.md#references). Keep completed-phase history and
 verification commands here. Do not add a second follow-up register.
 
-### How to complete the rights review (R2-RIGHTS)
+### Rights review (R2-RIGHTS)
 
-Fourteen PDFs remain under review. For each artifact:
+Completed on 30 December 2026 for the fourteen PDFs that were still in Git without a
+recorded right to redistribute:
 
-1. record an authoritative source URL and explicit license or permission;
-2. mark it `r2-public` only when redistribution is supported;
-3. upload and verify it before changing links or deleting the Git copy;
-4. otherwise keep it in Git or replace the citation with a canonical external link;
-5. repeat the fresh-cache integrity and public delivery suites.
+- **Replaced by a clean copy (1):** Vivekananda's *Practical Vedanta*, set from the
+  public-domain Wikisource text and approved for R2. "The Goal" is left out because its
+  first publication is not established.
+- **Linked only (9):** Ashtekar–Singh, Chalmers, Feynman, Frankish, Friston, Guth,
+  Hashemi, Nagel, and Strawson.
+- **Removed, cited by no study (4):** Arnold, Baehni, Kotiuga–Lahtinen, and Terekhovich.
 
-This does not require a new bucket.
+Rows with storage `external-link-only` record the copy that quotes are checked against.
+A new source follows [AGENTS.md](../AGENTS.md) §6 from the start: it is stored only with a
+licence or permission that covers redistribution.
 
 ### How to complete the translation-workspace exception (R2-KD)
 
@@ -115,19 +120,8 @@ allow linking but not electronic redistribution. Poorvam and Carroll also link t
 their canonical pages pending a clear redistribution grant. Their cleaned Markdown
 is retained for review/build reproducibility; their generated PDFs are not served.
 
-### Retained in Git pending review
-
-The following 14 PDFs are deliberately excluded from the R2 public allowlist:
-
-- Comparative philosophy: Vivekananda's *Practical Vedanta*.
-- Modern philosophy: Frankish and Hashemi.
-- Science: Arnold, Ashtekar–Singh, Baehni, Chalmers, Feynman, Friston, Guth,
-  Kotiuga–Lahtinen, Nagel, Strawson, and Terekhovich.
-
-These files remain publicly reachable through the existing GitHub Pages origin.
-Moving bytes to private R2 would not itself grant redistribution permission, while
-removing them now would break citations. Resolve each license/source record before
-changing its manifest storage policy.
+Nine modern papers are linked only since the rights review of December 2026; the list is
+in [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md).
 
 ## Completed phases
 
@@ -198,7 +192,7 @@ tranche merged in PR #372. Parent commits and Git history remain rollback source
 A clean cache hydration followed by `_check_references.py` passed for all 25 public
 R2 PDFs.
 
-Open remaining items are `R2-RIGHTS`, `R2-KD`, `R2-BACKUP`, and `R2-HISTORY` in
+Open remaining items are `R2-KD`, `R2-BACKUP`, and `R2-HISTORY` in
 [PENDING.md](../PENDING.md#references). Deletion protection is described under
 Phase 4 above.
 

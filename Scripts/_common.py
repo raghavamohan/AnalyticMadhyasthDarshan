@@ -548,6 +548,7 @@ def resolve_reference_path(pdf_arg: str) -> Path:
     if from_base.exists():
         return from_base
 
+    reason = ""
     # Manifest-backed references may have been removed from Git after their R2
     # object was verified. Hydrate only the requested path/tag, never the full
     # corpus implicitly.
@@ -558,13 +559,13 @@ def resolve_reference_path(pdf_arg: str) -> Path:
         artifact = store.find(pdf_arg)
         if artifact is not None:
             return store.resolve(artifact, allow_download=True)
-    except (KeyError, OSError, ValueError):
-        pass
+    except (KeyError, OSError, ValueError) as exc:
+        reason = f" ({exc})"
 
     raise FileNotFoundError(
         f"Could not resolve {pdf_arg!r} as a path or citation tag. "
         "The file is neither tracked, cached, nor publicly hydratable from the "
-        "reference artifact manifest."
+        "reference artifact manifest." + reason
     )
 
 
@@ -573,6 +574,7 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
     readme_path = readme_path or (REFERENCES / "README.md")
     text = readme_path.read_text(encoding="utf-8", errors="replace")
     registry: dict[str, Path] = {}
+    web_tags: dict[str, str] = {}
 
     for match in re.finditer(
         r"\|\s*\*\*([^*|]+)\*\*\s*\|\s*\[([^\]]+)\]\(([^)]+)\)",
@@ -580,7 +582,10 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
     ):
         tag = match.group(1).strip()
         link = unquote(match.group(3).strip())
-        if link.startswith("http") or tag == "MD":
+        if tag == "MD":
+            continue
+        if link.startswith("http"):
+            web_tags[tag] = link
             continue
         if "same as" in match.group(2).lower() or "same as" in link.lower():
             continue
@@ -599,6 +604,12 @@ def parse_reference_registry(readme_path: Path | None = None) -> dict[str, Path]
             logical_path = store.local_path(artifact)
             for tag in artifact.tags:
                 registry.setdefault(tag, logical_path)
+        # A linked web page that we also keep as cleaned Markdown for checking.
+        for tag, link in web_tags.items():
+            artifact = store.find(link)
+            markdown = BASE / Path(artifact.repo_path).with_suffix(".md") if artifact else None
+            if markdown and markdown.is_file():
+                registry.setdefault(tag, markdown.resolve())
     except (OSError, ValueError):
         pass
 

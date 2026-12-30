@@ -2,9 +2,9 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 8:02 AM IST
+**Edited on:** December 30, 2026, 9:08 AM IST
 
-This is the short version of [The Epistemology of Coexistence](The-Epistemology-of-Coexistence.html), condensed from the edition of December 29, 2026. The full study gives the sources, the comparisons in detail, and the open problems. The section numbers below open it at the matching place.
+This is the short version of [The Epistemology of Coexistence](The-Epistemology-of-Coexistence.html), condensed from the edition of December 30, 2026. The full study gives the sources, the comparisons in detail, and the open problems. The section numbers below open it at the matching place.
 
 ## The question
 

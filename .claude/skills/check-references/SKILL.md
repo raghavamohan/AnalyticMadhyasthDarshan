@@ -75,7 +75,8 @@ resolve relative paths from the note's directory, and inspect its generated PDF
 link annotations for `file://` URLs or incorrect public targets. Use
 `Scripts/_reference_store.py` / `Scripts/_hydrate_references.py` to resolve or
 hydrate manifest-backed references: an absent local PDF alone is not a broken
-reference. Check external-only citations against their canonical source URLs.
+reference. Check external-only citations with
+`python Scripts/_check_linked_sources.py --links`, and by hand where a site refuses programs.
 Update applicable usage entries in `References/README.md` and
 `References/MANIFEST.md` when adding a note that cites those sources.
 
@@ -104,6 +105,8 @@ from an extraction failure.
 | Bibliography-only audit | `python Scripts/_audit_references.py` |
 | Download mirrors | `python Scripts/_download_references.py` |
 | Verify blockquotes | `python Scripts/_quote_tool.py verify [--study <Slug>]` |
+| Check that linked works are still there and unchanged | `python Scripts/_check_linked_sources.py [--links]` |
+| Record a linked work as reread | `python Scripts/_check_linked_sources.py --accept "<Tag>" [--by-hand]` |
 | Sync PDF text cache | `python Scripts/_quote_tool.py cache sync` |
 
 ## Completion checklist

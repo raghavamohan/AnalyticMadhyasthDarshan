@@ -6,22 +6,22 @@
   "description": "Draft and released studies, newest Edited-on timestamp first. In-progress (ongoing) rows are omitted.",
   "items": [
     {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html",
-      "title": "The Epistemology of Coexistence",
-      "content_text": "What knowledge is, who the knower is, and what can be known: coexistence, jeevan, humane conduct, evidence, and epistemic error — compared with Advaita Vedanta, modern Western philosophy, and natural science",
+      "id": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.html",
+      "title": "How to Form Self-Sustaining Organizations",
+      "content_text": "Examines Madhyasth Darshan's claim that organisations grounded in fear or accumulation become extractive, and its account of organisations that sustain themselves without instrumentalising their members",
       "tags": [
         "topical",
         "released"
       ],
-      "date_modified": "2026-12-29T08:02:00+05:30",
+      "date_modified": "2026-12-30T09:06:00+05:30",
       "attachments": [
         {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.md",
+          "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.md",
           "mime_type": "text/markdown"
         },
         {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf",
+          "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.pdf",
           "mime_type": "application/pdf"
         }
       ]
@@ -35,7 +35,7 @@
         "topical",
         "released"
       ],
-      "date_modified": "2026-12-29T07:34:00+05:30",
+      "date_modified": "2026-12-30T09:02:00+05:30",
       "attachments": [
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/Why-Humans-Are-Not-Just-Material/Why-Humans-Are-Not-Just-Material.md",
@@ -56,7 +56,7 @@
         "topical",
         "released"
       ],
-      "date_modified": "2026-12-29T05:24:00+05:30",
+      "date_modified": "2026-12-30T09:02:00+05:30",
       "attachments": [
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.md",
@@ -64,6 +64,69 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html",
+      "title": "The Epistemology of Coexistence",
+      "content_text": "What knowledge is, who the knower is, and what can be known: coexistence, jeevan, humane conduct, evidence, and epistemic error — compared with Advaita Vedanta, modern Western philosophy, and natural science",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-30T09:02:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html",
+      "title": "Science Technology and Human Purpose",
+      "content_text": "Science, technology, and human purpose: production and convenience, and the limits of instrumental knowledge",
+      "tags": [
+        "topical",
+        "draft"
+      ],
+      "date_modified": "2026-12-30T09:02:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.html",
+      "title": "Nature of Time",
+      "content_text": "What time (kaal) is: the duration of unit-activity against timeless satta, numerical reckoning, and the past–present–future structure — compared with Advaita Vedanta, the philosophy of time, and physics (spacetime, cosmology, entropy)",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-30T09:02:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.pdf",
           "mime_type": "application/pdf"
         }
       ]
@@ -106,27 +169,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.html",
-      "title": "How to Form Self-Sustaining Organizations",
-      "content_text": "Examines Madhyasth Darshan's claim that organisations grounded in fear or accumulation become extractive, and its account of organisations that sustain themselves without instrumentalising their members",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-12-29T05:24:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.pdf",
           "mime_type": "application/pdf"
         }
       ]
@@ -216,27 +258,6 @@
       ]
     },
     {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.html",
-      "title": "Science Technology and Human Purpose",
-      "content_text": "Science, technology, and human purpose: production and convenience, and the limits of instrumental knowledge",
-      "tags": [
-        "topical",
-        "draft"
-      ],
-      "date_modified": "2026-12-22T06:33:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Science-Technology-And-Human-Purpose/Science-Technology-And-Human-Purpose.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html",
       "title": "Prosperity Economics and Right Use",
@@ -253,27 +274,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.html",
-      "title": "Nature of Time",
-      "content_text": "What time (kaal) is: the duration of unit-activity against timeless satta, numerical reckoning, and the past–present–future structure — compared with Advaita Vedanta, the philosophy of time, and physics (spacetime, cosmology, entropy)",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-10-22T03:58:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Nature-Of-Time/Nature-Of-Time.pdf",
           "mime_type": "application/pdf"
         }
       ]

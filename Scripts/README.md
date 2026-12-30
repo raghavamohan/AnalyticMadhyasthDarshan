@@ -64,6 +64,7 @@ what to run **on that branch** before opening the PR.
 | Verify KaTeX fonts in PDF | `python Scripts/_verify_pdf_math.py Studies/<Slug>/<Slug>.md Studies/<Slug>/<Slug>.pdf` |
 | Verify PDF sidebar bookmarks | `python Scripts/_verify_pdf_outline.py Studies/<Slug>/<Slug>.md Studies/<Slug>/<Slug>.pdf` |
 | Verify blockquotes | `python Scripts/_quote_tool.py verify [--study <Slug>]` |
+| Check linked works and outside links | `python Scripts/_check_linked_sources.py [--links] [--accept "<Tag>"]` |
 | Sync PDF text cache | `python Scripts/_quote_tool.py cache sync [--study <Slug>] [--tags MVD,SB] [--force]` |
 | Search a reference PDF | `python Scripts/_quote_tool.py search <tag-or-path> "<regex>"` |
 | Read one PDF page (cleaned) | `python Scripts/_quote_tool.py page <tag-or-path> <n> [--keyword kw]` |
