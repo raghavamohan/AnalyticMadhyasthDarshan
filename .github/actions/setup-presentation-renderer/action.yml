@@ -1,0 +1,43 @@
+name: Set up the presentation renderer
+description: >-
+  Restores the pinned LibreOffice installer from the GitHub cache, downloads it
+  only when no copy is saved, and installs it. presentation-renderer-copy.yml
+  keeps a copy on master, which every pull request can restore, so an outage of
+  the LibreOffice servers does not stop deck builds.
+
+inputs:
+  download-only:
+    description: Set to 'true' to fetch and check the installer without installing it.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    # Keyed on the installer alone. Keyed on the whole manifest, a pull request
+    # that added a deck could not use the saved copy.
+    - name: Read the pinned installer
+      id: pin
+      shell: pwsh
+      run: |
+        $manifest = Get-Content -Raw Scripts/presentation-pipeline.json | ConvertFrom-Json
+        $name = $manifest.productionProfile
+        "profile=$name" >> $env:GITHUB_OUTPUT
+        "sha256=$($manifest.rendererProfiles.$name.installer.sha256)" >> $env:GITHUB_OUTPUT
+
+    - name: Restore the pinned installer
+      uses: actions/cache@v6
+      with:
+        path: ${{ runner.temp }}\presentation-renderers
+        key: presentation-renderer-${{ runner.os }}-${{ steps.pin.outputs.sha256 }}
+
+    - name: Install the exact production renderer
+      shell: pwsh
+      env:
+        PROFILE_NAME: ${{ steps.pin.outputs.profile }}
+        DOWNLOAD_ONLY: ${{ inputs.download-only }}
+      run: >-
+        ./Scripts/_install_presentation_renderer.ps1
+        -Profile $env:PROFILE_NAME
+        -CacheDirectory "$env:RUNNER_TEMP\presentation-renderers"
+        -DownloadOnly:($env:DOWNLOAD_ONLY -eq 'true')

@@ -305,7 +305,8 @@ if __name__ == '__main__':
             'Scripts/_verify_pdf_reproducible.py', '.github/workflows/pdf-pipeline-smoke.yml'}))
     else:
         selected = bool(set(changed).intersection(presentation_inputs() | {
-            'Scripts/_verify_presentation_reproducible.py', '.github/workflows/presentation-pipeline-smoke.yml'}))
+            'Scripts/_verify_presentation_reproducible.py', '.github/workflows/presentation-pipeline-smoke.yml',
+            '.github/actions/setup-presentation-renderer/action.yml'}))
         if 'Scripts/presentation-pipeline.json' in changed:
             old = json.loads(subprocess.check_output(['git', 'show', f'{base}:Scripts/presentation-pipeline.json'], cwd=BASE))
             current = read_json(BASE / 'Scripts/presentation-pipeline.json', {})
