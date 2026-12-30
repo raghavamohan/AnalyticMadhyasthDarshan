@@ -45,7 +45,13 @@ if (-not (Test-Path -LiteralPath $installer)) {
     foreach ($url in $urls + $urls) {
         Write-Host "Downloading pinned LibreOffice $($renderer.version) installer from $(([Uri]$url).Host)"
         try {
-            Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $partial
+            # Give up on a server that stays below 500 kB/s for a minute, instead
+            # of holding the job until it times out.
+            $answer = & curl.exe --fail --location --silent --show-error --connect-timeout 30 `
+                --speed-limit 500000 --speed-time 60 --write-out "%{http_code}" --output $partial $url
+            if ($LASTEXITCODE -ne 0) {
+                throw "download failed (HTTP $answer, curl exit code $LASTEXITCODE)"
+            }
             $received = (Get-FileHash -Algorithm SHA256 -LiteralPath $partial).Hash.ToLowerInvariant()
             if ($received -eq $expected) {
                 Move-Item -LiteralPath $partial -Destination $installer

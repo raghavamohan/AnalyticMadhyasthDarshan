@@ -178,6 +178,8 @@ one. `presentation-renderer-copy.yml` keeps that copy on `master`, where every p
 request can read it, so an outage of the LibreOffice servers does not stop deck
 builds. To change the version, use a release that is still supported, compare every
 page of all decks with the published PDFs, and merge it apart from other changes.
+LibreOffice installs its own fonts into Windows, so a new version usually needs a new
+font hash too: take it from the audit's recorded inventory.
 
 Historical reviewed-artifact recovery is bounded to the latest 100 closed PRs.
 Only same-repository PRs merged into master and ancestral to the intended source

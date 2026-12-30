@@ -7,6 +7,8 @@ on:
       - 'Scripts/_render_environment.py'
       - 'Scripts/render-contract.json'
       - '.github/actions/setup-study-env/action.yml'
+      - '.github/actions/setup-presentation-renderer/action.yml'
+      - 'Scripts/presentation-pipeline.json'
       - '.github/workflows/render-contract-audit.yml'
 
 permissions:
