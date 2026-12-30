@@ -48,8 +48,8 @@ async function staticResponse(request, env, key, record, revision, historical) {
     }
     const object = await env.GENERATED_PDFS.get(record.key,range?{range}:undefined);
     if (!object) return fail(404,'This saved release is no longer retained.');
-    if (object.range) {
-      const {offset,length}=object.range;
+    if (range) {  // Not object.range: R2 describes even a whole object as a range.
+      const {offset,length}=range;
       headers.set('Content-Length',String(length));
       headers.set('Content-Range',`bytes ${offset}-${offset+length-1}/${record.bytes}`);
       return new Response(object.body,{status:206,headers});
