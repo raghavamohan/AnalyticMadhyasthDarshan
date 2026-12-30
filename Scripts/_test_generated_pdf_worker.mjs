@@ -39,7 +39,7 @@ function environment({ missing = false } = {}) {
         async get(key, options) {
           calls.push(["get", key, options]);
           if (missing) return null;
-          const range = options.range.get("Range");
+          const range = options.range?.get("Range");
           if (range === "bytes=0-3") {
             return r2Object({ body: BYTES.slice(0, 4), range: { offset: 0, length: 4 } });
           }
@@ -47,7 +47,8 @@ function environment({ missing = false } = {}) {
           if (options.onlyIf.get("If-None-Match") === '"test-etag"') {
             return r2Object({ body: null });
           }
-          return r2Object();
+          // Like R2 itself, describe a whole object as a range too.
+          return r2Object({ range: { offset: 0, length: BYTES.length } });
         },
       },
     },
@@ -65,7 +66,7 @@ assert.equal(objectKey("/References/source.pdf"), "References/source.pdf");
 assert.equal(objectKey("/%GG.pdf"), null);
 
 const syntheticHeaders = new Headers();
-assert.equal(rangeHeaders(syntheticHeaders, r2Object()), 200);
+assert.equal(rangeHeaders(syntheticHeaders, r2Object(), false), 200);
 assert.equal(syntheticHeaders.get("Content-Length"), String(BYTES.length));
 
 let originCalls = 0;
@@ -117,6 +118,8 @@ globalThis.fetch = async () => {
   assert.equal(response.headers.get("Content-Type"), "application/pdf");
   assert.equal(response.headers.get("ETag"), '"test-etag"');
   assert.equal(response.headers.get("Accept-Ranges"), "bytes");
+  assert.equal(response.headers.get("Content-Length"), String(BYTES.length));
+  assert.equal(response.headers.get("Content-Range"), null);
   assert.equal(response.headers.get("X-AMD-PDF-Origin"), "r2");
   assert.equal(response.headers.get("X-AMD-PDF-SHA256"), "test-sha256");
   assert.deepEqual(await bodyBytes(response), BYTES);
@@ -151,6 +154,38 @@ globalThis.fetch = async () => {
   assert.equal(response.headers.get("Content-Range"), `bytes 0-3/${BYTES.length}`);
   assert.equal(response.headers.get("Content-Length"), "4");
   assert.deepEqual(await bodyBytes(response), BYTES.slice(0, 4));
+}
+
+// The whole file goes out as 200 when the range cannot be used: a unit we do not
+// know, or a resumed download of a file that has been replaced since (If-Range).
+for (const headers of [
+  { Range: "pages=1-2" },
+  { Range: "bytes=0-3", "If-Range": '"older-etag"' },
+  { Range: "bytes=999-", "If-Range": '"older-etag"' },
+  { Range: "bytes=0-3", "If-Range": "Wed, 02 Sep 2026 00:00:00 GMT" },
+]) {
+  const { env } = environment();
+  const response = await worker.fetch(new Request(`https://example.test/${KEY}`, { headers }), env);
+  assert.equal(response.status, 200, JSON.stringify(headers));
+  assert.equal(response.headers.get("Content-Range"), null);
+  assert.deepEqual(await bodyBytes(response), BYTES);
+}
+
+for (const unchanged of ['"test-etag"', "Thu, 03 Sep 2026 00:00:00 GMT"]) {
+  const { env } = environment();
+  const response = await worker.fetch(
+    new Request(`https://example.test/${KEY}`, { headers: { Range: "bytes=0-3", "If-Range": unchanged } }), env,
+  );
+  assert.equal(response.status, 206, unchanged);
+  assert.deepEqual(await bodyBytes(response), BYTES.slice(0, 4));
+}
+
+{
+  const { env } = environment({ missing: true });
+  const response = await worker.fetch(
+    new Request(`https://example.test/${KEY}`, { headers: { Range: "bytes=0-3", "If-Range": '"x"' } }), env,
+  );
+  assert.equal(response.status, 404);
 }
 
 {

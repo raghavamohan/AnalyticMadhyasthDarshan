@@ -88,8 +88,20 @@ function conditionalFailureStatus(request) {
     : 412;
 }
 
-function rangeHeaders(headers, object) {
-  if (!object.range) {
+// A resumed download names the version it already has (If-Range). When the file has
+// been replaced since, a part of the new one would corrupt it: send the whole file.
+async function asksForPart(request, bucket, key) {
+  if (!/^bytes=/i.test(request.headers.get("Range") || "")) return false;
+  const version = request.headers.get("If-Range");
+  if (!version) return true;
+  const object = await bucket.head(key);
+  return object !== null
+    && (version === object.httpEtag || version === object.uploaded?.toUTCString());
+}
+
+// R2 describes even a whole object as a range, so only the request tells them apart.
+function rangeHeaders(headers, object, partial) {
+  if (!partial || !object.range) {
     headers.set("Content-Length", String(object.size));
     return 200;
   }
@@ -110,7 +122,7 @@ async function servePdf(request, bucket, key) {
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-        "Access-Control-Allow-Headers": "Range, If-Match, If-None-Match, If-Modified-Since, If-Unmodified-Since",
+        "Access-Control-Allow-Headers": "Range, If-Range, If-Match, If-None-Match, If-Modified-Since, If-Unmodified-Since",
         "Access-Control-Max-Age": "86400",
       },
     });
@@ -127,14 +139,15 @@ async function servePdf(request, bucket, key) {
     return new Response(null, { status: headPreconditionStatus(request, object), headers });
   }
 
+  const partial = await asksForPart(request, bucket, key);
   let object;
   try {
     object = await bucket.get(key, {
       onlyIf: request.headers,
-      range: request.headers,
+      ...(partial ? { range: request.headers } : {}),
     });
   } catch (error) {
-    if (request.headers.has("Range")) {
+    if (partial) {
       const existing = await bucket.head(key);
       if (existing === null) return errorResponse(404, "Generated PDF not published");
       return errorResponse(416, "Requested range not satisfiable", {
@@ -151,7 +164,7 @@ async function servePdf(request, bucket, key) {
     return new Response(null, { status: conditionalFailureStatus(request), headers });
   }
   try {
-    const status = rangeHeaders(headers, object);
+    const status = rangeHeaders(headers, object, partial);
     return new Response(object.body, { status, headers });
   } catch (error) {
     if (error instanceof RangeError) {

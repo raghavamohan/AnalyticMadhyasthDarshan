@@ -9,7 +9,7 @@ let assetReads=0, objectReads=0;
 const env={ASSETS:{async fetch(request){assetReads++;return new Response('new');}},GENERATED_PDFS:{async get(key,options){
   objectReads++;
   if(key===`site/releases/${old}.json`)return {json:async()=>historical};
-  if(key===record.key){const range=options?.range;return {body:range?'l':'old',...(range?{range}:{})};}
+  if(key===record.key){const range=options?.range;return {body:range?'l':'old',range:range||{offset:0,length:3}};} // R2 describes a whole object as a range too
   return null;
 }}};
 const get=(path,init)=>handle(new Request('https://example.test'+path,init),env,current);
@@ -26,6 +26,7 @@ assert.equal(await response.text(),'new');
 assert.match(response.headers.get('Cache-Control'),/immutable, no-transform/);
 response=await get('/Studies/A/A.html?r='+old);
 assert.equal(await response.text(),'old');assert.equal(response.headers.get('X-AMD-Release'),old);
+assert.equal(response.status,200);assert.equal(response.headers.get('Content-Range'),null);
 assert.match(response.headers.get('Cache-Control'),/immutable/);
 assert.match(response.headers.get('Cache-Control'),/no-transform/);
 assert.equal((await get('/Studies/Planned/Planned.html')).status,404);
