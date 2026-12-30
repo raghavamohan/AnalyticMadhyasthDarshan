@@ -39,7 +39,12 @@ if (-not (Test-Path -LiteralPath $installer)) {
     # The first address redirects to a mirror and serves the current release only;
     # the archive keeps every release. Try both twice: a second request can reach
     # another mirror. The checksum decides what is accepted, not the address.
-    $ProgressPreference = "SilentlyContinue"
+    # Windows names the tool curl.exe; the tests also run on Linux, as curl.
+    $curl = (Get-Command -Name curl.exe, curl -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1).Source
+    if (-not $curl) {
+        throw "curl is needed to download LibreOffice"
+    }
     $partial = "$installer.partial"
     $problems = @()
     foreach ($url in $urls + $urls) {
@@ -47,7 +52,7 @@ if (-not (Test-Path -LiteralPath $installer)) {
         try {
             # Give up on a server that stays below 500 kB/s for a minute, instead
             # of holding the job until it times out.
-            $answer = & curl.exe --fail --location --silent --show-error --connect-timeout 30 `
+            $answer = & $curl --fail --location --silent --show-error --connect-timeout 30 `
                 --speed-limit 500000 --speed-time 60 --write-out "%{http_code}" --output $partial $url
             if ($LASTEXITCODE -ne 0) {
                 throw "download failed (HTTP $answer, curl exit code $LASTEXITCODE)"
