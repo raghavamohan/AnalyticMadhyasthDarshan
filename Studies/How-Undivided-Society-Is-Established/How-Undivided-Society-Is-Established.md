@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 9:24 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 **Status:** Released
 **The question:** What basis could make humankind an undivided society, why are influential contemporary alternatives insufficient by themselves, and how does Madhyasth Darshan propose that such a society be established and evidenced?
 
@@ -167,7 +167,7 @@ Jeevan Vidya names five dimensions through which social purpose becomes institut
 1. **Education-*sanskar*** makes understanding and humane competence available.
 2. **Justice-security** fulfils relationships, resolves disputes, and protects persons and resources.
 3. **Health-restraint** supports bodily health while keeping sensation and consumption within understood purpose.
-4. **Production-work** ensures material sufficiency through skilled and ecologically responsible labour.
+4. **Production** ensures material sufficiency through skilled and ecologically responsible labour.
 5. **Exchange-reserve** circulates surplus and maintains provision without making profit-extraction the organising aim.
 
 These dimensions constrain one another. Production without ecological and bodily restraint destroys its own conditions. Security without justice becomes domination. Education without productive competence becomes abstraction. Exchange without prosperity encourages debt and accumulation. Health without resolution can become another market in anxiety. Universal orderliness means their coordinated functioning toward the same human goal.
@@ -300,7 +300,7 @@ Its central insight is therefore both philosophical and practical: humankind bec
 | Term | Plain meaning |
 |---|---|
 | ***Akhand samaj*** | Undivided society: humankind recognised and lived as one field of mutually fulfilling relationships. |
-| ***Sarvabhaum vyavastha*** | Universal orderliness through education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. |
+| ***Sarvabhaum vyavastha*** | Universal orderliness through education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. |
 | ***Satta*** | Formless Omnipresence in which all bounded units are saturated. |
 | ***Jeevan*** | The sentient self, held by Madhyasth Darshan to work through the body while remaining distinct from it. |
 | **Complementarity** | Mutual participation through which units or persons fulfil essentiality; definite in lower-order conduct and consciously achieved in humane relationships. |
@@ -311,7 +311,7 @@ Its central insight is therefore both philosophical and practical: humankind bec
 | ***Samridhi*** | Prosperity: assurance of more production or available means than assessed family needs. |
 | ***Abhaya*** | Fearlessness: trust evidenced in social relationship and justice. |
 | ***Sadupyog*** | Right-use of body, mind, wealth, and natural abundance within humane purpose. |
-| ***Prayojansheelta*** | Purposeful-use directed toward undivided society and universal orderliness. |
+| ***Prayojansheelta*** | Purposeful use directed toward undivided society and universal orderliness. |
 | ***Pramanikta*** | Authentic conduct that serves as publicly recognisable evidence of understanding. |
 | **MVD / SB / JV / JVD / AVD / KD** | Primary Madhyasth Darshan texts listed below. |
 

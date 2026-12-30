@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:11 AM IST
+**Edited on:** December 30, 2026, 9:03 PM IST
 
 This note develops a synthesis of Shri A. Nagraj's account of *jeevan* in Madhyasth Darshan. Its starting point is the constitution and activity of the conscious unit asserted in that account: a nucleus and four orbits, five faculties, and 122 detailed activities. It asks how this concentric organisation helps explain the connections among understanding, values, bodily participation, and human order. The account is examined on its own philosophical terms; this note neither identifies *jeevan* with an atom of current physics nor presents the synthesis as physically verified.
 
@@ -202,15 +202,15 @@ A declaration of affection accompanied by evidence of distrust prompts examinati
 
 ### 4.6 Maintaining social responsibilities
 
-The five social functions organise continuity through education–*sanskar*, justice–security, health–restraint, production–work, and exchange–storage. The source account connects individual and family participation with these arrangements (MVD, pp. 55–56; MSM, pp. 64–65). In the synthesis, each function draws on the activity of whole persons.
+The five social functions organise continuity through education–*sanskar*, justice–security, health–restraint, production, and exchange–reserve. The source account connects individual and family participation with these arrangements (MVD, pp. 55–56; MSM, pp. 64–65). In the synthesis, each function draws on the activity of whole persons.
 
 | Function | Examples of relevant inventory content |
 |---|---|
 | Education–*sanskar* | *Vidya–pragya* (V01), *shruti–smriti* (C01), *guru–pramanik* (M13), *shishya–jigyasu* (M14), guidance (C07) |
 | Justice–security | *Nyaya–samvedna* (V12), *satya–dharma* (V11), trust (V10), *samyama–niyam* (V14), *veerta–dheerta* (V15) |
 | Health–restraint | *Hita–svasthya* (M09), restraint (V14), and the differentiated bodily-contact entries (M23–32) |
-| Production–work | *Tatparta–utsah* (V07), *medha–kala* (C02), *svayatta–samriddhi* (M08), associate–duty (M07) |
-| Exchange–storage | Generosity (M02), prosperity (M08), *santosh–shree* (C05), together with assessment of needs and contributions |
+| Production | *Tatparta–utsah* (V07), *medha–kala* (C02), *svayatta–samriddhi* (M08), associate–duty (M07) |
+| Exchange–reserve | Generosity (M02), prosperity (M08), *santosh–shree* (C05), together with assessment of needs and contributions |
 
 These are illustrative, overlapping contributions. The five functions are a framework in the primary account; the table interprets their connections with the inventory (AVD, pp. 91–94; MVD, pp. 330–348).
 
@@ -230,7 +230,7 @@ Allocation links persons to roles; contribution links occurrences to responsibil
 
 The concentric model connects the ground of understanding with the differentiation required by living. It explains why representation, deliberation, and participation should be considered together when examining a value. It also shows how a particular responsibility can involve several faculties, bodily means, another person's activity, and repeated social arrangements.
 
-The garden example can accordingly be followed beyond one lesson. Education sustains competence; justice concerns responsibilities and mutual fulfilment; health–restraint concerns bodily capability and appropriate use of means; production supplies what is needed; exchange–storage maintains availability across persons and times. Each function preserves conditions through which understanding can continue to become conduct. The constitutional architecture belongs to each *jeevan*, while the social arrangement connects the participation of many persons (MVD, pp. 55–56, 276–277; MSM, pp. 64–65).
+The garden example can accordingly be followed beyond one lesson. Education sustains competence; justice concerns responsibilities and mutual fulfilment; health–restraint concerns bodily capability and appropriate use of means; production supplies what is needed; the exchange–reserve maintains availability across persons and times. Each function preserves conditions through which understanding can continue to become conduct. The constitutional architecture belongs to each *jeevan*, while the social arrangement connects the participation of many persons (MVD, pp. 55–56, 276–277; MSM, pp. 64–65).
 
 The companion notes approach the SDM through different questions.
 

@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:36 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 **Status:** Internal research note (not a catalog entry). Compiled to support [*The Epistemology of Coexistence*](The-Epistemology-of-Coexistence.md).
 
@@ -103,7 +103,7 @@ What must remain invariant is functional: dependable care, recognisable responsi
 
 No family is materially, educationally, medically, ecologically, or juridically self-sufficient. Knowledge and skill are distributed; watersheds and climates cross household boundaries; production requires tools and cooperation; injuries and disputes require protection; surplus must circulate; and each generation must enter a tradition larger than one household. The same activity cycle therefore generates requirements beyond the family.
 
-Human organisation requires commonness of cause, goal, and programme. The cause is the contradiction and suffering produced by delusion. The goal is resolution, prosperity, fearlessness, and coexistence. The programme maintains the conditions through which these become available: education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve (MVD, pp. 55, 253; JV, pp. 109–110, 140).
+Human organisation requires commonness of cause, goal, and programme. The cause is the contradiction and suffering produced by delusion. The goal is resolution, prosperity, fearlessness, and coexistence. The programme maintains the conditions through which these become available: education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve (MVD, pp. 55, 253; JV, pp. 109–110, 140).
 
 ### 5.1 A five-part functional closure
 
@@ -114,7 +114,7 @@ The plausibility of exactly five institutional functions does not arise from rep
 | *Jeevan* to *jeevan* across persons and generations | How are understanding, inquiry, competence, and *sanskar* made available and carried forward? | Education–*sanskar* |
 | Human to human in present relationship | How are expectations recognised, values fulfilled, outcomes evaluated, and persons protected from harm? | Justice–security |
 | *Jeevan*–body joint form | How is the body nourished, healed, trained, and kept available without making sensation the final criterion? | Health–restraint |
-| Human order to the rest of nature | How are bodily effort, knowledge, tools, and natural processes joined to create useful material provision? | Production–work |
+| Human order to the rest of nature | How are bodily effort, knowledge, tools, and natural processes joined to create useful material provision? | Production |
 | Family to family, and present provision to future need | How are useful results circulated, shared, and preserved through differences of place, skill, season, and circumstance? | Exchange–reserve |
 
 The five form a plausible minimal closure because removing any one leaves the cycle unable to reproduce itself. Without education there is no continuity of understanding; without justice there is no dependable mutuality; without health the body ceases to be an effective means; without production material need is unmet; and without exchange and reserve local surplus cannot answer distributed or later need. The output of the fifth function restores the material conditions under which family life, health, education, and further production can continue.
@@ -130,7 +130,7 @@ This is an argument for provisional sufficiency and practical minimality at the 
 | Education–*sanskar* | Understanding, receptivity, inquiry, competence, and intergenerational continuity | Proposal, study, dialogue, practice, evidence, and alignment among family, teacher, method, and lived conduct | Information, credential, authority, or belief without assimilation |
 | Justice–security | Relationship-recognition, value-fulfilment, mutual evaluation, and freedom from crime and injustice | Accessible evaluation, protection from harm, restoration where possible, and responsibility answerable to affected persons | Judgment by power, fear, retaliation, or unilateral satisfaction |
 | Health–restraint | A capable body and the ordering of sensation under cognisance | Nourishment, prevention, empirical care, bodily competence, and limits on addictive or excessive use | Neglect of bodily means or the elevation of pleasure and health into final ends |
-| Production–work | Embodied expression, material sufficiency, skill, and ecological consequence | Production relative to assessed need, participation in useful work, kindness, right-use, and regeneration | Extraction, alienated consumption, destructive surplus, or profit as the final criterion |
+| Production | Embodied expression, material sufficiency, skill, and ecological consequence | Production relative to assessed need, participation in useful work, kindness, right-use, and regeneration | Extraction, alienated consumption, destructive surplus, or profit as the final criterion |
 | Exchange–reserve | Interdependence among families, circulation of surplus, and provision through uncertainty | Transparent exchange, assured access, appropriate reserve, non-exploitative terms, and purposeful use of surplus | Hoarding, artificial scarcity, debt dependence, speculation, or accumulation without a point of sufficiency |
 
 ### 5.3 Joint operation and organisation across scales
@@ -169,7 +169,7 @@ Families differ in resources, skill, climate, and production. Exchange is theref
 
 Trade must consequently remain answerable to what is exchanged, how it was produced, which needs it fulfils, whether the terms exploit dependency, and what effects follow for other families and nature. Price can coordinate information without becoming the measure of every value. Profit and loss remain legitimate material perspectives within their field, but justice, *dharma*, and truth determine whether a profitable exchange should occur at all (MVD, pp. 65–67).
 
-The activity architecture does not settle whether humane exchange must use markets, cooperatives, mutual credit, public provisioning, gifts, or some combination. It does require transparent consequence, non-exploitation, a point of material sufficiency, and institutional means for surplus to reach right-use and purposeful-use. Those requirements provide criteria by which alternative economic designs can be compared.
+The activity architecture does not settle whether humane exchange must use markets, cooperatives, mutual credit, public provisioning, gifts, or some combination. It does require transparent consequence, non-exploitation, a point of material sufficiency, and institutional means for surplus to reach right-use and purposeful use. Those requirements provide criteria by which alternative economic designs can be compared.
 
 ### 6.5 Governance as participation and public correction
 
@@ -234,7 +234,7 @@ The derivation has several evidential levels.
 | Institutional proposal | Wise-family need assessment; production beyond family need; family-based self-governance; a ten-tier sequence; organisation of education, justice, health, production, and exchange under one universal programme. |
 | Open design and evidence | Public criteria and thresholds for a fulfilled shared-life field; robustness under independent recoding, alternate channel and overlap thresholds, and additional bundle comparisons; numerical uniqueness and concrete organisational count; exact governance procedures; property and exchange mechanisms; division of labour; transition under unequal power; and empirical and longitudinal evaluation of institutional outcomes. |
 
-All five analytical passes are now complete in the [pilot dossiers](Research-Note-Jeevan-Activity-Environment-Pilot-Dossiers.md), [Pass-One register](Research-Note-Jeevan-Activity-Anatomy-Pass-One.md), [Pass-Two lifecycle register](Research-Note-Jeevan-Activity-Lifecycle-Pass-Two.md), [Pass-Three sphere derivation](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md), [Pass-Four durable-function analysis](Research-Note-Jeevan-Durable-Functions-Pass-Four.md), and [Pass-Five counterfactual validation](Research-Note-Jeevan-Counterfactual-Validation-Pass-Five.md). Pass Four finds five non-substitutable continuity objects across 185 memberships of the 122 activity rows. After source labels are restored, they align with education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. This basis alone among the five tested bundles combines complete coverage, no forced channel merger, no unsupported split, and structural availability of independent correction. Pass Five retains the five responsibilities across nineteen family-equivalence, boundary, adverse, universal-access, and false-positive cases while rejecting exactly five organisations and any unique kinship or residential form. Practical minimality remains relative to the selected grain and tested alternatives.
+All five analytical passes are now complete in the [pilot dossiers](Research-Note-Jeevan-Activity-Environment-Pilot-Dossiers.md), [Pass-One register](Research-Note-Jeevan-Activity-Anatomy-Pass-One.md), [Pass-Two lifecycle register](Research-Note-Jeevan-Activity-Lifecycle-Pass-Two.md), [Pass-Three sphere derivation](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md), [Pass-Four durable-function analysis](Research-Note-Jeevan-Durable-Functions-Pass-Four.md), and [Pass-Five counterfactual validation](Research-Note-Jeevan-Counterfactual-Validation-Pass-Five.md). Pass Four finds five non-substitutable continuity objects across 185 memberships of the 122 activity rows. After source labels are restored, they align with education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. This basis alone among the five tested bundles combines complete coverage, no forced channel merger, no unsupported split, and structural availability of independent correction. Pass Five retains the five responsibilities across nineteen family-equivalence, boundary, adverse, universal-access, and false-positive cases while rejecting exactly five organisations and any unique kinship or residential form. Practical minimality remains relative to the selected grain and tested alternatives.
 
 The social vocabulary in the primary texts requires a second discipline. Named relations, family, education-*sanskar*, production, exchange, and universal orderliness are direct textual commitments, but their presence cannot count as an independent bottom-up discovery. They must be tagged and hidden during structural clustering, then restored to test whether the source proposal converges with the institution-neutral result.
 
@@ -262,7 +262,7 @@ Family and society are derived as enabling and evidentiary conditions of embodie
 
 ### Source-embedded social vocabulary
 
-Family, education-*sanskar*, justice-security, health-restraint, production-work, exchange-reserve, and universal orderliness are directly present in the source corpus. The note treats them as textual commitments whose functional intelligibility can be analysed. The bottom-up activity study must hide these labels during clustering so that later convergence is not produced by the coding vocabulary itself.
+Family, education-*sanskar*, justice-security, health-restraint, production, exchange-reserve, and universal orderliness are directly present in the source corpus. The note treats them as textual commitments whose functional intelligibility can be analysed. The bottom-up activity study must hide these labels during clustering so that later convergence is not produced by the coding vocabulary itself.
 
 ### Family
 

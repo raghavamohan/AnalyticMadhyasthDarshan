@@ -7,7 +7,7 @@
 Madhyasth Darshan's account of existence as the coexistence of satta and units — saturation, the four orders, sentience, causation, conservation, and the reality of the world — compared in depth with Advaita Vedanta and modern physics and philosophy
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 9:02 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/The-Ontology-of-Coexistence.pdf
@@ -37,7 +37,7 @@ Whether a human being is reducible to an insentient physicochemical body: Madhya
 What knowledge is, who the knower is, and what can be known: coexistence, jeevan, humane conduct, evidence, and epistemic error — compared with Advaita Vedanta, modern Western philosophy, and natural science
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 9:02 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/The-Epistemology-of-Coexistence.pdf
@@ -47,7 +47,7 @@ What knowledge is, who the knower is, and what can be known: coexistence, jeevan
 Value as essentiality in active units: Madhyasth Darshan's forms of value, their recognition and fulfilment, what endures or changes, and the distinct senses in which values are compared
 
 - Collection: topical · Status: released
-- Edited on: Dec 29, 2026, 5:24 AM IST
+- Edited on: Dec 30, 2026, 9:03 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Axiology-Value-Theory.pdf
@@ -57,7 +57,7 @@ Value as essentiality in active units: Madhyasth Darshan's forms of value, their
 Whether ethics is divine command, convention, evolution, reason, or evidence of understanding: Madhyasth Darshan's account of humane conduct through justice, dharma, truth, and right-use, compared with Advaita Vedanta and modern moral science
 
 - Collection: topical · Status: draft
-- Edited on: Dec 29, 2026, 5:24 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf
@@ -67,7 +67,7 @@ Whether ethics is divine command, convention, evolution, reason, or evidence of 
 The family as the first site of values: recognising relationships and living trust, affection, gratitude, and mutual satisfaction
 
 - Collection: topical · Status: draft
-- Edited on: Sep 6, 2026, 6:31 PM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Family-Relationships-And-Values/Family-Relationships-And-Values.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Family-Relationships-And-Values/Family-Relationships-And-Values.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Family-Relationships-And-Values/Family-Relationships-And-Values.pdf
@@ -87,7 +87,7 @@ What beauty and art are: Madhyasth Darshan's functional aesthetics of usefulness
 Humane conduct and social organisation in Madhyasth Darshan, compared with the natural sciences, Advaita Vedanta, and religious and technocratic approaches
 
 - Collection: topical · Status: draft
-- Edited on: Dec 30, 2026, 9:14 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.pdf
@@ -97,7 +97,7 @@ Humane conduct and social organisation in Madhyasth Darshan, compared with the n
 Examines Madhyasth Darshan's claim that organisations grounded in fear or accumulation become extractive, and its account of organisations that sustain themselves without instrumentalising their members
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 9:24 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.pdf
@@ -107,7 +107,7 @@ Examines Madhyasth Darshan's claim that organisations grounded in fear or accumu
 Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 1:34 PM IST
+- Edited on: Dec 30, 2026, 9:08 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf
@@ -137,7 +137,7 @@ Science, technology, and human purpose: production and convenience, and the limi
 Madhyasth Darshan's account of how undivided society is established through coexistence, justice, family, institutions, and education — compared with science-only materialism, Advaita Vedanta, and Hindu religious authority
 
 - Collection: topical · Status: released
-- Edited on: Dec 30, 2026, 9:24 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.pdf
@@ -147,7 +147,7 @@ Madhyasth Darshan's account of how undivided society is established through coex
 Where artificial intelligence belongs in coexistence: whether a machine can know or evaluate, and how AI as a material instrument is to be used in the knowledge order
 
 - Collection: topical · Status: released
-- Edited on: Dec 23, 2026, 9:44 AM IST
+- Edited on: Dec 30, 2026, 8:57 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf
@@ -157,7 +157,7 @@ Where artificial intelligence belongs in coexistence: whether a machine can know
 A synthesis of coexistence as unit activity, connecting ontology with Jeevan's concentric faculties, evaluation, values, justice, and continuous realised fulfilment. It explains how humane living extends through five social functions, universal participation, and awakened tradition, with the formal model developed in appendices.
 
 - Collection: formal · Status: released
-- Edited on: Oct 22, 2026, 3:58 AM IST
+- Edited on: Dec 30, 2026, 9:03 PM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/A-State-Dynamic-Model-Of-Coexistence/A-State-Dynamic-Model-Of-Coexistence.pdf

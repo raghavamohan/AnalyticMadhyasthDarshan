@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) - a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 29, 2026, 5:24 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 **Status:** Draft
 
 **The question:** What are ethics and morals in human beings? Are they divine commands, social conventions, evolutionary adaptations, rational principles, neural/emotional mechanisms, or evidence of correct understanding? How does **Madhyasth Darshan** answer these questions, and how does its answer compare with **Advaita Vedanta** and **modern scientific approaches**?
@@ -174,11 +174,11 @@ This is a full ethical economy:
 
 ```text
 Sociality -> Need -> Experiment/Production -> Wealth
--> Use / Right-use / Purposeful-use
+-> Use / Right-use / Purposeful use
 -> Practicality -> Humaneness -> Undivided sociality
 ```
 
-Here wealth is neither demonized nor absolutized. It is ethically valid only when it becomes right-use and purposeful-use within humane sociality.
+Here wealth is neither demonized nor absolutized. It is ethically valid only when it becomes right-use and purposeful use within humane sociality.
 
 This is one of Madhyasth Darshan's strongest contributions to ethical theory. Many religious systems oscillate between wealth as temptation and wealth as charity. Many modern systems treat wealth as utility, preference satisfaction, growth, or distribution. Madhyasth Darshan asks whether wealth is being used to protect body, mind, relationship, family, society, and coexistence.
 

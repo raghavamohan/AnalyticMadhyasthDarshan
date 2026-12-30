@@ -2,13 +2,13 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:11 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 **Status:** Internal research note (not a catalog entry). Synthesis of the five-pass activity-to-sphere analysis.
 
 **Scope:** This paper presents an external social organisation derived from the five-pass analysis of the 122 activity positions of *jeevan*. Part I states the proposed structure, its organisations, their functions, and the reasons for their inclusion. Part II explains the method, consolidates the principal findings, identifies limitations and unresolved design questions, and proposes the next stage of research. The paper uses “organisation” for a concrete bearer of responsibility and “function” for the continuity that must be maintained even when several functions share one organisation.
 
-The proposed order begins with **family as the first organisation of human order**. Family is the durable shared-life organisation in which care, learning, relationship, health, work, need assessment, and provision are first integrated. Five function systems maintain education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. Local cooperative organisations extend these functions where affected people can participate directly. Specialised and wider organisations supply advanced competence, coordination, protection, reserve, and long-horizon responsibility. Independent scientific, ecological, governing, care, communication, and review bodies preserve evidence and correction across the five systems.
+The proposed order begins with **family as the first organisation of human order**. Family is the durable shared-life organisation in which care, learning, relationship, health, work, need assessment, and provision are first integrated. Five function systems maintain education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. Local cooperative organisations extend these functions where affected people can participate directly. Specialised and wider organisations supply advanced competence, coordination, protection, reserve, and long-horizon responsibility. Independent scientific, ecological, governing, care, communication, and review bodies preserve evidence and correction across the five systems.
 
 The governing purpose is complete human happiness grounded in knowledge. The human being belongs to the knowledge order, whose *dharma* is stated generally as *sukh*, or happiness. The architecture of *jeevan* differentiates this fulfilment as *sukh* (happiness), *shanti* (peace), *santosh* (contentment), and *anand* (bliss), grounded in *anubhav* or *anubhuti* (realisation) in *atma*. Family and society are therefore organised to support satisfaction at every level: bodily need and capability, thought, visualisation and planning, definite understanding, and finally realisation of coexistence. They do not produce *anubhav* inside *jeevan*; they make inquiry, relationship, bodily and material means, visible consequence, correction, and transmission continuously available. The structure is centred on the development and participation of every person rather than administration by a permanent competent minority.
 
@@ -89,7 +89,7 @@ The human end supplies the purpose of organisation; the 122-activity analysis su
 4. **useful material means** through skilled and regenerative work; and
 5. **dependable availability** of provision across persons, places, and time.
 
-These objects establish five core functions: education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. They operate at five connected scales: the person, family or durable shared life, local cooperation, specialised organisation, and wider social coordination. Inquiry, participation, usable means, continuity, and ecological consequence constrain every function and scale.
+These objects establish five core functions: education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. They operate at five connected scales: the person, family or durable shared life, local cooperation, specialised organisation, and wider social coordination. Inquiry, participation, usable means, continuity, and ecological consequence constrain every function and scale.
 
 ```mermaid
 flowchart TB
@@ -101,7 +101,7 @@ flowchart TB
     L["Local cooperative organisations<br/>accessible competence, production, health,<br/>exchange, justice, records, and reserve"]
     S["Specialised organisations<br/>advanced knowledge, care, protection,<br/>science, records, and independent review"]
     W["Wider social coordination<br/>distributed resources, mobility, major harm,<br/>reserve, and long-horizon responsibility"]
-    C["Five continuity systems<br/>education-sanskar | justice-security | health-restraint<br/>production-work | exchange-reserve"]
+    C["Five continuity systems<br/>education-sanskar | justice-security | health-restraint<br/>production | exchange-reserve"]
     X["Independent cross-cutting bodies<br/>science, governance, ecology, care,<br/>communication, records, and review"]
 
     H --> K --> G
@@ -192,9 +192,9 @@ Their functions are to:
 
 Twenty-three activity members enter the bodily-capability channel, while embodiment and usable means recur in ninety-one rows. Health evidence must remain independent of output, profit, stigma, and administrative convenience. Restraint belongs with health because consumption, exposure, effort, habit, and use must remain consonant with bodily purpose and sufficiency.
 
-### 2.5 Production-work organisations
+### 2.5 Production organisations
 
-Production-work organisations maintain the creation and preservation of useful material means. They include farms, workshops, manufacturing and construction units, repair and maintenance organisations, infrastructure providers, design and engineering groups, and cooperative work associations.
+Production organisations maintain the creation and preservation of useful material means. They include farms, workshops, manufacturing and construction units, repair and maintenance organisations, infrastructure providers, design and engineering groups, and cooperative work associations.
 
 Their functions are to:
 
@@ -205,7 +205,7 @@ Their functions are to:
 - preserve tools, infrastructure, apprenticeship, records, and regenerative inputs; and
 - redesign, repair, restore, or cease work when its consequences contradict its purpose.
 
-Thirty activity members enter the material-transformation channel. Production-work remains distinct from health because output does not establish safety, and distinct from exchange because making a useful surplus does not determine access, priority, reserve, or future need. Work is both material participation and a field in which understanding becomes publicly evident.
+Thirty activity members enter the material-transformation channel. Production remains distinct from health because output does not establish safety, and distinct from exchange because making a useful surplus does not determine access, priority, reserve, or future need. Work is both material participation and a field in which understanding becomes publicly evident.
 
 ### 2.6 Exchange-reserve organisations
 
@@ -409,7 +409,7 @@ One hundred and eighteen members required durable responsibility for their compl
 | Understood orientation | Education-*sanskar* | 59 |
 | Claims between persons | Justice-security | 61 |
 | Bodily capability | Health-restraint | 23 |
-| Useful material transformation | Production-work | 30 |
+| Useful material transformation | Production | 30 |
 | Availability across persons and time | Exchange-reserve | 12 |
 
 The existence of all five channels survived lower and higher overlap thresholds. The pass compared five institutional bundles. Four stable cores left thirty-six members with an uncovered durable channel. Three compressed functions covered all members but created three high-conflict combinations and lost independent correction. Combining production and exchange into four functions also covered all members but joined output authority with allocation and reserve. Seven specialised functions preserved coverage but added two subdivisions without a separately derived continuity object. The five-continuity bundle alone achieved complete coverage with no forced merger, unsupported split, or loss of structurally independent correction.
@@ -436,7 +436,7 @@ The five faculties describe the internal architecture of *jeevan*. External orga
 
 ### 6.3 Five functions arise from five continuity objects
 
-The most important institutional result is the distinction among understood orientation, relational claims, bodily capability, material transformation, and distributed availability. Each has different evidence, failure mechanisms, conflicts of interest, and correction paths. Their restoration to education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve explains why those five functions form a coherent basis.
+The most important institutional result is the distinction among understood orientation, relational claims, bodily capability, material transformation, and distributed availability. Each has different evidence, failure mechanisms, conflicts of interest, and correction paths. Their restoration to education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve explains why those five functions form a coherent basis.
 
 ### 6.4 Family is the first organisation and integrative function field
 
@@ -554,7 +554,7 @@ Apply the constitutional cycle in §3.2 to contrasting families, schools, workpl
 
 ## 9. Conclusion
 
-The five-pass analysis yields a coherent proposed external organisation from the activity architecture of *jeevan*. Its governing purpose is complete human fulfilment. Happiness is the general human *dharma* and is differentiated as *sukh* (happiness), *shanti* (peace), *santosh* (contentment), and *anand* (bliss), grounded in *anubhav/anubhuti* (realisation) of coexistence. *Paramanand* names the ultimate bliss of this realisation. Its governing knowledge is Omnipresence itself, realised as coexistence and expressed organisationally through *niyam*, *niyantran*, *santulan*, *nyaya*, *dharma*, and *satya*. Complete fulfilment becomes publicly meaningful as resolution, prosperity, fearlessness, and coexistence. The proposal's foundation is the realised and realisation-capable person as an embodied, relational, learning, working, and evaluative participant. Its first organisation is family, the durable shared-life field in which all five functions are integrated. Its horizontal structure consists of education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. Its vertical structure connects personal, family, local, specialised, and wider scales. Its cross-cutting constitution is the sixfold knowledge principle; its safeguards are inquiry, protected participation, usable means, continuity, ecological evidence, and correction.
+The five-pass analysis yields a coherent proposed external organisation from the activity architecture of *jeevan*. Its governing purpose is complete human fulfilment. Happiness is the general human *dharma* and is differentiated as *sukh* (happiness), *shanti* (peace), *santosh* (contentment), and *anand* (bliss), grounded in *anubhav/anubhuti* (realisation) of coexistence. *Paramanand* names the ultimate bliss of this realisation. Its governing knowledge is Omnipresence itself, realised as coexistence and expressed organisationally through *niyam*, *niyantran*, *santulan*, *nyaya*, *dharma*, and *satya*. Complete fulfilment becomes publicly meaningful as resolution, prosperity, fearlessness, and coexistence. The proposal's foundation is the realised and realisation-capable person as an embodied, relational, learning, working, and evaluative participant. Its first organisation is family, the durable shared-life field in which all five functions are integrated. Its horizontal structure consists of education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. Its vertical structure connects personal, family, local, specialised, and wider scales. Its cross-cutting constitution is the sixfold knowledge principle; its safeguards are inquiry, protected participation, usable means, continuity, ecological evidence, and correction.
 
 The proposal's strongest claim is not that one administrative diagram is ideal. It is that every organisation fit for human beings must be based on realised knowledge and ordered toward the same human end. A charter, incentive, procedure, expert body, or computational system cannot substitute for realised human bearers. Family, education, science, work, trade, health, justice, ecology, and governance must operate according to *niyam*, regulate themselves through *niyantran*, demonstrate *santulan*, and remain answerable to *nyaya-dharma-satya*. They must enable every person to meet bodily need without reduction to consumption, think without coercion, plan in accordance with understanding, deepen the coherence of *buddhi* and *atma*, and pursue *anubhav* through inquiry and evidence-bearing life. Their continuity includes enabling the next generation to realise, live, and transmit the same knowledge. Organisations remain legitimate only while their operation is consonant with the sixfold knowledge principle, all levels of human fulfilment, the four scales of the human goal, and the people and fields they affect.
 

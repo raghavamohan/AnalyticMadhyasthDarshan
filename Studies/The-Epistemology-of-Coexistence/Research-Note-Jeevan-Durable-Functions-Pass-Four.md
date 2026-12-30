@@ -2,11 +2,11 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:11 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 **Status:** Internal research note (not a catalog entry). Pass Four of the activity-to-sphere analysis.
 
-**Scope:** This note asks what durable external structure is required for the complete lifecycle of all 122 *jeevan* activities after the [Pass-Three sphere derivation](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md). It does not assign activities directly to family, school, market, government, or the five functions proposed in Madhyasth Darshan. Each anonymous activity vector is first tested for durability, translated into unnamed continuity channels, and located across personal, relational, shared, and wider scales. Only after those results are frozen are the source names restored and the five channels compared with education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve. Family is tested as an integrative field, not entered as a coding category.
+**Scope:** This note asks what durable external structure is required for the complete lifecycle of all 122 *jeevan* activities after the [Pass-Three sphere derivation](Research-Note-Jeevan-Activity-Spheres-Pass-Three.md). It does not assign activities directly to family, school, market, government, or the five functions proposed in Madhyasth Darshan. Each anonymous activity vector is first tested for durability, translated into unnamed continuity channels, and located across personal, relational, shared, and wider scales. Only after those results are frozen are the source names restored and the five channels compared with education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve. Family is tested as an integrative field, not entered as a coding category.
 
 The analysis finds five non-substitutable objects of durable responsibility: understood orientation, claims between persons, bodily capability, transformed material means, and access to provision across persons and time. All 122 activity rows enter at least one of these channels; seventy-two enter one, thirty-eight enter two, eleven enter three, and one enters four. A five-function bundle covers all 185 member-channel obligations without combining causally distinct channels or splitting one channel without a derived need. Three- and four-function alternatives either leave requirements without a durable bearer or concentrate performance and correction in the same function. A seven-function alternative preserves coverage and correction but introduces two subdivisions not required by the activity evidence.
 
@@ -124,11 +124,11 @@ After restoration, U03 corresponds to health-restraint. Health requires material
 
 U03 is distinct from production because output pressure can conflict with bodily safety. It is distinct from exchange because a good may be available yet unhealthy, inaccessible, or coercively supplied. Independent health evidence must therefore be able to correct productive and allocative arrangements.
 
-### 3.4 U04 - production and work
+### 3.4 U04 - production
 
 U04 maintains the transformation of material reality into useful means. Its object is the making, cultivation, construction, repair, transport, and maintenance through which assessed needs can be met. The channel joins purpose, skill, bodily effort, tools, materials, coordination, user evidence, safety, and ecological regeneration. An output is not successful merely because it exists or can be sold; it must be useful, maintainable, and compatible with the regenerative order on which later activity depends.
 
-After restoration, U04 corresponds to production-work. Production names the material transformation; work names the embodied, skilful participation through which it is realised. The human joint form supplies purpose and evaluation while the body supplies movement and material intervention. Work is therefore an evidentiary field of understanding, not an activity opposed to learning (KD, pp. 12, 25; JV, pp. 152–153).
+After restoration, U04 corresponds to production (*utpadan-karya*). The term covers both the material transformation (*utpadan*) and the embodied, skilful work (*karya*) through which it is realised. The human joint form supplies purpose and evaluation while the body supplies movement and material intervention. Work is therefore an evidentiary field of understanding, not an activity opposed to learning (KD, pp. 12, 25; JV, pp. 152–153).
 
 U04 is distinct from health because the producer cannot define safe consequence solely by output. It is distinct from exchange because making a useful surplus does not determine who should receive it, when it should be held, or how scarcity should be answered.
 
@@ -177,7 +177,7 @@ The five channels become institutional functions only when their responsibilitie
 | Safeguards | Health evidence independent of productive output, commercial interest, stigma, and administrative convenience |
 | Records and correction | Condition, exposure, intervention, outcome, and delayed effect; correction through treatment, changed habit, accommodation, prevention, and environmental repair |
 
-### 4.4 Production-work
+### 4.4 Production
 
 | Element | Minimum durable requirement |
 |---|---|

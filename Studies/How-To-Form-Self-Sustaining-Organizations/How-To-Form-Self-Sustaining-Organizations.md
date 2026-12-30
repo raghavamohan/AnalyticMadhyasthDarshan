@@ -3,7 +3,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy. Source repository: [raghavamohan/AnalyticMadhyasthDarshan](https://github.com/raghavamohan/AnalyticMadhyasthDarshan).
 
-**Edited on:** December 30, 2026, 9:24 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 **Status:** Released
 **The question:** must organisations be built on fear or accumulation, or is there a basis on which they sustain *and* their members are not used as instruments?
 
@@ -155,7 +155,7 @@ Note the precision of the term this paper turns on: the basis is not coexistence
 
 ### 5.2 Organisational design: ten-tier governance and two policies
 
-The same principle scales from individual to family to society to nation to undivided world: "a family is an integral part of the undivided society, while an individual is an integral part of a family" (MVD, Ch. 14). It is implemented as **family-based self-organising orderliness** — ten-tier self-governance from family assembly up to world family assembly (MVD, Ch. 4).
+The same principle scales from individual to family to society to nation to undivided world: "a family is an integral part of the undivided society, while an individual is an integral part of a family" (MVD, Ch. 14). It is implemented as the **family-based self-governing system** — ten-tier self-governance from family assembly up to world family assembly (MVD, Ch. 4).
 
 How that scaling works is precise in the template. Units glue into a larger unit only when they are genuinely **complementary** and the result is a **compound** — a new unit with its own conduct — not a mere **mixture** in which each part keeps its own conduct unchanged (MVD, p. 42; SB, pp. 75–76). A set of individuals bound only by contract or fear is a mixture; a family or team that shares cause, goal, and programme is a compound. And the gluing succeeds only where the parts **agree on what they share** — the same members and the same values, without contradictory demands placed on them ([*How Undivided Society Is Established*](../How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.pdf) §5). Where two units place contradictory expectations on a shared person, the larger unit is forced to collapse. This is the structural reason the small unit must be oriented toward the larger whole rather than toward sectarian self-interest.
 
@@ -164,7 +164,7 @@ At the local tier, the village council nominates **five self-governance working 
 > **"There will be five such committees: 1. Education-Sanskar Committee 2. Justice-Security Committee 3. Health-Restraint Committee 4. Production-Work Committee 5. Exchange-Reserve Committee. Each committee will have clearly defined roles and responsibilities."**
 > - SB, Ch. 8
 
-The five names are the four-fold goal made administrative: education-sanskar transmits understanding (§6); justice-security holds relationships and protection together; health-restraint covers the body and self-regulation; production-work delivers prosperity; exchange-reserve circulates goods without the profit-motive.
+The five names are the four-fold goal made administrative: education-sanskar transmits understanding (§6); justice-security holds relationships and protection together; health-restraint covers the body and self-regulation; production delivers prosperity; exchange-reserve circulates goods without the profit-motive.
 
 By design, two policies operate **together**, not in rivalry:
 
@@ -246,7 +246,7 @@ This is the organisational crux. In belief-based and command-based organisations
 Hence two structural consequences already met above:
 
 - **Education-sanskar is the central institution**, not an auxiliary one: "Education-sanskar is the only source of enlightenment and definitive understanding" (SB, Ch. 4). An organisation of understood coexistence is, before anything else, a teaching-and-learning organisation — "This is how understanding flows in tradition. Ignorance cannot flow in tradition" (JV).
-- **The family is the first site of verification.** Relationships in the family are where values are first recognised, fulfilled, and evaluated — which is why the darshan's self-organising orderliness is *family-based* rather than individual-based or state-based.
+- **The family is the first site of verification.** Relationships in the family are where values are first recognised, fulfilled, and evaluated — which is why the darshan's self-governing system is *family-based* rather than individual-based or state-based.
 
 This also explains the failure modes catalogued earlier. Organisations decay precisely at the point where understanding stops being transmitted and is replaced by its cheaper substitutes — belief in the founder, fear of the rule, or incentive of the pay-off. The darshan's claim is that no organisational structure can compensate for that substitution, and no structure is needed where it has not occurred.
 
@@ -261,7 +261,7 @@ The primary texts predate several contemporary organisational models and do not 
 | Shareholder firm; platform/gig | Return on capital; transaction volume | Purest accumulation order; relationship replaced by transaction |
 | Bureaucratic state; command economy | Authority; central plan | Power-centric rule; replacing private owners with state planners changes *who* extracts, not *whether* extraction is the principle |
 | Liberal democracy; stakeholder/ESG firm | Consent, rights; multi-stakeholder value | Better form, same basis — consent regulates exploitation but legality is not justice; "a nexus of votes and money" (MVD, Preface) |
-| Cooperatives; self-management (Teal) | Shared ownership; distributed authority | Strong echo of self-organising orderliness and "values and evaluation" over "fear and temptation" (JV); but bounded to one firm, market-embedded, no transmission mechanism |
+| Cooperatives; self-management (Teal) | Shared ownership; distributed authority | Strong echo of the self-governing system and "values and evaluation" over "fear and temptation" (JV); but bounded to one firm, market-embedded, no transmission mechanism |
 | Commons (Ostrom); peer production; mission orgs; intentional communities | Shared resource, cause, or belief | Closest in spirit — non-extraction, right-use, self-governance; but bounded to one domain or cause, funding/founder-fragile, or belief-based rather than understanding-based |
 
 Cooperatives, self-managed organisations, Ostrom-style commons, and mission-driven communities achieve genuine non-extractive features within their scope: they distribute authority, steward shared resources across generations, and replace pure command with mutual accountability. What Madhyasth Darshan proposes beyond these domain-specific achievements is an integrated civilisational architecture that joins five elements in one framework: **a universal (non-sectarian) goal** oriented to undivided society ([*How Undivided Society Is Established*](../How-Undivided-Society-Is-Established/How-Undivided-Society-Is-Established.pdf)); **resolution as understood coexistence** rather than shared interest or belief alone; **the four-fold goal** (resolution, prosperity, fearlessness, coexistence) as a connected set; **a transmission mechanism** (education-sanskar) independent of a single founder or funding stream ([*Education and Sanskar*](../Education-And-Sanskar/Education-And-Sanskar.pdf)); and **an integrated cyclical economy of right-use** rather than accumulation constrained only by external rules ([*Prosperity, Economics, and Right Use*](../Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf)).
@@ -321,7 +321,7 @@ The decisive divergence is metaphysical and has direct organisational consequenc
 | Basis against exploitation | No "Other" exists (ontological unity) | Values in real relationships; nurturing vs extraction |
 | Status of relationships | Empirically valid, ultimately appearance | Constitutive of reality; locus of justice |
 | Prosperity | Not a goal; renunciation idealised | Defined goal: production beyond need, right-use |
-| Organisational design | None (monastic orders as exception) | Ten-tier family-based self-organising orderliness |
+| Organisational design | None (monastic orders as exception) | Ten-tier family-based self-governing system |
 | Transmission | Guru-shishya, monastic, qualified few | Education-sanskar for all, through families |
 
 Advaita supplies a profound **premise** for human unity — there is finally no Other — whereas classical Advaita does not set out a detailed **programme** for household and civic organisation; its strongest social readings (SV, ATR) and service institutions such as the Ramakrishna Mission develop from non-duality a commitment to service that Madhyasth Darshan seeks to build directly into family, economic, and multi-tier governance institutions: a real world, real relationships, a defined economy, and a transmission mechanism for all. The darshan keeps Advaita's insistence on human dignity and the unity of existence while replacing "one without a second" with "coexistence," so that unity binds conduct and production directly. Crucially, this comparison is between Advaita's *long historical and institutional record* and Madhyasth Darshan's *normative design principles*: the latter has been practised in small-scale educational and family settings rather than tested at civilisational scale, so the claim on its behalf is about the internal coherence and completeness of its design, not an already demonstrated civilisational track record.
