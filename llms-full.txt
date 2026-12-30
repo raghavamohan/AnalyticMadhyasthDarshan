@@ -77,7 +77,7 @@ The family as the first site of values: recognising relationships and living tru
 What beauty and art are: Madhyasth Darshan's functional aesthetics of usefulness, harmony, and human purpose, compared with modern philosophical aesthetics and Advaita Vedanta
 
 - Collection: topical · Status: draft
-- Edited on: Sep 4, 2026, 5:31 AM IST
+- Edited on: Dec 30, 2026, 9:14 AM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Aesthetics/Aesthetics.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Aesthetics/Aesthetics.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Aesthetics/Aesthetics.pdf
@@ -87,7 +87,7 @@ What beauty and art are: Madhyasth Darshan's functional aesthetics of usefulness
 Humane conduct and social organisation in Madhyasth Darshan, compared with the natural sciences, Advaita Vedanta, and religious and technocratic approaches
 
 - Collection: topical · Status: draft
-- Edited on: Dec 29, 2026, 5:24 AM IST
+- Edited on: Dec 30, 2026, 9:14 AM IST
 - HTML: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.html
 - Markdown: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.md
 - PDF: https://analyticmadhyasthdarshan.org/Studies/Human-Behavior-And-Society/Human-Behavior-And-Society.pdf

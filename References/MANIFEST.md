@@ -149,7 +149,7 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **Limanowski and Blankenburg 2013** | [Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Melloni et al. 2025** / **COGITATE Consortium 2025** | [Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) | Knowledge-Knower, Why-Humans, The-Ontology-of-Coexistence (COGITATE Consortium tag) |
 | **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/entries/aesthetics-of-everyday/) | Aesthetics |
-| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/entries/aesthetic-concept/) | Aesthetics |
+| **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | Aesthetics |
 | **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/entries/art-definition/) | Aesthetics |
 | **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/environmental-aesthetics/) | Aesthetics |
 | **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/kant-aesthetics/) | Aesthetics |

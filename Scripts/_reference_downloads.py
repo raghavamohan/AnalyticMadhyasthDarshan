@@ -160,7 +160,7 @@ DOWNLOADS: tuple[DownloadEntry, ...] = (
     ),
     DownloadEntry(
         dest="Modern-Philosophy/SEP-Concept-of-the-Aesthetic.html",
-        urls=("https://plato.stanford.edu/entries/aesthetic-concept/",),
+        urls=("https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/",),
         tag="SEP Concept of the Aesthetic",
     ),
     DownloadEntry(
