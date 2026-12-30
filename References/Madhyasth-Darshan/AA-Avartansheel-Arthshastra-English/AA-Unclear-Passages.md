@@ -353,6 +353,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** इस धरती पर जितने भी प्रधान राज्य परिवार सभाएं होंगी वे सब अपने-अपने निर्वाचित सदस्यों को पहचानने,
 - **English (as drafted):** "However many continent family councils there are on this earth, they will all recognise their respective elected members; in this way the world family council system, too, will form the 5 committees of orderliness by nomination."
 - **Issue:** पहचानने (infinitive) stands where a finite verb is needed; probably a misprint for पहचानेंगे ("will recognise"), or a word such as भेजेंगे ("will send") may be missing ("will send their elected members ..."). The relation between the continent councils' members and the world council's nominations is not stated. "5 व्यवस्था समितियों" is drafted "the 5 committees of orderliness".
+- **Review finding (30 December 2026, for the author to confirm):** AA p. 126 settles how the two councils are related: each continent council elects one of its ten members to the world council. "Their respective elected members" are therefore the members they send. The faulty verb form stays as printed.
 
 ### U-027
 
@@ -668,6 +669,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** हर परिवार दस व्यक्तियों का स्वरूप में गण्य होना, यही स्वायत्त परिवार सभा के रूप में
 - **English (as drafted):** "Every family is reckoned in the form of ten persons; it is natural for this itself to be seen as the autonomous family council."
 - **Issue:** P. 65 sets a family at "at least ten" autonomous humans, while the preceding sentence makes a family-cluster council of ten persons, one from each of ten families. "हर परिवार" here may mean each family (reckoned as up to ten members, whose gathering is the family council) or may refer back to the family cluster. The next sentence ("the head of that family") supports the first reading.
+- **Review finding (30 December 2026, for the author to confirm):** The first reading is supported. P. 72 defines the human family as at least ten persons who recognise relationships with one another, and p. 65 also has "at least ten". "Every family" means each family, and ten is a minimum.
 
 ### U-072
 
@@ -696,6 +698,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** जीवन, जीवन जागृति, सहअस्तित्व और मानव के अध्ययन के उपरान्त ही जीवन और जागृति
 - **English (as drafted):** "Only after the study of jeevan, jeevan awakening, coexistence and the human being does the fact of the equality of jeevan and awakening in, from and for all humans appear to be disseminated."
 - **Issue:** the image prints लोकव्यापारीकरण ("making into public trade"), which does not fit; read as a misprint of लोकव्यापीकरण (dissemination), the author's usual word. The sentence also has no verb linking "तथ्य" and "लोकव्यापारीकरण होना" (a possible missing का).
+- **Review finding (30 December 2026, for the author to confirm):** The misprint reading is supported: the author prints लोकव्यापीकरण in the same sense on pp. 62, 79 and 85. No change to the English is needed.
 
 ### U-076
 
@@ -1018,6 +1021,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** इस चित्र में स्पष्ट किया गया पाँचों आयाम रेखाकार और वर्तुलाकार विधि से ...
 - **English (as drafted):** "The five dimensions made clear in this chart remain interrelated and at work by the linear and the circular method." Also, later on the page: "In this course, a general chart of the work of the exchange-reserve in the village family system, which makes clear the accessible form of production and exchange:-" and "In this chart, attention has been drawn in general to the products in the village."
 - **Issue:** p. 111 prints no chart. The first "this chart" is presumably the circle-and-pentagon diagram of the five dimensions at the top of p. 112, and the "general chart" of production the two-column table below it; but the first reference comes before the sentence that introduces a chart, and the introducing sentence has no main verb (it ends in a dash and is followed directly by "इस चित्र में ..."). Translator's notes on p. 112 say "appears to be" for both identifications.
+- **Review finding (30 December 2026, for the author to confirm):** The first "this chart" is the circle-and-pentagon diagram on p. 112: p. 111 says the five dimensions in it are related by the linear and the circular method, which is what the diagram shows. The second, the general chart of products, is almost certainly the table below it.
 
 ### U-122
 
@@ -1046,6 +1050,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** क्षेत्र सभा समिति लघु उद्योगों और मध्यम उद्योगों के बारे में, से संबंधित उत्पादनों को सम्पन्न करेगा और ग्राम क्षेत्र समिति से मनोनीत ...
 - **English (as drafted):** "The district council committee will carry out the production concerning, and related to, small industries and medium industries, and the exchange-reserve committee nominated by the village-district committee will carry out its exchange."
 - **Issue:** the tiers named elsewhere are ग्राम सभा, ग्राम समूह सभा and क्षेत्र सभा; no "ग्राम क्षेत्र" body is named. It may be a slip for क्षेत्र समिति (the district committee, which the next sentence calls क्षेत्र विनिमय कोष समिति) or for ग्राम समूह समिति. Drafted literally. "के बारे में, से संबंधित" ("concerning, and related to") is also a doubled postposition, probably for "के बारे में अथवा से संबंधित".
+- **Review finding (30 December 2026, for the author to confirm):** "ग्राम क्षेत्र" is a named body after all: p. 126 names the ग्राम क्षेत्र सभा as the tier after the ग्राम समूह सभा. The committee is the district council's own (tier 5), the same body as the क्षेत्र सभा समिति of this sentence, not a slip. Suggested English: use one name, "the district council committee", for both.
 
 ### U-126
 
@@ -1073,7 +1078,8 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Page:** PDF 128 / p. 118 (chapter 8) — "it is, in sequence, the exposition of justice, dharma and truth"
 - **Hindi (opening):** उपयोगिता को हम पहले से ही स्पष्ट किए हैं। यह क्रम से न्याय, धर्म और सत्य प्रधानता सहज प्रकाशन है।
 - **English (as drafted):** "We have already made usefulness clear earlier. It is, in sequence, the exposition natural to the primacy of justice, dharma and truth."
-- **Issue:** यह should be usefulness, the only antecedent, but क्रम से ("in sequence") implies three items matched to justice, dharma and truth, presumably the triad usefulness, right-use and purposeful use named in the next sentence. P. 116 pairs that triad differently (usefulness with justice, right-use with resolution, purposeful use with authenticity). A word such as "सदुपयोगिता, प्रयोजनीयता" may be missing after उपयोगिता.
+- **Issue:** यह should be usefulness, the only antecedent, but क्रम से ("in sequence") implies three items matched to justice, dharma and truth, presumably the triad usefulness, right-use and purposeful use named in the next sentence. P. 116 gives the triad with the same pairing (usefulness with justice, right-use with resolution, purposeful use with authenticity). A word such as "सदुपयोगिता, प्रयोजनीयता" may be missing after उपयोगिता.
+- **Review finding (30 December 2026, for the author to confirm):** An earlier version of this entry said that p. 116 pairs the triad differently; that was a mistake. *Dharma* is resolution (KD, p. 4: "Dharma is all-round resolution"; MVD, p. 174: "dharma, i.e., resolution"), and p. 101 ranks the human, the deific human and the divine human as predominantly justice, *dharma* and truth. यह therefore stands for the triad, matched in sequence with justice, *dharma* and truth and, in the next sentence, with the family human, the orderliness human and the fully awakened (authentic) human.
 
 ### U-130
 
@@ -1172,6 +1178,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** समझा हुआ को समझाना, सीखा हुआ को सीखाना, एवं किया हुआ को करना ही सहायता का स्वरूप।
 - **English (as drafted):** "Making others understand what has been understood, teaching what has been learnt, and doing what has been done — this itself is the form of help."
 - **Issue:** the first two verbs are causative (समझाना, सिखाना: making others understand, teaching), but the third is the plain करना ("to do"). The parallel suggests करवाना/कराना ("enabling others to do what one has done"), so करना may be a misprint. The draft translates करना as printed.
+- **Review finding (30 December 2026, for the author to confirm):** करना is probably a misprint for कराना. *Manav Karm Darshan* prints the same formula twice with the causative (KD, p. 111: "किये हुए को कराना"; also p. 116). Suggested English: "Making others understand what has been understood, teaching what has been learnt, and getting others to do what one has done — this itself is the form of help."
 
 ### U-144
 
@@ -1200,6 +1207,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** गाँव की प्राकृतिक सम्पदा का (खनिज, वनस्पति) उसके अनुपात के रूप में उपयोग करेगी।
 - **English (as drafted):** "It will use the natural assets of the village (minerals, vegetation) in the form of their proportion."
 - **Issue:** "in the form of its proportion" lacks the standard of proportion. The parallel on p. 142 ("प्राकृतिक सम्पदा (खनिज, वनस्पति) का उसके उत्पादन के अनुपात में उपयोग") suggests that उत्पादन has dropped out: "in proportion to its production". The draft keeps the printed wording and does not supply the word.
+- **Review finding (30 December 2026, for the author to confirm):** The image prints the sentence as quoted. The full rule is on p. 142 ("उसके उत्पादन के अनुपात में"), so *Prosperity Economics and Right Use* rests on p. 142.
 
 ### U-148
 
