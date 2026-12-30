@@ -45,7 +45,8 @@ was sufficient to bind the bucket, deploy the Worker, and attach the route.
 - The Worker serves only exact manifest-listed public objects. All other
   `/References/*` requests pass through to GitHub Pages, which keeps retained files
   and repository control documents available.
-- Original third-party HTML snapshots are private. Cleaned Markdown remains in Git.
+- Original third-party HTML snapshots are private. Cleaned Markdown is kept in Git only for
+  a work whose licence lets us pass on copies.
   A derivative PDF is public only when the manifest records a redistribution basis.
 - Generated study/application HTML links to other studies' `.html` readers. Source
   citations link to R2 PDFs, retained Git PDFs, or the canonical publisher page as
@@ -117,8 +118,9 @@ Their exact URLs, object keys, hashes, sizes, licenses, and publication state ar
 
 Nine Stanford Encyclopedia of Philosophy entries link to SEP because its terms
 allow linking but not electronic redistribution. Poorvam and Carroll also link to
-their canonical pages pending a clear redistribution grant. Their cleaned Markdown
-is retained for review/build reproducibility; their generated PDFs are not served.
+their canonical pages, because no open licence is recorded for them. The cleaned
+Markdown of eight of these articles was public in Git until December 2026. It is
+removed, and `r2-artifacts.json` records a dated copy of each to check quotes against.
 
 Nine modern papers are linked only since the rights review of December 2026; the list is
 in [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md).
@@ -151,7 +153,7 @@ deterministically renderable PDFs. Their original HTML is stored only under the 
 archive prefix. The three cited SEP entries for natural-law ethics, theological
 voluntarism, and empirical moral psychology are canonical-link-only and have no local
 snapshot or derivative. Only the public-domain McTaggart derivative is in the public R2
-allowlist; the other eight retained derivatives link to their canonical publishers.
+allowlist. The other eight were removed in December 2026 and are linked only.
 
 For normalized derivatives, the cleaned Markdown and embedded fonts determine the
 content, while Chromium's PDF container encoding still varies by host operating system.

@@ -43,6 +43,23 @@ that our quotes and page numbers follow; `r2-artifacts.json` records its SHA-256
 | **Feynman 1964** | Feynman, R. P., Leighton, R. B., and Sands, M. "The Principle of Least Action." *The Feynman Lectures on Physics*, Vol. II, Ch. 19. | https://www.feynmanlectures.caltech.edu/II_19.html | None: not quoted or cited by page |
 | **Hashemi 2025** | Hashemi, A. "How to Understand Russellian Panpsychism." *Erkenntnis*, 90, 3747–3766. | https://doi.org/10.1007/s10670-024-00877-6 | None: not quoted or cited by page |
 
+## Web articles that we quote or cite closely, linked only
+
+The Stanford Encyclopedia of Philosophy does not permit electronic redistribution, and no
+open licence is recorded for the other two. The last column is a copy that does not change;
+`r2-artifacts.json` records its SHA-256.
+
+| Tag | Full reference | Original location | Copy used for checking |
+|-----|----------------|-------------------|------------------------|
+| **SEP Concept of the Aesthetic** | Shelley, J. "The Concept of the Aesthetic." *Stanford Encyclopedia of Philosophy*, Spring 2026 edition. | https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/ | The same. Later editions reword the sentence we quote |
+| **SEP Kant Aesthetics** | Ginsborg, H. "Kant's Aesthetics and Teleology." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/ | The same |
+| **SEP Definition of Art** | Adajian, T. "The Definition of Art." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/art-definition/ | The same |
+| **SEP Environmental Aesthetics** | Parsons, G., and Carlson, A. "Environmental Aesthetics." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/ | The same |
+| **SEP Aesthetics of the Everyday** | Saito, Y. "Aesthetics of the Everyday." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/ | The same |
+| **AV**, **SEP-AV** | Dalal, N. "Śaṅkara." *Stanford Encyclopedia of Philosophy*, Fall 2026 edition. | https://plato.stanford.edu/archives/fall2026/entries/shankara/ | The same |
+| **Poorvam Rasa** | Das, R., and Nandi, P. "Sādhāraṇīkaraṇa: An Underlying Process for Experiencing Rasa." *Poorvam International Journal of Creative Arts and Cultural Expressions*, 2026. | https://poorvam.com/article.php?slug=s-dh-ra-kara-a-underlying-process-for-experiencing-rasa | Web Archive capture of 17 April 2026 |
+| **Carroll 2010** | Carroll, S. "Energy Is Not Conserved." *Preposterous Universe* (blog), 22 February 2010. | https://www.preposterousuniverse.com/blog/2010/02/22/energy-is-not-conserved/ | Web Archive capture of 23 March 2026 |
+
 ## AI assistant research — external only
 
 | Tag | Full reference | Original location |

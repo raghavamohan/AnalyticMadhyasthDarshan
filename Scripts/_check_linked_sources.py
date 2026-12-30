@@ -248,8 +248,6 @@ def plan(data: dict, *, links: bool, today: datetime.date, get: Fetch) -> list[t
             url = row["source"]["urls"][0]
             jobs.append((url, lambda row=row, own=quotes[path]: check_recorded_work(row, own, today, get)))
             done.update(row["source"]["urls"])
-        elif target.get("storage") == "external-only-rights-review" and quotes[path.with_suffix(".md")]:
-            on_page[target["public_url"]] += quotes[path.with_suffix(".md")]
     for url, own in on_page.items():
         name = (own[0].attribution or "").lstrip("> -—")
         jobs.append((url, lambda url=url, name=name, own=own: check_quoted_page(url, name, own, get)))

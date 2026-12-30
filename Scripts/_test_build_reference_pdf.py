@@ -8,14 +8,14 @@ from pathlib import Path
 from _common import BASE
 from _build_reference_pdf import _display_path, render_html
 
-CANARY = BASE / "References/Comparative-Philosophy/AV-Shankara-Stanford-Encyclopedia.md"
+CANARY = BASE / "References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.md"
 
 
 def test_rendered_canary_is_safe_and_structured() -> None:
     rendered = render_html(CANARY)
     folded = rendered.casefold()
-    assert "<h1" in folded and "śaṅkara" in folded
-    assert "<h2" in folded and "bibliography" in folded
+    assert "<h1" in folded and "vivekananda" in folded
+    assert "<h2" in folded and "practical vedanta" in folded
     for forbidden in ("<script", "<iframe", "<form", "javascript:", " onclick="):
         assert forbidden not in folded
 

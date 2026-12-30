@@ -10,8 +10,8 @@ Audit of reference tags cited in `Studies/`. Earlier collection audit: 2026-09-0
 |-------|------------|--------|
 | [Aesthetics.pdf](../Studies/Aesthetics/Aesthetics.pdf) | MVD, JV, SB | present |
 | | TU, BU, BG, VC | present |
-| | SEP Concept of the Aesthetic, SEP Kant Aesthetics, SEP Definition of Art, SEP Environmental Aesthetics, SEP Aesthetics of the Everyday | present |
-| | Poorvam Rasa | present |
+| | SEP Concept of the Aesthetic, SEP Kant Aesthetics, SEP Definition of Art, SEP Environmental Aesthetics, SEP Aesthetics of the Everyday | external |
+| | Poorvam Rasa | external |
 | | Keating 2008, Mind and Creativity Rasa | external |
 | [Ethics-And-Morals-In-Human-Beings.pdf](../Studies/Ethics-And-Morals-In-Human-Beings/Ethics-And-Morals-In-Human-Beings.pdf) | MVD, SB, JV | present |
 | | SEP Theological Voluntarism, SEP Natural Law Ethics | external |
@@ -126,7 +126,7 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **BSB** / **BS** | [Advaita-Vedanta/BSB-Brahma-Sutra-Bhashya-Gambhirananda.pdf](https://analyticmadhyasthdarshan.org/References/Advaita-Vedanta/BSB-Brahma-Sutra-Bhashya-Gambhirananda.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence (BS tag), Spiritual-Practice-And-Realization |
 | **VC** | [Advaita-Vedanta/VC-Vivekachudamani-Madhavananda.pdf](https://analyticmadhyasthdarshan.org/References/Advaita-Vedanta/VC-Vivekachudamani-Madhavananda.pdf) | Why-Humans, Ethics-And-Morals, The-Ontology-of-Coexistence, Aesthetics, Knowledge-Knower, Nature-Of-Time, Spiritual-Practice-And-Realization |
 | **DDV** | [Advaita-Vedanta/DDV-Drig-Drishya-Viveka-Nikhilananda.pdf](https://analyticmadhyasthdarshan.org/References/Advaita-Vedanta/DDV-Drig-Drishya-Viveka-Nikhilananda.pdf) | Why-Humans, Knowledge-Knower, The-Ontology-of-Coexistence |
-| **AV** | [SEP entry](https://plato.stanford.edu/entries/shankara/) | How-To-Form |
+| **AV** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/shankara/) | How-To-Form |
 | **SV** | [Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/SV-Vivekananda-Practical-Vedanta.pdf) | How-To-Form |
 | **Bhattacharya** | [Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf](https://analyticmadhyasthdarshan.org/References/Comparative-Philosophy/Bhattacharya-Jeevan-And-Brain-Relationship.pdf) | (none — not currently cited by any study) |
 | **ATR** | [NOT-DOWNLOADED.md](NOT-DOWNLOADED.md) | How-To-Form |
@@ -148,11 +148,11 @@ For **MVD**, **SB**, and **JV**, the PDF is the file Studies must cite and that 
 | **Frankish 2016** | [Illusionism as a Theory of Consciousness](https://keithfrankish.com/eprints/Frankish_2016_Illusionism_as_a_theory_of_consciousness_eprint.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Limanowski and Blankenburg 2013** | [Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Limanowski-Blankenburg-2013-Minimal-Self-Models-Free-Energy-Principle.pdf) | Knowledge-Knower, The-Ontology-of-Coexistence |
 | **Melloni et al. 2025** / **COGITATE Consortium 2025** | [Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Melloni-et-al-2025-Adversarial-Testing-Consciousness-Theories.pdf) | Knowledge-Knower, Why-Humans, The-Ontology-of-Coexistence (COGITATE Consortium tag) |
-| **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/entries/aesthetics-of-everyday/) | Aesthetics |
+| **SEP Aesthetics of the Everyday** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/aesthetics-of-everyday/) | Aesthetics |
 | **SEP Concept of the Aesthetic** | [SEP entry](https://plato.stanford.edu/archives/spr2026/entries/aesthetic-concept/) | Aesthetics |
-| **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/entries/art-definition/) | Aesthetics |
-| **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/environmental-aesthetics/) | Aesthetics |
-| **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/entries/kant-aesthetics/) | Aesthetics |
+| **SEP Definition of Art** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/art-definition/) | Aesthetics |
+| **SEP Environmental Aesthetics** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/environmental-aesthetics/) | Aesthetics |
+| **SEP Kant Aesthetics** | [SEP entry](https://plato.stanford.edu/archives/fall2026/entries/kant-aesthetics/) | Aesthetics |
 | **SEP Moral Psychology** | [SEP entry](https://plato.stanford.edu/entries/moral-psych-emp/) | Ethics-And-Morals |
 | **Tufft et al. 2024** | [Modern-Philosophy/Tufft-et-al-2024-Flow-Active-Inference.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Tufft-et-al-2024-Flow-Active-Inference.pdf) | Knowledge-Knower |
 | **Whitehead 1929** | [Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf](https://analyticmadhyasthdarshan.org/References/Modern-Philosophy/Whitehead-1929-Process-and-Reality.pdf) | The-Ontology-of-Coexistence |

@@ -1015,7 +1015,8 @@ translation updates: [update-reference-translation](.agents/skills/update-refere
 1. Confirm that the licence lets us pass on copies: public domain, a Creative Commons
    licence, or the holder's written permission. A PDF that is free to read on an
    author's or university's page, or on arXiv under its own licence, does **not** give
-   that right; link to it instead (next section). Then add an entry to
+   that right; link to it instead (next section). The same holds for the text of a web
+   article, also as cleaned Markdown. Then add an entry to
    `Scripts/_reference_downloads.py`
 2. `python Scripts/_download_references.py --tag "<Tag>"`
 3. Point the study entry at `../References/...`; update `References/README.md`,
@@ -1037,13 +1038,15 @@ A quote from a linked work must stay as checkable as one from a stored work:
 1. Quote from a copy that anyone can open, and name the page of **that** copy. If the
    main link leads somewhere else (a DOI, a reprint), link the copy as well and say
    that the page numbers refer to it.
-2. For a PDF, record that copy in `References/r2-artifacts.json`: `storage:
+2. Record that copy in `References/r2-artifacts.json`: `storage:
    external-link-only`, its address in `source.urls`, its size and SHA-256, and the
    date in `linked.checked_on`. The file itself is never committed or published;
    `_quote_tool.py verify` fetches it into the ignored cache and refuses any other
    version.
-3. For a web page that keeps old editions (the Stanford Encyclopedia of Philosophy
-   does), link the dated edition we quote.
+3. For a web article, link the dated edition where the site keeps one (the Stanford
+   Encyclopedia of Philosophy does), and record it in the same way. Otherwise record a
+   Web Archive capture (`https://web.archive.org/web/<timestamp>id_/<address>`), which
+   does not change either.
 4. Work we cannot read in full is cited for what we did read, and never quoted.
 
 `_quote_tool.py verify` ends with a list of the quotes it could not check and fails
