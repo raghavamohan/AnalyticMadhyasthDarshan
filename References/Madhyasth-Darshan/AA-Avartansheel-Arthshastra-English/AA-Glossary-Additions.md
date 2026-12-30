@@ -143,7 +143,8 @@ participation** (matching Rakesh Gupta's JV p. 154 rendering and replacing "the 
 society" / "societal participation"), and समझदार परिवार (*samajhdar parivar*) = **wise
 family** (replacing "understanding family" / "understanding-endowed family"). `../MD-Mapping.xlsx`
 (row 650 updated, row 2311 appended), the KD glossary and its workbook, and the study
-glossary now record them.
+glossary now record them. The AA text follows them from 30 December 2026 (pp. 14, 27, 75,
+94, 114, 116, 120, each checked against the page image).
 
 ### Proposed in translation batches 1-9 (7–13 October 2026)
 
@@ -199,8 +200,8 @@ health-restraint and education-*sanskar*.
 | सजग, सतर्क, जागरूक | *sajag, satark, jagruk* | **vigilant**, **alert**, **aware** | chapter 9 | none | proposed | "Aware" may be confused with संचेतना = awareness. |
 | परिभाषा संहिता; आरोग्य शतक | *Paribhasha Samhita*; *Arogya Shatak* | ***Code of Definitions***; ***A Hundred Verses on Health*** | p. 151 (list of works) | none | proposed | English titles supplied for the publisher's list; no project precedent. |
 | शुभेच्छा | *shubhechha* | **good wish** | chapter 5 | MD: greeting | proposed | Follows MD's own definition; "greeting" does not fit the context. |
-| समाज गति | *samaj gati* | **social participation** | pp. 72, 75, 94, 114, 116 | JV p. 154: social participation; MD: societal participation | approved | Settled by the author on 16 October 2026, aligning with Rakesh Gupta's JV p. 154 rendering ("nourishment and protection of our body and social participation") and replacing "the motion of society" / "societal participation". |
-| समझदार परिवार | *samajhdar parivar* | **wise family** | pp. 27, 120; KD p. 115 | MD: समझदारी = understanding (notes: wisdom, probity) | approved | Settled by the author on 16 October 2026 ("use 'wise family' instead of 'understanding family'"). |
+| समाज गति | *samaj gati* | **social participation** | pp. 75, 94, 114, 116 | JV p. 154: social participation; MD: societal participation | approved | Settled by the author on 16 October 2026, aligning with Rakesh Gupta's JV p. 154 rendering ("nourishment and protection of our body and social participation") and replacing "the motion of society" / "societal participation". Applied in the AA text on 30 December 2026. On p. 94 the right-use definition's अखण्ड समाज गति, set in parallel with संस्कृति-सभ्यता गति, stays "the motion of undivided society" (undivided society + motion), as in the study. |
+| समझदार परिवार | *samajhdar parivar* | **wise family** | pp. 14, 27, 120; KD p. 115 | MD: समझदारी = understanding (notes: wisdom, probity) | approved | Settled by the author on 16 October 2026 ("use 'wise family' instead of 'understanding family'"). Applied in the AA text on 30 December 2026, including p. 14's समझदार परिवारगत उत्पादन कार्य ("the production work of the wise family", formerly "the family's production work as understanding people"). |
 
 ## Key terms for review
 

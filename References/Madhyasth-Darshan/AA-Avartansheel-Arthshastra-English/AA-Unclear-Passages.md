@@ -1058,7 +1058,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 
 - **Page:** PDF 126 / p. 116 (chapter 8) — what "are evidenced"
 - **Hindi (opening):** अर्थ प्रणाली का प्रयोजन भी हमें स्पष्ट हो चुका है कि शरीर पोषण, संरक्षण और समाज गति के अर्थ में ...
-- **English (as drafted):** "The purpose of the system of resources (*artha*) has also become clear to us: that they are evidenced in the sense of usefulness, right-use and purposeful use, in the sense of the nourishment and protection of the body and the motion of society."
+- **English (as drafted):** "The purpose of the system of resources (*artha*) has also become clear to us: that they are evidenced in the sense of usefulness, right-use and purposeful use, in the sense of the nourishment and protection of the body and social participation."
 - **Issue:** the plural verb प्रमाणित होते हैं has no expressed subject. Drafted as "they" (resources, from अर्थ प्रणाली). It could also be "needs" or "objects", both discussed nearby (p. 114: "सम्पूर्ण आवश्यकताएँ शरीर पोषण, संरक्षण और समाज गति में ही उपयोगी ..."), which would give "needs are evidenced ...".
 
 ### U-128

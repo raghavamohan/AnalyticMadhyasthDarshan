@@ -119,6 +119,8 @@ and Right Use*:
   replacing "the motion of society", "societal motion", and "societal participation".
   Row 650 in `MD-Mapping.xlsx` updated (old value kept in column F).
 - **समझदार परिवार = wise family**, replacing "understanding family" and
-  "understanding-endowed family" (KD p. 115; AA pp. 27, 120). Row 2311 appended to
+  "understanding-endowed family" (KD p. 115; AA pp. 14, 27, 120). Row 2311 appended to
   `MD-Mapping.xlsx`.
+- The AA text follows both from 30 December 2026. The AA page lists in rows 650 and
+  2311 were corrected then (p. 72 has no समाज गति; p. 75 and p. 14 were missing).
 
