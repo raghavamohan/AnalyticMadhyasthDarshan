@@ -135,6 +135,7 @@ const contributor = (() => {
   let account = '', storePromise, queue = Promise.resolve(), timer;
   let epoch = 0;
   let loadedAccount = ''; // The account whose drafts both forms now hold.
+  let switching = 0; // Drafts being opened by a button.
   const store = () => storePromise || (storePromise = AMDContributorDrafts.open().catch(error => { storePromise = null; throw error; }));
   const serial = action => { const next = queue.then(action); queue = next.catch(() => {}); return next; };
   const status = (kind, message) => { el(kind + '-draft-status').textContent = message; };
@@ -230,14 +231,25 @@ const contributor = (() => {
     const wanted = context(kind);
     return serial(async () => {
       const state = states[kind];
-      try { await save(kind, true); }
-      catch (error) { if (state.context) restoreContext(state.context); return false; }
+      try {
+        await save(kind, true);
+        // The form still shows this draft, so text typed during a save belongs to it. Opening
+        // the other draft empties the form, so save until nothing has changed.
+        while (state.context && state.dirty) await save(kind);
+      } catch (error) { if (state.context) restoreContext(state.context); return false; }
       epoch++;
       if (action) action(); else restoreContext(wanted);
       await restore(kind);
       syncUrl();
       return true;
     });
+  }
+  // Both forms stay locked while a button opens another draft, so that no text goes into the draft
+  // being left. A field that changes the draft must not lock them: Tab would lose its next field.
+  async function openDraft(kind, action) {
+    switching++; updateFormLock();
+    try { return await change(kind, action); }
+    finally { switching--; updateFormLock(); }
   }
   function syncUrl() {
     const url = new URL(location.href);
@@ -271,7 +283,7 @@ const contributor = (() => {
         open.type = 'button'; open.className = 'auth-btn';
         open.textContent = [row.context.slug || row.data.title || (row.context.kind === 'submit' ? 'Untitled draft' : 'Untitled proposal'), row.context.artifact, row.context.target === '__new__' ? row.context.file || 'New file' : row.context.target === 'new' ? '' : row.context.target, row.context.pr ? 'PR #' + row.context.pr : '', new Date(row.saved).toLocaleString()].filter(Boolean).join(' · ');
         open.onclick = async () => {
-          if (await change(row.context.kind, () => restoreContext(row.context))) {
+          if (await openDraft(row.context.kind, () => restoreContext(row.context))) {
             switchTab(row.context.kind === 'propose' ? 'propose' : 'submit', false); syncUrl();
           }
         };
@@ -407,7 +419,7 @@ const contributor = (() => {
         if (!data) continue;
         AMDContributorDrafts.validate(data);
         if (kind === 'submit' && !/^[A-Za-z0-9-]*$/.test(data.slug || '')) throw new Error('The older draft has an invalid study slug.');
-        if (!await change(kind, () => {
+        if (!await openDraft(kind, () => {
           if (kind === 'submit') restoreContext({kind,mode:data.isNew === false ? 'update' : 'new',slug:data.slug || '',artifact:'study',target:'',pr:''});
           else el('p-draft-id').value = crypto.randomUUID();
         })) return;
@@ -418,7 +430,7 @@ const contributor = (() => {
       el('recover-legacy-draft').hidden=true; await listDrafts();
     } catch(error) { el('saved-draft-list').textContent=error.message; }
   };
-  el('p-new-draft').onclick = () => change('propose', () => { el('p-draft-id').value = crypto.randomUUID(); }).then(syncUrl);
+  el('p-new-draft').onclick = () => openDraft('propose', () => { el('p-draft-id').value = crypto.randomUUID(); }).then(syncUrl);
   el('draft-import').onchange = async event => {
     const file = event.target.files?.[0]; if (!file || !account) return;
     try {
@@ -431,7 +443,7 @@ const contributor = (() => {
       if (ctx.kind === 'submit' && (!['new','update','revise'].includes(ctx.mode) || !['study','note','presentation','presenter'].includes(ctx.artifact) || !/^[A-Za-z0-9-]*$/.test(ctx.slug))) throw new Error('The backup has an invalid study context.');
       AMDContributorDrafts.validate(value.data);
       if (!confirm('Restore this backup into its draft workspace? The current saved version will be kept as a recovery copy.')) return;
-      if (!await change(ctx.kind, () => restoreContext(ctx))) return;
+      if (!await openDraft(ctx.kind, () => restoreContext(ctx))) return;
       if (states[ctx.kind].operation) throw new Error('Check the pending submission result before importing over this draft.');
       await serial(async () => { await save(ctx.kind,true); apply(ctx.kind, value.data); states[ctx.kind].dirty = true; await save(ctx.kind); });
       switchTab(ctx.kind, false); syncUrl();
@@ -453,7 +465,7 @@ const contributor = (() => {
     },
     setProposal(value) { if (states.submit.proposal !== String(value)) { states.submit.proposal = String(value); schedule('submit'); } },
     // True once the drafts of the signed-in account are in both forms, or could not be read.
-    get ready() { return Boolean(account) && loadedAccount === account && account === currentUser?.login?.toLowerCase(); },
+    get ready() { return Boolean(account) && !switching && loadedAccount === account && account === currentUser?.login?.toLowerCase(); },
     get fileName() { return states.submit.fileName; },
     set fileName(value) { states.submit.fileName = value; },
     get sourceSha() { return states.submit.source?.sha; },
