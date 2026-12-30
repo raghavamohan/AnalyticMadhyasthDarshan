@@ -41,7 +41,7 @@
     <text x="372" y="488" text-anchor="middle" font-size="20" font-weight="bold">Maintained social arrangements</text>
     <text x="372" y="514" text-anchor="middle" font-size="16">Family and wider institutions sustain recurring functions</text>
     <text x="372" y="540" text-anchor="middle" font-size="15">Education-sanskar &#183; Health-restraint &#183; Justice-security</text>
-    <text x="372" y="564" text-anchor="middle" font-size="15">Production-work &#183; Exchange-storage</text>
+    <text x="372" y="564" text-anchor="middle" font-size="15">Production &#183; Exchange-reserve</text>
     <path d="M706 528 H736 V355 H707" stroke="#526775" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow)"/>
     <text x="728" y="444" text-anchor="middle" transform="rotate(-90 728 444)" font-size="12">enables later episodes</text>
   </g>

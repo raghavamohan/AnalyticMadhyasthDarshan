@@ -1,6 +1,6 @@
 # Madhyasth Darshan Ontology: A Core Conceptual Map and Primary-Text Guide
 
-**Edited on:** December 25, 2026, 7:43 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 This study aid presents the core ontological architecture of Madhyasth Darshan as a single map. It is intended for repeated study: first follow the large structure in the figure, then use the numbered reading guide to locate each concept in the primary texts. The figure follows the shortest path from coexistence to humane fulfilment; a final classification key explicitly maps the value families, karma, terms for order and development, planes, human types, evaluative perspectives, social systems, and evidence standards that would overload one diagram.
 
@@ -296,8 +296,8 @@ The first three perspectives remain valid in their proper domains but cannot ser
 | Education–sanskar | Transmits right understanding and the disposition to live by it |
 | Justice–preservation | Fulfils relationships and protects humaneness |
 | Health–restraint | Maintains the bodily condition and discipline needed to evidence awakening |
-| Production–work | Produces more than assessed physical needs through labour and skill |
-| Exchange–storage | Organises exchange through labour value and maintains reserves for continuity |
+| Production | Produces more than assessed physical needs through labour and skill |
+| Exchange–reserve | Organises exchange through the value of labour and maintains reserves for continuity |
 
 The four goals describe widening evidence in person, family, society, and coexistence. The five social systems are the public structures that make this evidence continuous as humane tradition (§1.15).
 

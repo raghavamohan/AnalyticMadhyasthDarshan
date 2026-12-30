@@ -257,7 +257,7 @@ CHANNEL_NAMES = {
     "U01": "education-sanskar",
     "U02": "justice-security",
     "U03": "health-restraint",
-    "U04": "production-work",
+    "U04": "production",
     "U05": "exchange-reserve",
 }
 

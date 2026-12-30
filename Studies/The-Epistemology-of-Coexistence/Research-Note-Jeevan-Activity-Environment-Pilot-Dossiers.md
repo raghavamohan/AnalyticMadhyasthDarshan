@@ -2,7 +2,7 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 5:11 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
 **Status:** Internal research note (not a catalog entry). First completed use of the institution-neutral [activity-to-sphere dossier template](https://github.com/raghavamohan/AnalyticMadhyasthDarshan/blob/master/Studies/The-Epistemology-of-Coexistence/Research-Template-Jeevan-Activity-Environment-Dossier.md).
 
@@ -497,7 +497,7 @@ The result is a set of institutional requirements, not a settled institutional c
 
 ### 10.6 The five-function hypothesis is tested in Pass Four
 
-The proposed functions of education-*sanskar*, justice-security, health-restraint, production-work, and exchange-reserve must now be treated as a hypothesis about how derived spheres could be bundled. The pilot is too small and deliberately contrastive to confirm that exactly five bundles are exhaustive or irreducible. The full analysis must ask:
+The proposed functions of education-*sanskar*, justice-security, health-restraint, production, and exchange-reserve must now be treated as a hypothesis about how derived spheres could be bundled. The pilot is too small and deliberately contrastive to confirm that exactly five bundles are exhaustive or irreducible. The full analysis must ask:
 
 - whether every derived sphere is maintained by at least one function;
 - whether any function merely combines unrelated spheres for convenience;

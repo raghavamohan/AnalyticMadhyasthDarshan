@@ -2,9 +2,9 @@
 
 **Author:** [AnalyticMadhyasthDarshan.org](https://github.com/raghavamohan/AnalyticMadhyasthDarshan) — a group of people studying Madhyasth Darshan philosophy.
 
-**Edited on:** December 29, 2026, 7:49 AM IST
+**Edited on:** December 30, 2026, 8:57 PM IST
 
-This is the short version of [Axiology: Value Theory](Axiology-Value-Theory.html), condensed from the edition of December 29, 2026. The full study gives the sources, the comparisons, and the open problems in detail. The section numbers below open it at the matching place.
+This is the short version of [Axiology: Value Theory](Axiology-Value-Theory.html), condensed from the edition of December 30, 2026. The full study gives the sources, the comparisons, and the open problems in detail. The section numbers below open it at the matching place.
 
 ## The question
 
