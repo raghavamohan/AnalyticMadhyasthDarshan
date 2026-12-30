@@ -37,11 +37,15 @@ DEFAULT_IO_WORKERS = 8
 
 
 class ReleaseNotReady(ValueError):
-    """The deployment endpoint has not yet switched to the expected revision."""
+    """The endpoint, or one of its files, may not have switched to the expected release yet."""
 
 
 def audit_retry(operation, description: str):
-    """Allow bounded edge propagation without retrying corrupt content or access denial."""
+    """Allow bounded edge propagation; every attempt repeats the complete check.
+
+    Only ReleaseNotReady and transient network errors are retried. Other
+    failures, such as access denial, are raised at once.
+    """
     delays = (2, 4, 8, 10, 10)
     for attempt in range(len(delays) + 1):
         try:
@@ -332,11 +336,14 @@ def audit(base: str, root: Path, manifest: dict, *, origin_base: str | None = No
                             with audit_retry(lambda: urlopen(source, timeout=60), path + ' release origin') as original:
                                 expected = original.read()
                         if not managed_host or not edge_response_matches(path, body, record, expected):
-                            # Version activation and static binding propagation
-                            # may reach the same POP at different instants. Wait
-                            # only on our origin; every attempt still requires
-                            # complete matching bytes and eventually fails closed.
-                            if (urlsplit(base).hostname or '').endswith('.workers.dev'):
+                            # For a few seconds after activation the previous
+                            # Worker version still answers some requests. It
+                            # ignores ?r= under /References/ and returns its own
+                            # old bytes there, on our origin and on the public
+                            # host alike. Wait on both; every attempt still
+                            # requires complete matching bytes and eventually
+                            # fails closed.
+                            if managed_host or (urlsplit(base).hostname or '').endswith('.workers.dev'):
                                 raise ReleaseNotReady(f'Public checksum/size mismatch while assets propagate: {path}')
                             raise ValueError(f"Public checksum/size mismatch: {path}")
                         progress(f'Validated Cloudflare-managed response while preserving release content: {path}')
@@ -349,7 +356,13 @@ def audit(base: str, root: Path, manifest: dict, *, origin_base: str | None = No
     with ThreadPoolExecutor(max_workers=io_workers(total)) as executor:
         futures = [executor.submit(audit_one, item) for item in manifest["files"].items()]
         for index, future in enumerate(as_completed(futures), 1):
-            path = future.result()
+            try:
+                path = future.result()
+            except Exception:
+                # Do not let queued files, each with its own retries, delay the
+                # restoration of the previous release.
+                executor.shutdown(wait=False, cancel_futures=True)
+                raise
             if index == 1 or index % 25 == 0 or index == total:
                 progress(f'Audited URL {index}/{total} ({time.monotonic() - started:.0f}s): {path}')
     progress(f'Audited {total} release URLs at {base} in {time.monotonic() - started:.0f}s.')
