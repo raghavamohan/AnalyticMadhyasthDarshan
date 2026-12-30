@@ -170,6 +170,15 @@ compares page geometry, text and raster pixels and preserves tagged structure,
 bookmarks and annotations. Presentation smoke requires byte-identical slides
 **and** notes, with the exact LibreOffice renderer.
 
+The renderer's version, checksum and two download addresses are in
+`Scripts/presentation-pipeline.json`. The first address serves only the current
+release; the archive keeps every release. All deck jobs install it through
+`.github/actions/setup-presentation-renderer`, which uses a saved copy when there is
+one. `presentation-renderer-copy.yml` keeps that copy on `master`, where every pull
+request can read it, so an outage of the LibreOffice servers does not stop deck
+builds. To change the version, use a release that is still supported, compare every
+page of all decks with the published PDFs, and merge it apart from other changes.
+
 Historical reviewed-artifact recovery is bounded to the latest 100 closed PRs.
 Only same-repository PRs merged into master and ancestral to the intended source
 qualify. Changed consumed inputs skip old bundle downloads. Successful allowlisted

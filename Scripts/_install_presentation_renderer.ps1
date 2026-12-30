@@ -1,6 +1,7 @@
 param(
     [string]$Profile = "libreoffice-production",
-    [string]$CacheDirectory = ""
+    [string]$CacheDirectory = "",
+    [switch]$DownloadOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,8 +15,9 @@ if ($null -eq $renderer) {
 if ($renderer.engine -ne "libreoffice") {
     throw "Installer supports LibreOffice profiles only; $Profile uses $($renderer.engine)"
 }
-if (-not $renderer.installer.url -or -not $renderer.installer.sha256) {
-    throw "Renderer profile $Profile has no pinned installer URL/SHA-256"
+$urls = @(@($renderer.installer.url, $renderer.installer.archiveUrl) | Where-Object { $_ })
+if (-not $urls -or -not $renderer.installer.sha256) {
+    throw "Renderer profile $Profile has no pinned installer URLs/SHA-256"
 }
 
 if (-not $CacheDirectory) {
@@ -34,12 +36,41 @@ if (Test-Path -LiteralPath $installer) {
     }
 }
 if (-not (Test-Path -LiteralPath $installer)) {
-    Write-Host "Downloading pinned LibreOffice $($renderer.version) installer"
-    Invoke-WebRequest -UseBasicParsing -Uri $renderer.installer.url -OutFile $installer
+    # The first address redirects to a mirror and serves the current release only;
+    # the archive keeps every release. Try both twice: a second request can reach
+    # another mirror. The checksum decides what is accepted, not the address.
+    $ProgressPreference = "SilentlyContinue"
+    $partial = "$installer.partial"
+    $problems = @()
+    foreach ($url in $urls + $urls) {
+        Write-Host "Downloading pinned LibreOffice $($renderer.version) installer from $(([Uri]$url).Host)"
+        try {
+            Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $partial
+            $received = (Get-FileHash -Algorithm SHA256 -LiteralPath $partial).Hash.ToLowerInvariant()
+            if ($received -eq $expected) {
+                Move-Item -LiteralPath $partial -Destination $installer
+                break
+            }
+            $problems += "${url}: SHA-256 $received"
+        }
+        catch {
+            $problems += "${url}: $($_.Exception.Message)"
+        }
+        if (Test-Path -LiteralPath $partial) {
+            Remove-Item -LiteralPath $partial -Force
+        }
+    }
+    if (-not (Test-Path -LiteralPath $installer)) {
+        throw "No address served the pinned LibreOffice installer:`n$($problems -join "`n")"
+    }
 }
 $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
 if ($actual -ne $expected) {
     throw "LibreOffice installer SHA-256 mismatch: expected $expected, got $actual"
+}
+if ($DownloadOnly) {
+    Write-Host "Verified the LibreOffice $($renderer.version) installer; not installing it"
+    exit 0
 }
 
 $sofficeExe = Join-Path $env:ProgramFiles "LibreOffice\program\soffice.exe"

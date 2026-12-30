@@ -93,13 +93,8 @@ jobs:
       - uses: ./.github/actions/setup-study-env
         with:
           node: 'false'
-      - uses: actions/cache@v6
-        with:
-          path: ${{ runner.temp }}\presentation-renderers
-          key: presentation-renderer-${{ runner.os }}-${{ hashFiles('Scripts/presentation-pipeline.json') }}
       - name: Install exact production renderer
-        shell: pwsh
-        run: ./Scripts/_install_presentation_renderer.ps1 -Profile libreoffice-production -CacheDirectory "$env:RUNNER_TEMP\presentation-renderers"
+        uses: ./.github/actions/setup-presentation-renderer
       - name: Build and verify presentations
         shell: pwsh
         run: python Scripts/_build_presentations.py --changed-since "${{ inputs.base_sha }}" --profile libreoffice-production --output-root "$env:RUNNER_TEMP\presentation-review-pdfs"

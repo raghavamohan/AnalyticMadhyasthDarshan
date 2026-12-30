@@ -97,6 +97,7 @@ the implementation document above.
 
 | ID | Pri | Status | Remaining need |
 | --- | --- | --- | --- |
+| CI-RENDERER | P3 | later | LibreOffice 26.8, which builds the deck PDFs, gets fixes until June 2027 ([release plan](https://wiki.documentfoundation.org/ReleasePlan)). Before then move to the next supported release, as described in [CI.md](.github/CI.md#candidate-gates-and-rendering-environment). The previous version ran a month past its support because nothing recorded the date. |
 | CI-NOTIFY | P2 | partial | The `Portal notifications` workflow (`.github/workflows/portal-notify.yml`) failed at startup on every run from 22 to 29 December 2026, because GitHub now [blocks `pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target) in public repositories by default. No portal pull request merged in that time, so no email was missed. The workflow now uses `pull_request`. What is left: when the next portal pull request merges, check that its run logs `Notify response` with `"success":true`. |
 
 ## API
