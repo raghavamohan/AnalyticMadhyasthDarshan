@@ -7,6 +7,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/glossary.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://analyticmadhyasthdarshan.org/auth.md</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -103,6 +108,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/Five-Minute-Version-The-Ontology-of-Coexistence.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://analyticmadhyasthdarshan.org/Studies/The-Ontology-of-Coexistence/discussion.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -127,6 +138,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/Why-Humans-Are-Not-Just-Material/Five-Minute-Version-Why-Humans-Are-Not-Just-Material.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://analyticmadhyasthdarshan.org/Studies/Why-Humans-Are-Not-Just-Material/discussion.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -139,6 +156,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/Five-Minute-Version-The-Epistemology-of-Coexistence.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://analyticmadhyasthdarshan.org/Studies/The-Epistemology-of-Coexistence/discussion.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -149,6 +172,12 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/Five-Minute-Version-Axiology-Value-Theory.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://analyticmadhyasthdarshan.org/Studies/Axiology-Value-Theory/discussion.html</loc>
@@ -257,6 +286,12 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://analyticmadhyasthdarshan.org/Studies/How-Undivided-Society-Is-Established/Five-Minute-Version-How-Undivided-Society-Is-Established.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://analyticmadhyasthdarshan.org/Studies/How-Undivided-Society-Is-Established/discussion.html</loc>

@@ -21,6 +21,7 @@ from _study_catalog import (  # noqa: E402
 
 SITEMAP_PATH = BASE / "sitemap.xml"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+GLOSSARY_PAGE = "Studies/glossary.html"
 
 # Agent and API discovery documents. Omit lastmod so regenerations stay stable.
 DISCOVERY_PAGES = (
@@ -140,6 +141,10 @@ def collect_sitemap_entries() -> list[tuple[str, str | None, str | None, str | N
         priority="1.0",
     )
 
+    # The glossary carries no date of its own, so it has no lastmod.
+    if (BASE / GLOSSARY_PAGE).is_file():
+        add(GLOSSARY_PAGE, changefreq="monthly", priority="0.7")
+
     for path in DISCOVERY_PAGES:
         add(path, changefreq="monthly", priority="0.4")
 
@@ -163,6 +168,15 @@ def collect_sitemap_entries() -> list[tuple[str, str | None, str | None, str | N
                     lastmod=lastmod,
                     changefreq="monthly",
                     priority="0.8",
+                )
+
+            short_repo_path = html_repo_path.with_name(f"Five-Minute-Version-{row.slug}.html")
+            if short_repo_path.is_file():
+                add(
+                    short_repo_path.relative_to(BASE).as_posix(),
+                    lastmod=_lastmod_from_markdown(short_repo_path.with_suffix(".md")),
+                    changefreq="monthly",
+                    priority="0.7",
                 )
 
             discuss_site_path = _study_discussion_site_path(row.slug, table)
