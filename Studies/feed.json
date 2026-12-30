@@ -6,6 +6,27 @@
   "description": "Draft and released studies, newest Edited-on timestamp first. In-progress (ongoing) rows are omitted.",
   "items": [
     {
+      "id": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/",
+      "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html",
+      "title": "Prosperity Economics and Right Use",
+      "content_text": "Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation",
+      "tags": [
+        "topical",
+        "released"
+      ],
+      "date_modified": "2026-12-30T13:34:00+05:30",
+      "attachments": [
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf",
+          "mime_type": "application/pdf"
+        }
+      ]
+    },
+    {
       "id": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/",
       "url": "https://analyticmadhyasthdarshan.org/Studies/How-To-Form-Self-Sustaining-Organizations/How-To-Form-Self-Sustaining-Organizations.html",
       "title": "How to Form Self-Sustaining Organizations",
@@ -274,27 +295,6 @@
         },
         {
           "url": "https://analyticmadhyasthdarshan.org/Studies/Artificial-Intelligence-And-Coexistence/Artificial-Intelligence-And-Coexistence.pdf",
-          "mime_type": "application/pdf"
-        }
-      ]
-    },
-    {
-      "id": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/",
-      "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.html",
-      "title": "Prosperity Economics and Right Use",
-      "content_text": "Prosperity without accumulation: production, cyclical economics, right-use of wealth, and the limits of accumulation",
-      "tags": [
-        "topical",
-        "released"
-      ],
-      "date_modified": "2026-10-22T03:58:00+05:30",
-      "attachments": [
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.md",
-          "mime_type": "text/markdown"
-        },
-        {
-          "url": "https://analyticmadhyasthdarshan.org/Studies/Prosperity-Economics-And-Right-Use/Prosperity-Economics-And-Right-Use.pdf",
           "mime_type": "application/pdf"
         }
       ]
