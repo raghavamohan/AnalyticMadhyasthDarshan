@@ -11,7 +11,7 @@ the others.
 - Front-matter pages translated: **10 / 10** (first pass)
 - Body pages translated: **149 / 149** (first pass)
 - Trailing pages translated: **5 / 5** (first pass; PDF 160–164, logical pp. 150–154)
-- Body pages fidelity-reviewed against images: **0 / 149**
+- Body pages fidelity-reviewed against images: **125 / 149** (30 December 2026; printed pp. 1–10, 13–35, 41–42, 44–68, 70–84, 90–95, 101–102, 104–107, 110, 112–120 and 122–149, the pages cited by *Prosperity Economics and Right Use*)
 - Body pages independently second-reviewed: **0 / 149**
 
 Batches 1–3 were translated directly from the page images on 7 October 2026, and
@@ -19,8 +19,15 @@ batches 4–9 on 13 October 2026 by parallel translators working from a common b
 term sheet, then merged and harmonised (see
 [`AA-Translation-Term-Log.md`](AA-Translation-Term-Log.md)). Every batch was translated
 page by page from the images, with a targeted re-read of the densest sentences; the
-corrections to batches already committed are logged below. That is not a full
-fidelity review: every sentence still needs its clause-by-clause comparison. The
+corrections to batches already committed are logged below.
+
+On 30 December 2026 the 125 body pages cited by *Prosperity Economics and Right Use* and
+its technical note were compared with the page images clause by clause, by eight
+parallel reviewers who had not translated them in that session; each error they
+reported was checked again against the image before it was corrected. Nine errors were
+found, none of them on a defined term already decided by the author. The remaining
+pages (printed pp. 11–12, 36–40, 43, 69, 85–89, 96–100, 103, 108–109, 111 and 121), the front matter and
+the trailing pages still need this review. The
 structural inventory in the [README](README.md#structural-inventory) is not
 translation or review coverage.
 
@@ -53,6 +60,15 @@ translation or review coverage.
 | 13 Oct 2026 | PDF 24–125 / pp. 14–115 | Bare अस्तित्व दर्शन (without ज्ञान) was rendered "the darshan of existence" | Decided by the author: "the holistic view of existence", as in KD and MD. Changed in all 17 places (pp. 14, 15, 23, 38, 47 twice, 65, 66, 76, 82, 85 twice, 94, 95, 99, 108, 115), each checked against the page image; bare दर्शन beside it is unchanged | Raghava (author review) |
 | 30 Dec 2026 | PDF 24, 37, 85, 104, 124, 126, 130 / pp. 14, 27, 75, 94, 114, 116, 120 | The author's renderings of 16 October 2026 were recorded in the glossary but not yet applied to the text | समाज गति = social participation (pp. 75, 94, 114, 116; formerly "the motion of society"); समझदार परिवार = wise family (pp. 27, 120, formerly "understanding family"; p. 14, formerly "the family's production work as understanding people"). Each place checked against the page image; p. 72, listed earlier, has no समाज गति. On p. 94, अखण्ड समाज गति stays "the motion of undivided society" | Raghava (author decision); applied by Claude |
 | 30 Dec 2026 | PDF 104 / p. 94 | अखण्ड समाज गति, in the definition of right-use, was rendered "the motion of undivided society" | Decided by the author: "participation in undivided society". संस्कृति-सभ्यता गति, in parallel with it, stays "the motion of culture and civilisation" | Raghava (author decision) |
+| 30 Dec 2026 | PDF 42 / p. 32 | प्रयोग (sea waves) was rendered "applications" | "experiments with sea waves have also been started": the sentence contrasts them with river-fall plants already in use | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 51 / p. 41 | प्रयोग was rendered "applications" (twice) | "experiments": it refers back to the nuclear experiments of the same paragraph | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 85 / p. 75 | "Only" was attached to orderliness | ही follows समृद्धि के रूप में: "In the course of orderliness, all objects such as food are possible only as prosperity" | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 101 / p. 91 | "Service" was made the subject of four parallel statements | Four subjects restored: service as duty; orderliness as responsibility; production as need, usefulness and right-use; family behaviour as relationship, value and the rest | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 127 / p. 117 | "The science of profit-obsessed wealth" | "The profit-obsessed 'science of wealth'", the name p. 93 gives to profit-obsessed economics | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 146 / p. 136 | The service seemed to be taken by the washermen, barbers and repairers | They take the remuneration for the service they give | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 150 / p. 140 | मानवीय परंपरा was rendered "human tradition" | "humane tradition" | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 152 / p. 142 | विकास क्रम was rendered "the course of development" | "development progression" (MD) | Fidelity review for the economics study; checked against the image by Claude |
+| 30 Dec 2026 | PDF 156 / p. 146 | The person spreading the pollution was dropped | "If anyone is spreading in the environment pollution that is harmful to health, stopping it" (फैला रहा हो is transitive) | Fidelity review for the economics study; checked against the image by Claude |
 
 ## Review method
 
