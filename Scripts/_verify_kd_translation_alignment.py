@@ -57,6 +57,19 @@ EXPECTED_TERMS: list[tuple[str, str, list[str]]] = [
     ),
     ("सदुपयोग", "right-use", ["proper use", "good-use", "good use", "right use"]),
     (
+        "समाज गति",
+        "social participation",
+        [
+            "societal motion", "motion of society", "movement of society",
+            "societal participation",
+        ],
+    ),
+    (
+        "समझदार परिवार",
+        "wise family",
+        ["understanding family", "understanding-endowed family"],
+    ),
+    (
         "पदार्थावस्था / प्राणावस्था / जीवावस्था / ज्ञानावस्था",
         "material / biological / animal / knowledge order",
         [

@@ -113,6 +113,19 @@ Other differences observed on the two pages are recorded here as evidence for `R
 
 The manuscript saved at **December 25, 2026, 12:17 PM IST** has SHA-256 `f59293eea82dbfcab5044abefa57f7b48df7c64d8c37093af111317b3008e711`. The rebuilt English and bilingual PDFs have **182 and 364 pages** and use the same Georgia and Nirmala UI fonts as before. Apart from the edit time, their text differs from the previous PDFs only on printed pp. 58 and 96 and on the pages of the 13 October terminology decisions, which the previous PDFs did not yet contain (PDF position 11 and printed pp. 30, 69, 112, 148 and 149). Every English page matches its interleaved counterpart, and the Hindi pages are unchanged. The manifest records English SHA-256 `fa5c7350481528d3e7ce33c0972974e7991ca51f791b6774483d034f88fb7dba` and bilingual SHA-256 `d216815af5152f84aa3cd6a0fa9f123b3ba0436d78b1e9fccfa568fb76955b3d`.
 
+## Terminology on printed pp. 99 and 114–117 — 1 January 2027
+
+The author's decisions of 16 October 2026 (समाज गति = social participation; समझदार परिवार = wise family) were applied after reading the Hindi images of the five pages (PDF positions 124 and 139–142). These are terminology corrections, not completed page reviews, and the complete-review coverage recorded in `PENDING.md` is unchanged.
+
+| Passage | Accepted change and reason |
+| --- | --- |
+| pp. 99, 114, 115, 116, समाज गति | “The movement of society” (p. 99) and “societal motion” became **social participation**. |
+| p. 116, समाज गति अपने में अखण्ड समाज और सार्वभौम व्यवस्था का संयुक्त गति है | “Social participation (*samaj gati*) is in itself the combined motion (*gati*) of undivided society and universal system.” The transliterations keep visible that the Hindi explains one गति by another. |
+| pp. 116–117, हर परिवार से समाज गति में भागीदारी, योगदान | “Participation in societal motion” became “a share in social participation”, which avoids “participation in social participation” and keeps भागीदारी. |
+| pp. 115, 116, समझदार परिवार, समझदार समृद्ध परिवार | “Understanding-endowed family” became **wise family**; “wise, prosperous family” for the second. |
+
+The manuscript saved at **January 1, 2027, 10:25 AM IST** has SHA-256 `863c9e2f35f5e3b3a1e5ee980d3e08da8ca7ce5730898bbff38477fb2dbbbb62`. The rebuilt English and bilingual PDFs have **182 and 364 pages**. They were built on Linux, where Georgia and Nirmala UI are not available, with Gelasio (made to Georgia's letter widths) and Noto Sans Devanagari in their place; the next rebuild on Windows returns to the usual fonts. Apart from the edit time, their Latin-script text differs from the previous PDFs only on the five pages above. Every English page matches its interleaved counterpart, and the Hindi pages are unchanged. The manifest records English SHA-256 `f333bcc62406a9161e0daccf20dbbefd5115945bf9fcd6871ec24e90f125d98c` and bilingual SHA-256 `4ecb2a832d3950a1dd01e4d226421d5d9abb07eb393b383c638603247cfbd8c3`.
+
 ## Scope boundary
 
 The full translated body has received a chapter-by-chapter editorial pass and deterministic terminology checks. The page list above identifies passages that have additionally received sentence-level source-image comparison; it should not be read as a claim that every sentence on all 153 printed body pages has received an independent second source-image review.

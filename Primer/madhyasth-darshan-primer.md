@@ -934,8 +934,8 @@ Modern schooling often treats work with the hands ("vocational training") as inf
 - Second, through **inward reflection (*pratyavartan*)**, the feedback of that disciplined, purposeful action reflects back into *jeevan*, sharpening observation, steadying attention, and strengthening the harmony among *mun, vritti,* and *chitta*.
 
 The treatise distinguishes **three progressive tiers of productive competence** cultivated through education (*AA* pp. 48–49):
-1. **Skill (*kushalata*):** Mastering the basic physical operations of a craft so that one can produce a useful article reliably.
-2. **Proficiency (*nipunata*):** Understanding the underlying material principles, maintaining tools, adapting to varied conditions, and joining usefulness with aesthetic refinement (*upayogita* + *kala*).
+1. **Skill (*nipunata*):** Mastering the basic physical operations of a craft so that one can produce a useful article reliably.
+2. **Proficiency (*kushalata*):** Understanding the underlying material principles, maintaining tools, adapting to varied conditions, and joining usefulness with aesthetic refinement (*upayogita* + *kala*).
 3. **Scholarliness / Mastery (*panditya*):** Complete comprehension of the field—uniting *gyan, vivek,* and *vigyan* so that the practitioner can innovate original methods (*maulikta*) and **teach the craft clearly to the next generation**.
 
 Furthermore, *Avartansheel Arthshastra* (*AA* p. 131) recommends that every young person be educated to proficiency in **more than one productive occupation**—for example, combining agricultural or food-processing competence with a workshop craft such as carpentry, metalwork, or garment-making. Why? Because a person who commands both humane understanding and multiple productive skills is permanently free from occupational fear: wherever they live, they know with certainty that their hands and mind can generate prosperity for their family and useful service for their community.
@@ -946,13 +946,13 @@ By late afternoon, the solar seasoning box is assembled and its airflow tested w
 
 Standing beside the box he helped build, Kabir explains clearly how dark metal absorbs solar warmth, why heated air rises through the stacked timber planks to draw moisture out, and why seasoning wood slowly in the sun makes furniture last for decades without splitting or wasting trees. When the younger girl asks a question about the vent flap, Kabir lets her move the slide herself and watches patiently until she sees how it works.
 
-Look at what has happened in a single day. A boy who arrived in the morning bruised by competitive ranking has grasped a scientific principle (*vigyan*) within its human and ecological purpose (*vivek* and *gyan*), experienced the confidence of his own hands (*kushalata*), and begun passing that understanding on to a younger learner with patience (*daya*). That is the unmistakable sign of *shiksha–sanskar*: learning that has become the learner's own living capacity.
+Look at what has happened in a single day. A boy who arrived in the morning bruised by competitive ranking has grasped a scientific principle (*vigyan*) within its human and ecological purpose (*vivek* and *gyan*), experienced the confidence of his own hands (*nipunata*), and begun passing that understanding on to a younger learner with patience (*daya*). That is the unmistakable sign of *shiksha–sanskar*: learning that has become the learner's own living capacity.
 
 **Questions to sit with**
 
 1. Contrast an educational setting that cultivates **humane dispositions (*su-sanskar*)** with one that unintentionally cultivates **inhumane dispositions (*ku-sanskar*)**. How does each affect a student's relationship with peers and with productive work?
 2. Take any skill or field you know well and identify its **knowledge (*gyan*)**, **wisdom (*vivek*)**, and **science (*vigyan*)** components. What goes wrong when *vigyan* is taught in isolation from the other two?
-3. How does learning a tangible productive craft through **skill (*kushalata*)**, **proficiency (*nipunata*)**, and **mastery (*panditya*)**—and learning more than one occupation—transform a young person's confidence about livelihood?
+3. How does learning a tangible productive craft through **skill (*nipunata*)**, **proficiency (*kushalata*)**, and **mastery (*panditya*)**—and learning more than one occupation—transform a young person's confidence about livelihood?
 
 ## 14. Beauty in What We Make and How We Live
 
@@ -1078,7 +1078,7 @@ Madhyasth Darshan answers that human cooperation becomes both joyful and resilie
 
 In an ordinary division of labour, a manager slices a job into narrow fragments and tells each worker to repeat their fragment for a wage. If one person is absent or a situation changes, no one understands the whole, and responsibility evaporates into "that isn't my department."
 
-**Complementarity (*purakta*)** begins from a shared comprehension of the whole purpose. Different members bring distinct levels of **skill (*kushalata*)**, **proficiency (*nipunata*)**, and **scholarly or organizational insight (*panditya*)** (*MVD* p. 251; *AA* pp. 66, 76), and their roles are arranged so that each person's contribution enables the others to succeed and grow.
+**Complementarity (*purakta*)** begins from a shared comprehension of the whole purpose. Different members bring distinct levels of **skill (*nipunata*)**, **proficiency (*kushalata*)**, and **scholarly or organizational insight (*panditya*)** (*MVD* p. 251; *AA* pp. 66, 76), and their roles are arranged so that each person's contribution enables the others to succeed and grow.
 
 In Chapter 9 we met the sixth of the seven human relationships: the **colleague–coworker relationship (*sathi–sahyogi sambandh*)** (*MVD* pp. 251–252). In a cooperative undertaking:
 
@@ -1176,7 +1176,7 @@ How do goods move from producers to users without profiteering middlemen? *Avart
 - **Inside the family (*parivar*), sharing is governed by assessed need (*avashyakta*) and relationship:** Kamala, Anu, Meera, and Ravi do not charge one another for meals or care; every member contributes according to capacity and receives according to genuine need.
 - **Between families and villages, exchange (*vinimay*) is governed by equal value of labour (*shram mulya*):** when a farming family brings grain and oilseeds to the village **exchange-reserve (*vinimay kosh*)** and draws woven cloth, seasoned furniture, or pump repairs in return, the exchange is measured not by speculative scarcity or hoarding, but by the **human labour invested** in producing each item.
 
-How do the villages compare an hour of farming, an hour of weaving, and an hour of precision joinery? In *Avartansheel Arthshastra* (*AA* pp. 66, 76, 119, 145), **labour value (*shram mulya*)** is evaluated openly by the producers' committees across five concrete factors: the **skill (*kushalata*)** and **proficiency (*nipunata*)** required, the **pace and intensity of work (*karya-gati*)**, the **time invested**, and the **tools and materials consumed**.
+How do the villages compare an hour of farming, an hour of weaving, and an hour of precision joinery? In *Avartansheel Arthshastra* (*AA* pp. 66, 76, 119, 145), **labour value (*shram mulya*)** is evaluated openly by the producers' committees across five concrete factors: the **skill (*nipunata*)** and **proficiency (*kushalata*)** required, the **pace and intensity of work (*karya-gati*)**, the **time invested**, and the **tools and materials consumed**.
 
 Because the **exchange-reserve (*vinimay kosh*)** records credits and debits in transparent symbolic accounting units (*prateek mudra*) backed directly by real goods in the storehouse, **exploitative profit (*labha*)**—taking more value than the labour contributed—disappears (*AA* pp. 136–138). Both the hillside grain-growers and Ravi and Meera's craft cooperative receive full value for their labour, while a shared community buffer covers families facing temporary illness, disability, or crop loss.
 
@@ -1513,7 +1513,7 @@ These entries return you to explanations in the chapters. Read a term together w
 
 **Shram mulya; vinimay kosh.** **Value of labour (*shram mulya*)**—evaluated across skill, proficiency, pace, time, and means—and the cooperative **exchange-reserve (*vinimay kosh*)** through which families and villages exchange goods directly without exploitative profit (*labha*, *AA* pp. 66, 76, 119, 136–138, 145). See Chapters 12 and 17.
 
-**Kushalata, nipunata, panditya.** **Skill (*kushalata*)** in reliably producing a useful object, **proficiency (*nipunata*)** in uniting usefulness with aesthetic refinement and teachability, and **scholarly comprehension (*panditya*)** of the whole system of knowledge and orderliness (*AA* pp. 66, 76; *MVD* p. 251). See Chapters 13, 14, 16, and 17.
+**Nipunata, kushalata, panditya.** **Skill (*nipunata*)** in reliably producing a useful object, **proficiency (*kushalata*)** in uniting usefulness with aesthetic refinement and teachability, and **scholarly comprehension (*panditya*)** of the whole system of knowledge and orderliness (*AA* pp. 66, 76; *MVD* p. 251). See Chapters 13, 14, 16, and 17.
 
 **Maulikta; puraskar.** **Originality (*maulikta*)** in scientific or technical discovery, honoured publicly with an **award (*puraskar*)** while the discovery itself is shared openly in the educational commons rather than locked behind patents (*AA* pp. 56–58, 140, 144). See Chapter 15.
 
@@ -1722,13 +1722,13 @@ Ravi and Meera's annual household needs-and-reserves inventory (`E12`) shows how
 
 `MVD` p. 257 supplies the three steps of study (*shravan, manan, arth-bodh*); p. 88 connects study (*adhyayan*), experiment and practice (*prayog aur abhyas*), and realisation with evidence (*anubhav aur praman*). Pages 127 and 170 define the triad of **knowledge (*gyan*)**, **wisdom (*vivek*)**, and **science (*vigyan*)**; pp. 90, 94, 179, and 217–218 explain *sanskar* (*su-sanskar* and *ku-sanskar*).
 
-In *Avartansheel Arthshastra* (`AA` pp. 55–58, 66, 76) and `JV` printed pp. 138–139 (PDF pp. 139–140), Nagraj emphasises that humane education (*shiksha–sanskar*) must unite **understanding of values (*mulya-shiksha*)** with **productive vocational competence (*kushalata* and *nipunata*)**, accompanied by **scholarly comprehension (*panditya*)**—so that no graduate leaves school with an entitled "ruling mindset" (*shasak vritti*) that looks down on physical labour (*AA` p. 107). For the three teaching helps (*daya, kripa, karuna*), see `MVD` pp. 60–61, 333–334. Iqbal and Meera's joint mentoring of Leela and Anu (`E13`) illustrates this integrated pedagogy.
+In *Avartansheel Arthshastra* (`AA` pp. 55–58, 66, 76) and `JV` printed pp. 138–139 (PDF pp. 139–140), Nagraj emphasises that humane education (*shiksha–sanskar*) must unite **understanding of values (*mulya-shiksha*)** with **productive vocational competence (*nipunata* and *kushalata*)**, accompanied by **scholarly comprehension (*panditya*)**—so that no graduate leaves school with an entitled "ruling mindset" (*shasak vritti*) that looks down on physical labour (*AA` p. 107). For the three teaching helps (*daya, kripa, karuna*), see `MVD` pp. 60–61, 333–334. Iqbal and Meera's joint mentoring of Leela and Anu (`E13`) illustrates this integrated pedagogy.
 
 ### Chapter 14 — Beauty in What We Make and How We Live
 
 The two object values—**usefulness (*upayogita*)** and **artistic or aesthetic refinement (*kala*)**—complete the thirty-value inventory (`PS` printed pp. 151, 154; `JV` printed pp. 136–137 [PDF pp. 137–138]; `MVD` pp. 56–57, 66, 324, 330).
 
-In *Avartansheel Arthshastra* (`AA` pp. 66, 76, 119), Nagraj shows how **skill (*kushalata*)** establishes usefulness (*upayogita*) in natural materials, while **proficiency (*nipunata*)** unites usefulness with **aesthetic refinement (*kala*)**—and contrasts durable, repairable craft with the ecological and human waste of cosmetic obsolescence driven by profit mania (*labhonmad*). Designing and making Kamala's ergonomic ceramic cup, wooden dining chair, and clear community notice (`E14` / `E15`) illustrates how *upayogita* and *kala* meet in objects and in daily conduct.
+In *Avartansheel Arthshastra* (`AA` pp. 66, 76, 119), Nagraj shows how **skill (*nipunata*)** establishes usefulness (*upayogita*) in natural materials, while **proficiency (*kushalata*)** unites usefulness with **aesthetic refinement (*kala*)**—and contrasts durable, repairable craft with the ecological and human waste of cosmetic obsolescence driven by profit mania (*labhonmad*). Designing and making Kamala's ergonomic ceramic cup, wooden dining chair, and clear community notice (`E14` / `E15`) illustrates how *upayogita* and *kala* meet in objects and in daily conduct.
 
 ### Chapter 15 — Science and Technology with a Human Purpose
 
@@ -1744,7 +1744,7 @@ The neighbourhood solar-assisted water installation and Iqbal and Meera's openly
 
 ### Chapter 16 — Working Together with a Shared Purpose
 
-`MVD` pp. 244–254 and 331–341 ground the chapter's account of cooperative organisation in **complementarity (*purakta*)**, the **colleague–coworker relationship (*sathi–sahyogi sambandh*, pp. 251–252)**, and the four steps of **justice (*nyaya*, pp. 311, 336)**. Pages 260–261 connect education, justice, production, exchange, and health within shared work, and *Avartansheel Arthshastra* (`AA`), pp. 66, 76, and 107, connects differing levels of skill (*kushalata*), proficiency (*nipunata*), and insight (*panditya*) with shared productive responsibility and **self-governance (*swa-shasan*)**.
+`MVD` pp. 244–254 and 331–341 ground the chapter's account of cooperative organisation in **complementarity (*purakta*)**, the **colleague–coworker relationship (*sathi–sahyogi sambandh*, pp. 251–252)**, and the four steps of **justice (*nyaya*, pp. 311, 336)**. Pages 260–261 connect education, justice, production, exchange, and health within shared work, and *Avartansheel Arthshastra* (`AA`), pp. 66, 76, and 107, connects differing levels of skill (*nipunata*), proficiency (*kushalata*), and insight (*panditya*) with shared productive responsibility and **self-governance (*swa-shasan*)**.
 
 The two-week illness of the senior coordinator Harish in the six-person Craft and Repair Cooperative and the structured mentoring of Leela (`E17`) illustrate how a team moves from fragile dependency on one person's memory to resilient, self-governed complementarity.
 
