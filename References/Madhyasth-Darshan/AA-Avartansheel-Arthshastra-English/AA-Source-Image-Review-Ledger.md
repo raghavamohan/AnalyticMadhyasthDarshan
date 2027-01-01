@@ -11,7 +11,8 @@ the others.
 - Front-matter pages translated: **10 / 10** (first pass)
 - Body pages translated: **149 / 149** (first pass)
 - Trailing pages translated: **5 / 5** (first pass; PDF 160–164, logical pp. 150–154)
-- Body pages fidelity-reviewed against images: **125 / 149** (30 December 2026; printed pp. 1–10, 13–35, 41–42, 44–68, 70–84, 90–95, 101–102, 104–107, 110, 112–120 and 122–149, the pages cited by *Prosperity Economics and Right Use*)
+- Body pages fidelity-reviewed against images: **149 / 149** (125 pages on 30 December 2026; the other 24 on 1 January 2027)
+- Front-matter and trailing pages fidelity-reviewed: **0 / 15**
 - Body pages independently second-reviewed: **0 / 149**
 
 Batches 1–3 were translated directly from the page images on 7 October 2026, and
@@ -25,9 +26,16 @@ On 30 December 2026 the 125 body pages cited by *Prosperity Economics and Right 
 its technical note were compared with the page images clause by clause, by eight
 parallel reviewers who had not translated them in that session; each error they
 reported was checked again against the image before it was corrected. Nine errors were
-found, none of them on a defined term already decided by the author. The remaining
-pages (printed pp. 11–12, 36–40, 43, 69, 85–89, 96–100, 103, 108–109, 111 and 121), the front matter and
-the trailing pages still need this review. The
+found, none of them on a defined term already decided by the author.
+
+On 1 January 2027 the remaining 24 body pages (printed pp. 11–12, 36–40, 43, 69, 85–89,
+96–100, 103, 108–109, 111 and 121) were compared with the page images clause by clause by
+one reviewer. The corrections are logged below, and eight unclear passages on these pages
+received a review finding for the author; all entries stay open. One observation is left
+for the author: on p. 12 the wording supplied on 13 October 2026 has no counterpart for
+"और विवेक का तात्पर्य प्रयोजन सम्मत होने से है" ("and wisdom means being consistent with
+purpose"), the second half of the first bold sentence. The front matter (10 pages) and the
+trailing pages (5) still need this review. The
 structural inventory in the [README](README.md#structural-inventory) is not
 translation or review coverage.
 
@@ -36,14 +44,14 @@ translation or review coverage.
 | Batch | PDF pages | Printed pages | Translation | Fidelity review | Second review | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | 1-10 | front matter | first pass, 7 Oct 2026 | pending | pending | Title page, imprint, *vikalp* (i)-(v), contents; PDF pp. 8 and 10 blank. The *vikalp* is close to KD's; KD wording was reused only where the Hindi matches, and AA's differences (the fourth question, the सत्यापन heading, the item 3 list) were translated afresh. |
-| 2 | 11-18 | 1-8 | first pass, 7 Oct 2026 | pending | pending | Chapter 1. Bold passages on pp. 4-7 kept as bold. |
-| 3 | 19-34 | 9-24 | first pass, 7 Oct 2026 | pending | pending | Chapter 2. Bold passages kept as bold, including those that run across page breaks (pp. 18-19, 23-24). Even-page running heads (मध्यस्थ दर्शन सहअस्तित्ववाद ...) are not translated. Closing formula and ornament on p. 24. |
-| 4 | 35-53 | 25-43 | first pass, 13 Oct 2026 | pending | pending | Chapter 3. Key definitions on pp. 25–26; sub-headings on pp. 30 and 34; atom and energy vocabulary on pp. 30–41. 21 unclear passages. |
-| 5 | 54-77 | 44-67 | first pass, 13 Oct 2026 | pending | pending | Chapter 4. Four bold passages cross page breaks. 30 unclear passages. |
-| 6 | 78-105 | 68-95 | first pass, 13 Oct 2026 | pending | pending | Chapter 5. Sub-heading and definitions of usefulness, right-use and purposeful use on p. 94. 30 unclear passages. |
-| 7 | 106-119 | 96-109 | first pass, 13 Oct 2026 | pending | pending | Chapters 6–7. Five-column table on p. 101; two-block depiction on p. 102; the humane-constitution diagram on p. 109 as a translator's note and table. 16 unclear passages. |
-| 8 | 120-131, 160-164 | 110-121, trailing | first pass, 13 Oct 2026 | pending | pending | Chapter 8 and the trailing pages. The five-dimensions diagram and the aspirations chart on p. 112 as translator's notes and tables. The running heads on pp. 111–121 misprint "(अध्याय – 9)". Publisher's list of works (PDF 161) with transliterated and English titles. 15 unclear passages. |
-| 9 | 132-159 | 122-149 | first pass, 13 Oct 2026 | pending | pending | Chapter 9. Numbered schemes kept as printed; values table on p. 141; closing verse on p. 149. 17 unclear passages. |
+| 2 | 11-18 | 1-8 | first pass, 7 Oct 2026 | done, 30 Dec 2026 | pending | Chapter 1. Bold passages on pp. 4-7 kept as bold. |
+| 3 | 19-34 | 9-24 | first pass, 7 Oct 2026 | done, 30 Dec 2026–1 Jan 2027 | pending | Chapter 2. Bold passages kept as bold, including those that run across page breaks (pp. 18-19, 23-24). Even-page running heads (मध्यस्थ दर्शन सहअस्तित्ववाद ...) are not translated. Closing formula and ornament on p. 24. |
+| 4 | 35-53 | 25-43 | first pass, 13 Oct 2026 | done, 30 Dec 2026–1 Jan 2027 | pending | Chapter 3. Key definitions on pp. 25–26; sub-headings on pp. 30 and 34; atom and energy vocabulary on pp. 30–41. 21 unclear passages. |
+| 5 | 54-77 | 44-67 | first pass, 13 Oct 2026 | done, 30 Dec 2026 | pending | Chapter 4. Four bold passages cross page breaks. 30 unclear passages. |
+| 6 | 78-105 | 68-95 | first pass, 13 Oct 2026 | done, 30 Dec 2026–1 Jan 2027 | pending | Chapter 5. Sub-heading and definitions of usefulness, right-use and purposeful use on p. 94. 30 unclear passages. |
+| 7 | 106-119 | 96-109 | first pass, 13 Oct 2026 | done, 30 Dec 2026–1 Jan 2027 | pending | Chapters 6–7. Five-column table on p. 101; two-block depiction on p. 102; the humane-constitution diagram on p. 109 as a translator's note and table. 16 unclear passages. |
+| 8 | 120-131, 160-164 | 110-121, trailing | first pass, 13 Oct 2026 | body done, 30 Dec 2026–1 Jan 2027; trailing pending | pending | Chapter 8 and the trailing pages. The five-dimensions diagram and the aspirations chart on p. 112 as translator's notes and tables. The running heads on pp. 111–121 misprint "(अध्याय – 9)". Publisher's list of works (PDF 161) with transliterated and English titles. 15 unclear passages. |
+| 9 | 132-159 | 122-149 | first pass, 13 Oct 2026 | done, 30 Dec 2026 | pending | Chapter 9. Numbered schemes kept as printed; values table on p. 141; closing verse on p. 149. 17 unclear passages. |
 
 ## Correction log
 
@@ -69,6 +77,15 @@ translation or review coverage.
 | 30 Dec 2026 | PDF 150 / p. 140 | मानवीय परंपरा was rendered "human tradition" | "humane tradition" | Fidelity review for the economics study; checked against the image by Claude |
 | 30 Dec 2026 | PDF 152 / p. 142 | विकास क्रम was rendered "the course of development" | "development progression" (MD) | Fidelity review for the economics study; checked against the image by Claude |
 | 30 Dec 2026 | PDF 156 / p. 146 | The person spreading the pollution was dropped | "If anyone is spreading in the environment pollution that is harmful to health, stopping it" (फैला रहा हो is transitive) | Fidelity review for the economics study; checked against the image by Claude |
+| 1 Jan 2027 | PDF 21 / p. 11 | नित्य वर्तमान रूपी was attached to the contemplation | It describes coexistence: "human-centric contemplation based on coexistence, which is eternally present" | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 21 / p. 11 | "This is because:-" | The Hindi has only "यह :-"; now "This is as follows:-" | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 22, 43, 44, 79, 113 / pp. 12, 33, 34, 69, 103 | प्रयोग was rendered "application" | "experiment(s)": MD row 647 has experimentation, and the sense is trying out (sunlight setting wood alight, p. 33; weighing, p. 34; beside प्रयोगशील, "experimental", p. 69). "Application" stays where the word means use (pp. 5, 10, 26, 63, 77, 83, 124) | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 96 / p. 86 | Resolution was cut off from prosperity, fearlessness and coexistence | The four are one set, and पूर्वक governs humane conduct and thought: "through humane conduct and thought, the realisation of resolution, prosperity, fearlessness and coexistence" | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 96 / p. 86 | रहस्यमयी was rendered "mystical" | "mysterious" (MD; as on p. 11) | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 98 / p. 88 | ही was dropped in a bold sentence | "it is existence-based human-centric contemplation that is presented" | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 99 / p. 89 | शरीर को छोड़कर was rendered "apart from the body" | "on leaving the body"; AVD p. 121 says the same of gods, goddesses and ghosts ("after leaving the body") | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 110 / p. 100 | The definition of trust was reversed | सुख, शांति, संतोष, आनंद का नाम ही विश्वास है: "Trust is precisely the name of happiness, peace, contentment and bliss" | Claude (fidelity review) |
+| 1 Jan 2027 | PDF 113 / p. 103 | अनुसंधान was rendered "research" | "exploration" (MD; as elsewhere in the text) | Claude (fidelity review) |
 
 ## Review method
 

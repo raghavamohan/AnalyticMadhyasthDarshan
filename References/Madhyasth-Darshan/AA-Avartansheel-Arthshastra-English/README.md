@@ -6,9 +6,10 @@ follows the working method established in `../KD-Karm-Darshan-English/` and the
 setup already made for `../MSM-Manav-Sanchetnavadi-Manovigyan-English/`.
 
 **Current status:** the whole book (PDF pp. 1-164) exists as a first-pass translation
-in [`AA-Avartansheel-Arthshastra-English.md`](AA-Avartansheel-Arthshastra-English.md),
-not yet fidelity-reviewed. The author's review began on 13 October 2026; passages whose
-Hindi structure is unclear are listed in [`AA-Unclear-Passages.md`](AA-Unclear-Passages.md). For review, read the side-by-side
+in [`AA-Avartansheel-Arthshastra-English.md`](AA-Avartansheel-Arthshastra-English.md).
+All 149 body pages have been compared with the page images (fidelity review, 30 December
+2026 and 1 January 2027); the front matter and the trailing pages have not. The author's
+review began on 13 October 2026; passages whose Hindi structure is unclear are listed in [`AA-Unclear-Passages.md`](AA-Unclear-Passages.md). For review, read the side-by-side
 [`AA-Avartansheel-Arthshastra-Hindi-English.pdf`](AA-Avartansheel-Arthshastra-Hindi-English.pdf)
 (Hindi page left, English right); rebuild it after every manuscript change. This
 is a machine-assisted working translation, not a published translation; verify

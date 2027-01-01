@@ -403,6 +403,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** अर्थात् पदार्थावस्था-प्राणावस्था, रासायनिक-भौतिक स्वरूप है।
 - **English (as drafted):** "That is, the material order and the biological order are the chemical-physical form."
 - **Issue:** the pairing may be respective in reverse order (material order = physical form, biological order = chemical form), which the surrounding text supports, or the two orders together may be called chemical-physical. "अर्थात्" also does not follow clearly from the preceding sentence about understanding.
+- **Review finding (1 January 2027, for the author to confirm):** Page 40 supports the respective reading, in reverse order: it lists soil, stone, gems and metals as physical formations, and acids, alkalis, water and the formations of the biological order as chemical formations.
 
 ### U-034
 
@@ -410,6 +411,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** प्रयोजन भौतिक-रासायनिक; जीवन रचनाओं के रूप में दृष्टव्य है।
 - **English (as drafted):** "The purpose is to be seen in the form of physical-chemical formations and jeevan formations."
 - **Issue:** the semicolon splits the phrase. रचनाओं may govern both items ("physical-chemical formations; jeevan formations"), as drafted, or भौतिक-रासायनिक may stand alone ("The purpose is physical-chemical; [it is] to be seen in the form of jeevan formations"). "जीवन रचना" may also mean "the formations of living beings" rather than jeevan in the darshan's sense.
+- **Review finding (1 January 2027, for the author to confirm):** On the pages around this one the author uses रचना for bodies and materials (p. 40, शरीर रचना; p. 89) and गठन for the atom and jeevan (p. 100, गठनपूर्णता, जीवनपद). That favours taking रचनाओं with "physical-chemical" and letting जीवन stand for itself, or for living beings, rather than "jeevan formations".
 
 ### U-035
 
@@ -417,6 +419,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** इस स्वरूप में अर्थात् स्वायत्त परिवार मानव सहज परिवार में परिवार का अर्थ, प्रयोजन और गति
 - **English (as drafted):** "In this form, that is, in the family natural to autonomous family humans, the family's resources (*artha*), purpose and motion are certainly evidenced by a self-motivated method."
 - **Issue:** परिवार का अर्थ may be "the family's resources" (the passage defines being wealthy) or "the meaning of family", beside its purpose and motion. Key term 3 keeps *artha* where both senses are possible; drafted "resources (*artha*)".
+- **Review finding (1 January 2027, for the author to confirm):** The same page uses अर्थ twice for resources just before this sentence ("तन, मन, धन रूपी अर्थ"; then the right-use of "धन, मन और तन"). This supports "resources", as drafted.
 
 ### U-036
 
@@ -832,6 +835,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** परिवार का गति एक ग्राम परिवार का स्वरूप प्रदान करता है, फलस्वरूप सम्पूर्ण ग्राम वासियों बनाम परिवारों में
 - **English (as drafted):** "The motion of the family gives the form of a village family; as a result, the good of the four kinds stated begins to flow in, from and for all the villagers, that is, the families."
 - **Issue:** बनाम normally means "versus", which makes no sense here. Read as "alias, that is" (villagers = families). It may instead stand for "and" (villagers and families).
+- **Review finding (1 January 2027, for the author to confirm):** Page 38 uses बनाम in the same way: "जीवन जागृति बनाम जागृत मन", where it can only mean "that is". This supports the drafted reading, villagers = families.
 
 ### U-095
 
@@ -839,6 +843,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** अतएव कर्मों के आधार पर मानव का विविधताएँ पाप-पुण्य, स्वर्ग-नर्क शक्ति केन्द्रित शासन में भागीदारी
 - **English (as drafted):** "Therefore, the diversities of human beings on the basis of karma — sin and merit, heaven and hell; participation in power-centric rule; ... participation in profit-obsessed production — on the basis of these participations they have gone on explaining sin and merit."
 - **Issue:** the sentence strings items without verbs. "मानव का विविधताएँ" and "पाप-पुण्य, स्वर्ग-नर्क" may be the object of "explaining" alongside sin and merit, or a heading for the list; the subject of "व्याख्या करते रहे हैं" is unstated. "वह भी शक्ति केन्द्रित विधि से कल्पित" may qualify the constitutions of religion (as drafted) or the framework.
+- **Review finding (1 January 2027, for the author to confirm):** Page 86 gives the background: the diversities rich and poor, scholar and fool, strong and weak, knowing and ignorant were believed to be due to the fruits of karma. "कर्मों के आधार पर मानव का विविधताएँ" seems to refer back to these, with sin and merit, heaven and hell as their explanation.
 
 ### U-096
 
@@ -902,6 +907,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** सुविधा संग्रह भोग विलास के अनंतर, परिवार बैर के अंतर, समुदायों में अंतर्विरोध के अनन्तर
 - **English (as drafted):** "after the accumulation of comforts and indulgence in luxury, after family enmity, after internal contradictions in communities" (within the sentence beginning "In this same course, endeavours based on ...")
 - **Issue:** every other item in the list ends "के अनन्तर" (after); "के अंतर" ("difference of") is most likely a misprint for "के अनंतर". Read as "after family enmity".
+- **Review finding (1 January 2027, for the author to confirm):** This entry misquoted the page. Enlarged, the image prints "परिवार बैर के अंनतर", a misspelling of अनंतर ("after"), not अंतर. "After family enmity" is therefore the printed sense, and no reading is in doubt.
 
 ### U-105
 
@@ -923,6 +929,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** जीवन ही जीवनी क्रम, जीवन जागृति क्रम में गुजरता हुआ जागृत पद में क्रियापूर्णता, जिसका प्रमाण में मानव,
 - **English (as drafted):** "Jeevan itself, passing through the animal-order progression and the jeevan awakening progression, has activity-completeness in the awakened plane, whose evidence is in the human being: as the autonomous human, the family human and the orderliness human (*vyavastha manav*), the evidence of orderliness in oneself and of participation in the overall orderliness; and in this, the study of education-*sanskar* by the method of becoming adept, of the family-based self-governing system and of the constitution in the form of the humane code of conduct is natural."
 - **Issue:** the sentence has no verb for "जीवन ही ... क्रियापूर्णता" and only one finite verb ("अध्ययन सहज है") at the end. "जिसका प्रमाण में मानव" is probably "जिसका प्रमाण मानव में" (whose evidence is in the human). It is unclear whether "मानव" heads the list (human, autonomous human, family human, orderliness human) or is the locus of the evidence, as drafted, and whether "उसमें" (in this) refers to that evidence or to the human being.
+- **Review finding (1 January 2027, for the author to confirm):** Page 111 has a complete parallel sentence: "मानव ही मानवीय शिक्षा-संस्कार पूर्वक स्वायत्त मानव, परिवार मानव (समाज मानव) और व्यवस्था मानव के रूप में प्रमाणित होना". There मानव is the one who is evidenced, not the first item of the list, which supports the drafted reading.
 
 ### U-108
 
@@ -1014,6 +1021,7 @@ PDF (`python Scripts/_aa_build_hindi_english_pdf.py`). IDs are never reused.
 - **Hindi (opening):** इसीलिए यह दोनों सम्पूर्ण मानव का उद्देश्य, प्रत्येक जीवन का उद्देश्य समान होने के फलस्वरूप इन्हीं दो ध्रुवों के मध्य में ...
 - **English (as drafted):** "That is why, these two — the purpose of all humans and the purpose of every jeevan — being the same, as a result the warp and weft of the whole of orderliness has become clear between these very two poles."
 - **Issue:** यह दोनों may name the two purposes that follow (as drafted), or it may point back to the two progressions of the previous sentence, नियति क्रम and जागृति क्रम, which would then be the "two poles": "That is why, as a result of the purpose of all humans and of every jeevan being the same, the warp and weft of the whole of orderliness has become clear between these two poles [natural progression and awakening progression]."
+- **Review finding (1 January 2027, for the author to confirm):** The paragraph just before names two purposes and calls them the same for all: the universal purpose (resolution, prosperity, fearlessness, coexistence) and the purpose of every jeevan (jeevan awakening). This supports the drafted reading of यह दोनों.
 
 ### U-121
 
