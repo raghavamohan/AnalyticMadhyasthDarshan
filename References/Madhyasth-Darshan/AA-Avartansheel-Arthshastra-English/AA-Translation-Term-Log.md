@@ -18,6 +18,8 @@ independence (MVD; the author's decision), अस्तित्व दर्श
 (the author's decision), bare अस्तित्व दर्शन = the holistic view of existence (the
 author's decision, following KD), and अर्थव्यवस्था = economy (with
 key term 1, आवर्तनशील अर्थव्यवस्था = cyclical economy, also corrected in chapter 2).
+Since 1 January 2027 प्रयोग is "experiment" wherever something is tried out (MD:
+experimentation; pp. 12, 32–34, 41, 55–56, 69, 103) and "application" where it means use.
 
 ## Chapter 3, Cyclical Economics: Concept
 

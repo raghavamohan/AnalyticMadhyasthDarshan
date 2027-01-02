@@ -143,8 +143,10 @@ def build_html(header_md: str, pages: list[SourcePage], width: float, height: fl
         "the Hindi page breaks. Bold passages follow the source. Terms still marked "
         "<em>proposed</em> in <code>AA-Glossary-Additions.md</code> are not settled. "
         "A yellow tag such as <span class=\"unclear\">U-001</span> marks a passage whose "
-        "Hindi structure is unclear; each is listed, with the issue, in "
-        "<code>AA-Unclear-Passages.md</code>.</p>"
+        "Hindi structure is unclear. The English there is the best-supported reading found "
+        "so far and still needs the author's review; each passage is listed in "
+        "<code>AA-Unclear-Passages.md</code> with the reason, the strongest other reading "
+        "and the confidence. Words in square brackets are supplied.</p>"
         "</div></section>"
     ]
     for page in pages:
