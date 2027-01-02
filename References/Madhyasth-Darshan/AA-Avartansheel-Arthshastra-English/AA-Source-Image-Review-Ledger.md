@@ -31,8 +31,8 @@ found, none of them on a defined term already decided by the author.
 On 1 January 2027 the remaining 24 body pages (printed pp. 11–12, 36–40, 43, 69, 85–89,
 96–100, 103, 108–109, 111 and 121) were compared with the page images clause by clause by
 one reviewer. The corrections are logged below, and eight unclear passages on these pages
-received a review finding for the author; all entries stay open. One observation is left
-for the author: on p. 12 the wording supplied on 13 October 2026 has no counterpart for
+received a review finding for the author; all entries stay open. One observation was left
+for the author, and is now entry U-150 of the index: on p. 12 the wording supplied on 13 October 2026 has no counterpart for
 "और विवेक का तात्पर्य प्रयोजन सम्मत होने से है" ("and wisdom means being consistent with
 purpose"), the second half of the first bold sentence. The front matter (10 pages) and the
 trailing pages (5) still need this review. The
@@ -86,6 +86,7 @@ translation or review coverage.
 | 1 Jan 2027 | PDF 99 / p. 89 | शरीर को छोड़कर was rendered "apart from the body" | "on leaving the body"; AVD p. 121 says the same of gods, goddesses and ghosts ("after leaving the body") | Claude (fidelity review) |
 | 1 Jan 2027 | PDF 110 / p. 100 | The definition of trust was reversed | सुख, शांति, संतोष, आनंद का नाम ही विश्वास है: "Trust is precisely the name of happiness, peace, contentment and bliss" | Claude (fidelity review) |
 | 1 Jan 2027 | PDF 113 / p. 103 | अनुसंधान was rendered "research" | "exploration" (MD; as elsewhere in the text) | Claude (fidelity review) |
+| 2 Jan 2027 | 106 of the 150 passages in [`AA-Unclear-Passages.md`](AA-Unclear-Passages.md) | The English followed a literal or doubtful reading of an unclear Hindi sentence | Each of the 150 was read again against the page image and its best-supported reading put into the text; 44 already had it. The index gives the earlier English, the reason, the strongest other reading and the confidence for each. All remain open for the author | Claude (proposal for the author's review) |
 
 ## Review method
 
